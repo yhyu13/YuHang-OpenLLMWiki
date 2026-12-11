@@ -1,0 +1,17 @@
+{
+  "name": "openllmwiki",
+  "version": "1.0.0",
+  "description": "Obsidian-based Open LLM Wiki Template for Agent Dialectical Curation",
+  "type": "module",
+  "scripts": {
+    "lint": "node bin/wiki-lint.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "llm-wiki",
+    "knowledge-base",
+    "agent-curator"
+  ],
+  "author": "Yu Hang & Cindy AI",
+  "license": "MIT"
+}

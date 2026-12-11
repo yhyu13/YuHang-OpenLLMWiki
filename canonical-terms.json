@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "$comment": "规范名词词库。Agent 在抽取 entity 时必须对照此表进行别名归一，防止同义词分裂。",
+  "terms": [
+    {
+      "canonical": "context-rot",
+      "display": "上下文腐烂 (Context Rot)",
+      "aliases": [
+        "上下文退化",
+        "Context Degradation",
+        "注意力衰减",
+        "长上下文遗忘"
+      ],
+      "category": "concept"
+    },
+    {
+      "canonical": "epistemic-drift",
+      "display": "认知漂移 (Epistemic Drift)",
+      "aliases": [
+        "语义漂移",
+        "概念滑移",
+        "Semantic Drift"
+      ],
+      "category": "concept"
+    },
+    {
+      "canonical": "retrieval-augmented-generation",
+      "display": "检索增强生成 (RAG)",
+      "aliases": [
+        "RAG",
+        "知识检索增强",
+        "向量检索增强"
+      ],
+      "category": "architecture"
+    }
+  ]
+}
