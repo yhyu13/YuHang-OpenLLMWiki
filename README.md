@@ -14,7 +14,9 @@
    - 仓库内附带自包含、支持离线交互的现代可视化报告，涵盖 2015–2026 全量回测准确率走势图、9 轮判定卡片矩阵与 2027 四大预测方案。
 3. **固化预测通用技能 (`skills/walk-forward-predict/SKILL.md`)**：
    - 将“事实切片 $\to$ 样本外盲测 $\to$ 真值审计计分 $\to$ 偏差写回失效级联”的方法论固化为通用 Agent Skill，可直接复用于其他技术与行业知识库。
-4. **刚性 CLI 约束 (`bin/wiki-lint.mjs`)**：
+4. **可选派生视图外挂 (`skills/wiki-visualize/`)**：
+   - 只读读取 canonical 卡片，生成自包含架构派生视图与 manifest（`reports/derived/architecture/`）；Graphify 适配器目前为 placeholder。
+5. **刚性 CLI 约束 (`bin/wiki-lint.mjs`)**：
    - 基于 AST 静态分析，强制检验 Frontmatter、拓扑度限制（Miller's Law 3~7 实体）、证据行号物理反链、失效证伪条件与反方铁人辩护。
 
 ---
@@ -25,16 +27,18 @@
 YuHang-OpenLLMWiki/
 ├── .obsidian/               # Obsidian 图谱着色、Dataview 及核心工作区配置
 ├── .wikiignore              # 敏感信息过滤与安全忽略名单
-├── AGENTS.md (agent.md)     # Agent 核心宪法：零谄媚、铁人辩护、回测写回闭环
+├── AGENTS.md (agent.md)     # Agent 核心宪法：零谄媚、铁人辩护、回测写回闭环、可选外挂边界
 ├── schema.md                # Markdown Frontmatter 结构与正文规范
 ├── schema.json              # 供 CLI 机械校验的 JSON Schema
 ├── design.md                # 认识论哲学、知识编译 DAG 与前向回测认识论
 ├── canonical-terms.json     # 规范名词词库（同义词对齐与消歧）
-├── reports/                 # 【可视化大屏与审计报告】
+├── reports/                 # 【可视化大屏、审计报告与只读派生视图】
 │   ├── visual-report.html   # 自包含交互式大屏 (含回测准确率走势与 2027 预测)
+│   ├── derived/architecture/# wiki-visualize 生成的架构派生视图与 manifest
 │   └── README.md            # 报告说明与使用指引
-├── skills/                  # 【固化的通用 Agent 技能库】
-│   └── walk-forward-predict/# 通用前向滚动回测与预测技能
+├── skills/                  # 【固化的 Agent 技能与可选外挂】
+│   ├── walk-forward-predict/# 通用前向滚动回测与预测技能
+│   └── wiki-visualize/      # 可选派生视图外挂（架构图；Graphify 占位）
 ├── raw/                     # 【只读·人类领地】原始凭证、历史档案与对话 dump
 │   ├── documents/           # 2015-2026 神经渲染历史真值与回测全量报告
 │   └── sessions/            # 完整 AI 会话记录 (YYYY-MM-DD-slug.md)
@@ -72,8 +76,11 @@ YuHang-OpenLLMWiki/
 # 运行刚性规范与反链自动化校验
 npm run lint
 
-# 或在 Windows PowerShell 下直接运行
-./bin/wiki-lint.ps1
+# 生成架构派生视图（只读派生自 canonical 卡片）
+npm run visualize:architecture
+
+# 校验派生视图是否过期
+npm run visualize:architecture:check
 ```
 
 ---

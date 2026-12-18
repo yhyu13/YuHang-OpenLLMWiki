@@ -58,3 +58,14 @@
 - `solid`：经过回测或交叉验证，存在多处独立证据支持且经过反例检验。
 - `contested`：出现反例挑战或最新实验与原推论发生冲突，处于争议状态。
 - `archived`：已被明确推翻、过时或重构合并的历史观点。
+
+---
+
+## 五、 可选外挂：wiki-visualize 派生视图
+
+`skills/wiki-visualize/` 是可选外挂，不属于核心编译链，也不是知识事实源。
+
+1. **只读派生**：它只读取 `design.md`、`schema.md`、`entity/`、`synthesis/`、`conclusion/`，输出到 `reports/derived/<view>/`。
+2. **禁止回写**：视图与 manifest 不得写回 canonical 卡片，也不得修改 `raw/`；图上的节点只能引用存在的 canonical ID。
+3. **过期即重生成**：canonical 卡片变更后，必须重新运行生成器；`visualize:architecture:check` 返回非零即表示派生视图已过期。
+4. **Graphify 占位**：当前 `graphify` 适配器为 placeholder（`enabled: false`），不调用外部 CLI、不发语义请求；未来只能作为大型源码仓的只读证据定位器。
