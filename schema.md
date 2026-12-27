@@ -19,6 +19,10 @@ aliases:                 # 别名列表，供 Obsidian 双链消歧
 status: solid            # 枚举: provisional (待验) | solid (稳固) | contested (有争议) | archived (归档)
 created: 2026-12-11
 updated: 2026-12-11
+# 可选轻量本体论强类型边 (详见 ontology-schema.json):
+# depends_on: ["[[entity/yyy]]"]
+# contrasts_with: ["[[entity/zzz]]"]
+# split_into: ["[[entity/a]]", "[[entity/b]]"]
 ---
 ```
 
@@ -102,6 +106,13 @@ related_entities:        # 涉及的实体定义
 falsification_condition: "陈述在何种具体条件发生变化时，此结论彻底失效"
 strongest_dissent: "铁人辩护：反方立场的最强论据（Steel-man Argument）"
 updated: 2026-12-11
+# 可选轻量本体论演化与三元拦截边 (详见 ontology-schema.json):
+# depends_on: ["[[conclusion/premise-claim]]"]
+# contradicts: ["[[conclusion/conflicting-claim]]"]
+# supersedes: ["[[conclusion/archived-prior-claim]]"]
+# superseded_by: "[[conclusion/posterior-claim]]"
+# applies_to: ["repo:yuhang-ai-repo-vault"]
+# enforced_by: ["repo:yuhang-ai-repo-vault/bin/skill_sync.py"]
 ---
 ```
 

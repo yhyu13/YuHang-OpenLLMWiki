@@ -4,8 +4,8 @@
   "do_not_edit": true,
   "generator": "skills/wiki-visualize/scripts/generate-architecture.mjs",
   "generator_version": "1.0.0",
-  "generated_at": "2026-12-18T05:02:28.515Z",
-  "source_hash": "sha256:861047a5640fa17557339c28d6c97c5b5d5746386ff9889e09d65b07a68d618d",
+  "generated_at": "2026-12-27T18:23:56.051Z",
+  "source_hash": "sha256:3074923516ceaf5400b1eabcea15c65d11b68d09e5711f57879bf6c87c906e29",
   "counts": {
     "entities": 9,
     "syntheses": 3,

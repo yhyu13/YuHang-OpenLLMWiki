@@ -22,6 +22,24 @@
         "raw/ (path count only)"
       ]
     },
+    "ontology": {
+      "enabled": true,
+      "status": "implemented",
+      "script": "skills/wiki-visualize/scripts/generate-ontology.mjs",
+      "output_dir": "reports/derived/ontology",
+      "output_files": [
+        "index.html",
+        "ontology.json"
+      ],
+      "source_layers": [
+        "ontology-schema.json",
+        "schema.json",
+        "schema.md",
+        "entity/",
+        "synthesis/",
+        "conclusion/"
+      ]
+    },
     "graphify": {
       "enabled": false,
       "status": "placeholder",

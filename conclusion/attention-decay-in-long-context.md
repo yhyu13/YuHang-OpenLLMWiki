@@ -10,7 +10,13 @@ related_entities:
   - "[[entity/epistemic-drift]]"
 falsification_condition: "当未来注意力机制实现完全常数级或针对全上下文的硬聚类，且消除了中间段丢失时，该结论失效"
 strongest_dissent: "高维稀疏注意力架构未来可能让模型在百万 token 下保持近乎 100% 的精准聚焦，届时外置 RAG 的预处理分块将变成纯冗余"
-updated: 2026-12-11
+applies_to:
+  - "repo:yuhang-ai-repo-vault"
+  - "repo:yhstack"
+enforced_by:
+  - "repo:yuhang-ai-repo-vault/bin/skill_sync.py"
+  - "repo:yhstack/verify/verify_yhstack.py"
+updated: 2026-12-28
 ---
 
 # 长上下文不能完全替代 RAG，直塞文档会导致注意力熵增与事实召回衰减

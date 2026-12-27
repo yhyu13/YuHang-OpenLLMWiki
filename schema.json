@@ -43,6 +43,18 @@
         },
         "updated": {
           "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contrasts_with": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "split_into": {
+          "type": "array",
+          "items": { "type": "string" }
         }
       }
     },
@@ -145,6 +157,29 @@
         },
         "updated": {
           "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contradicts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supersedes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "superseded_by": {
+          "type": "string"
+        },
+        "applies_to": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "enforced_by": {
+          "type": "array",
+          "items": { "type": "string" }
         }
       }
     }
