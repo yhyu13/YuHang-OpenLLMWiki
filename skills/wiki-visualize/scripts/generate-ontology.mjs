@@ -177,7 +177,7 @@ function renderHtml(model) {
   .wrap{max-width:1120px;margin:0 auto}
   header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
   h1{margin:0 0 6px;font-size:1.45rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .pill{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  .pill{display:inline-block;white-space:nowrap;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff}
   .pill-derived{color:var(--warn);border-color:#e5b97f;background:#fff7eb}
   .pill-ok{color:var(--accent);border-color:#93c5b2;background:#eef8f4}
   .pill-warn{color:var(--warn);border-color:#e5b97f;background:#fff7eb}
@@ -189,10 +189,11 @@ function renderHtml(model) {
   .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
   .panel h2{margin:0 0 6px;font-size:1.05rem}
   .desc{margin:0 0 12px;font-size:.84rem;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;font-size:.84rem}
-  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
-  th{font-size:.74rem;text-transform:uppercase;color:var(--muted);background:#f9f6ef}
-  .tbl-wrap{overflow-x:auto}
+  table{width:100%;min-width:720px;border-collapse:collapse;font-size:.84rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;color:var(--muted);background:#f9f6ef;white-space:nowrap}
+  td.nowrap{white-space:nowrap}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .mono{font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
   select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.86rem;min-height:40px;max-width:100%}
@@ -266,7 +267,7 @@ for (const t of ONTO.triadic_bindings) {
   const appliesHtml = t.applies_to.length ? t.applies_to.map(x => '<span class="tag tag-blue">' + x + '</span>').join('') : '<span class="empty">—</span>';
   const enfHtml = t.enforced_by.length ? t.enforced_by.map(x => '<span class="tag tag-green">' + x + '</span>').join('') : '<span class="empty">unapplied</span>';
   const badge = t.triadComplete ? '<span class="pill pill-ok">ENFORCED</span>' : '<span class="pill pill-warn">UNAPPLIED</span>';
-  tr.innerHTML = '<td class="mono">' + t.conclusionId + '<br/><span>' + t.claim + '</span></td><td>' + t.status + '</td><td>' + appliesHtml + '</td><td>' + enfHtml + '</td><td>' + badge + '</td>';
+  tr.innerHTML = '<td class="mono">' + t.conclusionId + '<br/><span>' + t.claim + '</span></td><td class="nowrap">' + t.status + '</td><td>' + appliesHtml + '</td><td>' + enfHtml + '</td><td class="nowrap">' + badge + '</td>';
   triadBody.appendChild(tr);
 }
 
