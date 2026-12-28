@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_version": "1.0.0",
+  "title": "YuHang-OpenLLMWiki Lightweight Operational Ontology Schema",
+  "description": "Declarative Object Types, Typed Edges, and SHACL-style Executable Graph Invariants compiled deterministically from canonical Markdown cards (zero LLM, single source of truth).",
+  "object_types": [
+    "entity",
+    "synthesis",
+    "conclusion"
+  ],
+  "typed_edges": {
+    "depends_on": {
+      "from": ["entity", "conclusion"],
+      "to": ["entity", "conclusion"],
+      "acyclic": true,
+      "description": "Prerequisite concept or premise claim that must hold for the source card to remain valid."
+    },
+    "contrasts_with": {
+      "from": ["entity"],
+      "to": ["entity"],
+      "acyclic": false,
+      "description": "Explicit boundary/disambiguation edge between easily confused concepts."
+    },
+    "split_into": {
+      "from": ["entity"],
+      "to": ["entity"],
+      "acyclic": true,
+      "description": "Concept refinement lineage when a broad archived entity splits into sharper canonical entities."
+    },
+    "contradicts": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": false,
+      "description": "Logical/empirical conflict edge tagged by LLM/human; two solid conclusions cannot coexist across this edge."
+    },
+    "supersedes": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": true,
+      "description": "Append-only belief revision edge pointing from a posterior claim to the archived/contested prior claim it replaces."
+    },
+    "superseded_by": {
+      "from": ["conclusion"],
+      "to": ["conclusion"],
+      "acyclic": true,
+      "description": "Inverse pointer on an archived/contested prior claim naming its posterior replacement."
+    },
+    "applies_to": {
+      "from": ["conclusion"],
+      "to": ["external_target"],
+      "pattern": "^(repo:[a-z0-9._-]+|host:[a-z0-9._-]+|skill:[a-z0-9._-]+|project:[a-z0-9._-]+)$",
+      "description": "Palantir operational binding from a knowledge conclusion to the live repository, host, or skill it constrains."
+    },
+    "enforced_by": {
+      "from": ["conclusion"],
+      "to": ["enforcement_hook"],
+      "pattern": "^(repo:[a-z0-9._-]+/.+|scripts/.+|bin/.+|manual:[a-z0-9._-]+)$",
+      "description": "Executable checker script or explicit manual gate enforcing this conclusion at runtime/CI."
+    }
+  },
+  "invariants": [
+    {
+      "id": "ONTO-01",
+      "severity": "error",
+      "rule": "Every internal typed edge target (depends_on, contrasts_with, split_into, contradicts, supersedes, superseded_by) must resolve to an existing canonical card ID."
+    },
+    {
+      "id": "ONTO-02",
+      "severity": "error",
+      "rule": "No two status=solid conclusions may be linked by a contradicts edge (must archive or mark contested before CI passes)."
+    },
+    {
+      "id": "ONTO-03",
+      "severity": "error",
+      "rule": "No status=solid conclusion may depend_on or reference an archived entity/conclusion without updating or archiving itself."
+    },
+    {
+      "id": "ONTO-04",
+      "severity": "error",
+      "rule": "supersedes/superseded_by must be acyclic and consistent: if A supersedes B, B cannot remain status=solid and any superseded_by on B must point to A."
+    },
+    {
+      "id": "ONTO-05",
+      "severity": "error",
+      "rule": "applies_to and enforced_by must match typed URI patterns; local relative enforced_by scripts must exist on disk."
+    }
+  ]
+}

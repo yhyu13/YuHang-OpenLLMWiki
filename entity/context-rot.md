@@ -7,7 +7,11 @@ aliases:
   - 注意力衰减
 status: solid
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-28
+depends_on:
+  - "[[entity/epistemic-drift]]"
+contrasts_with:
+  - "[[entity/retrieval-augmented-generation]]"
 ---
 
 # 上下文腐烂 (Context Rot)

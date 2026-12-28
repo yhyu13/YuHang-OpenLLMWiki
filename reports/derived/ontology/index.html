@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YuHang-OpenLLMWiki · Lightweight Operational Ontology View</title>
+<style>
+  :root{--bg:#f5f2eb;--paper:#fffdf9;--ink:#1b221e;--muted:#58655e;--line:#d9d2c5;--accent:#1f5e4b;--warn:#b86b11;--bad:#b92c28;--blue:#1d4ed8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.55;padding:20px 14px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+  h1{margin:0 0 6px;font-size:1.45rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{display:inline-block;white-space:nowrap;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  .pill-derived{color:var(--warn);border-color:#e5b97f;background:#fff7eb}
+  .pill-ok{color:var(--accent);border-color:#93c5b2;background:#eef8f4}
+  .pill-warn{color:var(--warn);border-color:#e5b97f;background:#fff7eb}
+  .meta{font-size:.76rem;color:var(--muted);font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi-k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpi-v{font-size:1.55rem;font-weight:800;margin-top:2px;color:var(--ink)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 6px;font-size:1.05rem}
+  .desc{margin:0 0 12px;font-size:.84rem;color:var(--muted)}
+  table{width:100%;min-width:720px;border-collapse:collapse;font-size:.84rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;color:var(--muted);background:#f9f6ef;white-space:nowrap}
+  td.nowrap{white-space:nowrap}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.86rem;min-height:40px;max-width:100%}
+  .blast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbf9f4}
+  .box h3{margin:0 0 6px;font-size:.88rem}
+  .box ul{margin:0;padding-left:18px;font-size:.82rem}
+  .tag{display:inline-block;font-size:.7rem;padding:1px 6px;border-radius:4px;background:#ebe6da;color:var(--ink);font-family:ui-monospace,Consolas,monospace;margin:1px 3px 1px 0}
+  .tag-blue{background:#e7f0ff;color:var(--blue)}
+  .tag-green{background:#e6f4ee;color:var(--accent)}
+  .empty{color:var(--muted);font-size:.84rem;margin:4px 0}
+  footer{text-align:center;font-size:.74rem;color:var(--muted);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>YuHang-OpenLLMWiki · Operational Ontology View <span class="pill pill-derived">DERIVED · 0 LLM · DO NOT EDIT</span></h1>
+    <div class="meta">source_hash: sha256:59065324140f4e54ee803e9e8bc8a07302ab12c49c3abff187e7c5d053a0e945 · generated_at: 2026-12-27T18:27:08.429Z</div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="kpi-k">Canonical Nodes</div><div class="kpi-v">17</div></div>
+    <div class="kpi"><div class="kpi-k">Typed Edges</div><div class="kpi-v">27</div></div>
+    <div class="kpi"><div class="kpi-k">Triad-Bound Solid Claims</div><div class="kpi-v">1 / 5</div></div>
+    <div class="kpi"><div class="kpi-k">Belief Evolution Edges</div><div class="kpi-v">0</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Palantir Triadic Enforcement Matrix (Conclusion → APPLIES_TO → ENFORCED_BY)</h2>
+    <p class="desc">Compiled directly from canonical <code>conclusion/*.md</code> YAML frontmatter (zero hardcoded entries). Conclusions without <code>enforced_by</code> hooks are explicitly flagged as unapplied.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Conclusion</th><th>Status</th><th>APPLIES_TO</th><th>ENFORCED_BY</th><th>Triad</th></tr></thead>
+        <tbody id="triadBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Deterministic BFS Blast-Radius Explorer (波及半径查询)</h2>
+    <p class="desc">Select any canonical card to inspect every downstream card and external repository constrained by it via reverse graph traversal.</p>
+    <div class="controls">
+      <label for="nodeSelect" class="mono">Origin Card:</label>
+      <select id="nodeSelect"></select>
+    </div>
+    <div class="blast-grid">
+      <div class="box"><h3>Impacted Downstream Cards</h3><ul id="blastCards"></ul></div>
+      <div class="box"><h3>Impacted External Repos / Hooks</h3><ul id="blastExt"></ul></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Parsed Typed Edges & Belief Revision Lineage</h2>
+    <p class="desc">All internal and operational edges parsed from frontmatter (<code>depends_on</code>, <code>contrasts_with</code>, <code>supersedes</code>, <code>contradicts</code>, <code>applies_to</code>, <code>enforced_by</code>).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Relation</th><th>Target</th></tr></thead>
+        <tbody id="edgeBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Generated deterministically by <code>skills/wiki-visualize/scripts/generate-ontology.mjs</code> · offline single-file HTML · 0 external requests</footer>
+</div>
+<script>
+const ONTO = {"schema":"wiki-visualize/ontology/v1","derived":true,"do_not_edit":true,"generator":"skills/wiki-visualize/scripts/generate-ontology.mjs","generator_version":"1.0.0","generated_at":"2026-12-27T18:27:08.429Z","source_hash":"sha256:59065324140f4e54ee803e9e8bc8a07302ab12c49c3abff187e7c5d053a0e945","counts":{"nodes":17,"typed_edges":27,"belief_chains":0,"solid_conclusions":5,"enforced_solid_conclusions":1,"lint_errors":0},"nodes":[{"id":"entity/3d-gaussian-splatting","file":"entity/3d-gaussian-splatting.md","type":"entity","status":"solid","label":"3d-gaussian-splatting","category":"architecture","confidence":null,"updated":"2026-12-11"},{"id":"entity/context-rot","file":"entity/context-rot.md","type":"entity","status":"solid","label":"context-rot","category":"concept","confidence":null,"updated":"2026-12-28"},{"id":"entity/epistemic-drift","file":"entity/epistemic-drift.md","type":"entity","status":"solid","label":"epistemic-drift","category":"concept","confidence":null,"updated":"2026-12-11"},{"id":"entity/hardware-rt-native-primitive","file":"entity/hardware-rt-native-primitive.md","type":"entity","status":"provisional","label":"hardware-rt-native-primitive","category":"architecture","confidence":null,"updated":"2026-12-11"},{"id":"entity/implicit-neural-field","file":"entity/implicit-neural-field.md","type":"entity","status":"solid","label":"implicit-neural-field","category":"architecture","confidence":null,"updated":"2026-12-11"},{"id":"entity/neural-radiance-caching","file":"entity/neural-radiance-caching.md","type":"entity","status":"solid","label":"neural-radiance-caching","category":"architecture","confidence":null,"updated":"2026-12-11"},{"id":"entity/retrieval-augmented-generation","file":"entity/retrieval-augmented-generation.md","type":"entity","status":"solid","label":"retrieval-augmented-generation","category":"architecture","confidence":null,"updated":"2026-12-11"},{"id":"entity/topology-dynamic-splatting","file":"entity/topology-dynamic-splatting.md","type":"entity","status":"provisional","label":"topology-dynamic-splatting","category":"concept","confidence":null,"updated":"2026-12-11"},{"id":"entity/world-model-neural-lod","file":"entity/world-model-neural-lod.md","type":"entity","status":"provisional","label":"world-model-neural-lod","category":"pattern","confidence":null,"updated":"2026-12-11"},{"id":"synthesis/long-context-epistemology","file":"synthesis/long-context-epistemology.md","type":"synthesis","status":"solid","label":"超长上下文处理中的认识论张力：直塞上下文 vs 外置 RAG 检索","category":null,"confidence":null,"updated":"2026-12-11"},{"id":"synthesis/neural-physics-and-relighting","file":"synthesis/neural-physics-and-relighting.md","type":"synthesis","status":"solid","label":"动态物理连续性与真实全局重光照的工业化闭环","category":null,"confidence":null,"updated":"2026-12-11"},{"id":"synthesis/neural-primitive-hardware-evolution","file":"synthesis/neural-primitive-hardware-evolution.md","type":"synthesis","status":"solid","label":"基元表征与 GPU 硬件架构的不可逆合流：从隐式射线步进到硬件光追原生图元","category":null,"confidence":null,"updated":"2026-12-11"},{"id":"conclusion/2027-hardware-rt-native-gaussians","file":"conclusion/2027-hardware-rt-native-gaussians.md","type":"conclusion","status":"solid","label":"2027 年主流 GPU 将推出光追核心原生求交神经椭球图元，彻底终结纯软件高斯基数排序","category":null,"confidence":"high-inference","updated":"2026-12-11"},{"id":"conclusion/2027-microsecond-neural-gi-caching","file":"conclusion/2027-microsecond-neural-gi-caching.md","type":"conclusion","status":"solid","label":"2027 年神经高斯将彻底剥离高阶球谐颜色，转向微秒级神经辐射缓存实现动态 PBR 漫反射","category":null,"confidence":"high-inference","updated":"2026-12-11"},{"id":"conclusion/2027-topology-dynamic-neural-fluids","file":"conclusion/2027-topology-dynamic-neural-fluids.md","type":"conclusion","status":"solid","label":"2027 年商业游戏引擎将落地物质点法与高斯生命周期动态分裂绑定的实时流体物理方案","category":null,"confidence":"high-inference","updated":"2026-12-11"},{"id":"conclusion/2027-world-model-streaming-lod","file":"conclusion/2027-world-model-streaming-lod.md","type":"conclusion","status":"solid","label":"2027 年开放世界游戏引擎将普遍引入端侧轻量视频世界模型作为超视距无缝神经动态 LOD","category":null,"confidence":"high-inference","updated":"2026-12-11"},{"id":"conclusion/attention-decay-in-long-context","file":"conclusion/attention-decay-in-long-context.md","type":"conclusion","status":"solid","label":"长上下文不能完全替代 RAG，直塞文档会导致注意力熵增与事实召回衰减","category":null,"confidence":"high-inference","updated":"2026-12-28"}],"typed_edges":[{"from":"entity/context-rot","to":"entity/epistemic-drift","type":"depends_on","external":false},{"from":"entity/context-rot","to":"entity/retrieval-augmented-generation","type":"contrasts_with","external":false},{"from":"synthesis/long-context-epistemology","to":"entity/context-rot","type":"includes_entity","external":false},{"from":"synthesis/long-context-epistemology","to":"entity/epistemic-drift","type":"includes_entity","external":false},{"from":"synthesis/long-context-epistemology","to":"entity/retrieval-augmented-generation","type":"includes_entity","external":false},{"from":"synthesis/neural-physics-and-relighting","to":"entity/3d-gaussian-splatting","type":"includes_entity","external":false},{"from":"synthesis/neural-physics-and-relighting","to":"entity/topology-dynamic-splatting","type":"includes_entity","external":false},{"from":"synthesis/neural-physics-and-relighting","to":"entity/neural-radiance-caching","type":"includes_entity","external":false},{"from":"synthesis/neural-physics-and-relighting","to":"entity/world-model-neural-lod","type":"includes_entity","external":false},{"from":"synthesis/neural-primitive-hardware-evolution","to":"entity/implicit-neural-field","type":"includes_entity","external":false},{"from":"synthesis/neural-primitive-hardware-evolution","to":"entity/3d-gaussian-splatting","type":"includes_entity","external":false},{"from":"synthesis/neural-primitive-hardware-evolution","to":"entity/hardware-rt-native-primitive","type":"includes_entity","external":false},{"from":"synthesis/neural-primitive-hardware-evolution","to":"entity/neural-radiance-caching","type":"includes_entity","external":false},{"from":"conclusion/2027-hardware-rt-native-gaussians","to":"entity/hardware-rt-native-primitive","type":"related_entities","external":false},{"from":"conclusion/2027-hardware-rt-native-gaussians","to":"entity/3d-gaussian-splatting","type":"related_entities","external":false},{"from":"conclusion/2027-microsecond-neural-gi-caching","to":"entity/neural-radiance-caching","type":"related_entities","external":false},{"from":"conclusion/2027-microsecond-neural-gi-caching","to":"entity/hardware-rt-native-primitive","type":"related_entities","external":false},{"from":"conclusion/2027-topology-dynamic-neural-fluids","to":"entity/topology-dynamic-splatting","type":"related_entities","external":false},{"from":"conclusion/2027-topology-dynamic-neural-fluids","to":"entity/3d-gaussian-splatting","type":"related_entities","external":false},{"from":"conclusion/2027-world-model-streaming-lod","to":"entity/world-model-neural-lod","type":"related_entities","external":false},{"from":"conclusion/2027-world-model-streaming-lod","to":"entity/hardware-rt-native-primitive","type":"related_entities","external":false},{"from":"conclusion/attention-decay-in-long-context","to":"entity/context-rot","type":"related_entities","external":false},{"from":"conclusion/attention-decay-in-long-context","to":"entity/epistemic-drift","type":"related_entities","external":false},{"from":"conclusion/attention-decay-in-long-context","to":"repo:yuhang-ai-repo-vault","type":"applies_to","external":true},{"from":"conclusion/attention-decay-in-long-context","to":"repo:yhstack","type":"applies_to","external":true},{"from":"conclusion/attention-decay-in-long-context","to":"repo:yuhang-ai-repo-vault/bin/skill_sync.py","type":"enforced_by","external":true},{"from":"conclusion/attention-decay-in-long-context","to":"repo:yhstack/verify/verify_yhstack.py","type":"enforced_by","external":true}],"belief_chains":[],"triadic_bindings":[{"conclusionId":"conclusion/2027-hardware-rt-native-gaussians","claim":"2027 年主流 GPU 将推出光追核心原生求交神经椭球图元，彻底终结纯软件高斯基数排序","status":"solid","applies_to":[],"enforced_by":[],"triadComplete":false},{"conclusionId":"conclusion/2027-microsecond-neural-gi-caching","claim":"2027 年神经高斯将彻底剥离高阶球谐颜色，转向微秒级神经辐射缓存实现动态 PBR 漫反射","status":"solid","applies_to":[],"enforced_by":[],"triadComplete":false},{"conclusionId":"conclusion/2027-topology-dynamic-neural-fluids","claim":"2027 年商业游戏引擎将落地物质点法与高斯生命周期动态分裂绑定的实时流体物理方案","status":"solid","applies_to":[],"enforced_by":[],"triadComplete":false},{"conclusionId":"conclusion/2027-world-model-streaming-lod","claim":"2027 年开放世界游戏引擎将普遍引入端侧轻量视频世界模型作为超视距无缝神经动态 LOD","status":"solid","applies_to":[],"enforced_by":[],"triadComplete":false},{"conclusionId":"conclusion/attention-decay-in-long-context","claim":"长上下文不能完全替代 RAG，直塞文档会导致注意力熵增与事实召回衰减","status":"solid","applies_to":["repo:yuhang-ai-repo-vault","repo:yhstack"],"enforced_by":["repo:yuhang-ai-repo-vault/bin/skill_sync.py","repo:yhstack/verify/verify_yhstack.py"],"triadComplete":true}],"blast_index":{"entity/3d-gaussian-splatting":{"impactedCards":[{"id":"synthesis/neural-physics-and-relighting","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"synthesis/neural-primitive-hardware-evolution","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/2027-hardware-rt-native-gaussians","type":"conclusion","status":"solid","depth":1,"via":"related_entities"},{"id":"conclusion/2027-topology-dynamic-neural-fluids","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[]},"entity/context-rot":{"impactedCards":[{"id":"synthesis/long-context-epistemology","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/attention-decay-in-long-context","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yuhang-ai-repo-vault","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yhstack","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yuhang-ai-repo-vault/bin/skill_sync.py","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yhstack/verify/verify_yhstack.py","depth":2}]},"entity/epistemic-drift":{"impactedCards":[{"id":"entity/context-rot","type":"entity","status":"solid","depth":1,"via":"depends_on"},{"id":"synthesis/long-context-epistemology","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/attention-decay-in-long-context","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yuhang-ai-repo-vault","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yhstack","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yuhang-ai-repo-vault/bin/skill_sync.py","depth":2},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yhstack/verify/verify_yhstack.py","depth":2}]},"entity/hardware-rt-native-primitive":{"impactedCards":[{"id":"synthesis/neural-primitive-hardware-evolution","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/2027-hardware-rt-native-gaussians","type":"conclusion","status":"solid","depth":1,"via":"related_entities"},{"id":"conclusion/2027-microsecond-neural-gi-caching","type":"conclusion","status":"solid","depth":1,"via":"related_entities"},{"id":"conclusion/2027-world-model-streaming-lod","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[]},"entity/implicit-neural-field":{"impactedCards":[{"id":"synthesis/neural-primitive-hardware-evolution","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"}],"impactedExternal":[]},"entity/neural-radiance-caching":{"impactedCards":[{"id":"synthesis/neural-physics-and-relighting","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"synthesis/neural-primitive-hardware-evolution","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/2027-microsecond-neural-gi-caching","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[]},"entity/retrieval-augmented-generation":{"impactedCards":[{"id":"entity/context-rot","type":"entity","status":"solid","depth":1,"via":"contrasts_with"},{"id":"synthesis/long-context-epistemology","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/attention-decay-in-long-context","type":"conclusion","status":"solid","depth":2,"via":"related_entities"}],"impactedExternal":[{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yuhang-ai-repo-vault","depth":3},{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yhstack","depth":3},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yuhang-ai-repo-vault/bin/skill_sync.py","depth":3},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yhstack/verify/verify_yhstack.py","depth":3}]},"entity/topology-dynamic-splatting":{"impactedCards":[{"id":"synthesis/neural-physics-and-relighting","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/2027-topology-dynamic-neural-fluids","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[]},"entity/world-model-neural-lod":{"impactedCards":[{"id":"synthesis/neural-physics-and-relighting","type":"synthesis","status":"solid","depth":1,"via":"includes_entity"},{"id":"conclusion/2027-world-model-streaming-lod","type":"conclusion","status":"solid","depth":1,"via":"related_entities"}],"impactedExternal":[]},"synthesis/long-context-epistemology":{"impactedCards":[],"impactedExternal":[]},"synthesis/neural-physics-and-relighting":{"impactedCards":[],"impactedExternal":[]},"synthesis/neural-primitive-hardware-evolution":{"impactedCards":[],"impactedExternal":[]},"conclusion/2027-hardware-rt-native-gaussians":{"impactedCards":[],"impactedExternal":[]},"conclusion/2027-microsecond-neural-gi-caching":{"impactedCards":[],"impactedExternal":[]},"conclusion/2027-topology-dynamic-neural-fluids":{"impactedCards":[],"impactedExternal":[]},"conclusion/2027-world-model-streaming-lod":{"impactedCards":[],"impactedExternal":[]},"conclusion/attention-decay-in-long-context":{"impactedCards":[],"impactedExternal":[{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yuhang-ai-repo-vault","depth":1},{"from":"conclusion/attention-decay-in-long-context","type":"applies_to","target":"repo:yhstack","depth":1},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yuhang-ai-repo-vault/bin/skill_sync.py","depth":1},{"from":"conclusion/attention-decay-in-long-context","type":"enforced_by","target":"repo:yhstack/verify/verify_yhstack.py","depth":1}]}}};
+const triadBody = document.getElementById('triadBody');
+for (const t of ONTO.triadic_bindings) {
+  const tr = document.createElement('tr');
+  const appliesHtml = t.applies_to.length ? t.applies_to.map(x => '<span class="tag tag-blue">' + x + '</span>').join('') : '<span class="empty">—</span>';
+  const enfHtml = t.enforced_by.length ? t.enforced_by.map(x => '<span class="tag tag-green">' + x + '</span>').join('') : '<span class="empty">unapplied</span>';
+  const badge = t.triadComplete ? '<span class="pill pill-ok">ENFORCED</span>' : '<span class="pill pill-warn">UNAPPLIED</span>';
+  tr.innerHTML = '<td class="mono">' + t.conclusionId + '<br/><span>' + t.claim + '</span></td><td class="nowrap">' + t.status + '</td><td>' + appliesHtml + '</td><td>' + enfHtml + '</td><td class="nowrap">' + badge + '</td>';
+  triadBody.appendChild(tr);
+}
+
+const sel = document.getElementById('nodeSelect');
+for (const n of ONTO.nodes) {
+  const opt = document.createElement('option');
+  opt.value = n.id;
+  opt.textContent = n.id + ' (' + n.status + ')';
+  sel.appendChild(opt);
+}
+function renderBlast(id) {
+  const b = ONTO.blast_index[id] || { impactedCards: [], impactedExternal: [] };
+  const cUl = document.getElementById('blastCards');
+  const eUl = document.getElementById('blastExt');
+  cUl.innerHTML = b.impactedCards.length
+    ? b.impactedCards.map(x => '<li><span class="mono">' + x.id + '</span> (' + x.status + ') via <span class="tag">' + x.via + '</span> depth=' + x.depth + '</li>').join('')
+    : '<li class="empty">No downstream cards depend on this node.</li>';
+  eUl.innerHTML = b.impactedExternal.length
+    ? b.impactedExternal.map(x => '<li><span class="mono">' + x.from + '</span> → <span class="tag tag-green">' + x.type + '</span> → <span class="mono">' + x.target + '</span></li>').join('')
+    : '<li class="empty">No external repos or enforcement hooks bound downstream.</li>';
+}
+sel.addEventListener('change', () => renderBlast(sel.value));
+if (ONTO.nodes.length) {
+  const preferred = ONTO.nodes.find(n => n.id === 'entity/context-rot') || ONTO.nodes[0];
+  sel.value = preferred.id;
+  renderBlast(preferred.id);
+}
+
+const edgeBody = document.getElementById('edgeBody');
+for (const e of ONTO.typed_edges) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td class="mono">' + e.from + '</td><td><span class="tag">' + e.type + '</span></td><td class="mono">' + e.to + '</td>';
+  edgeBody.appendChild(tr);
+}
+</script>
+</body>
+</html>

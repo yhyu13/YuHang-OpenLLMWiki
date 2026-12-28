@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "lint": "node bin/wiki-lint.mjs",
+    "lint:self-test": "node bin/wiki-lint.mjs --self-test",
     "visualize:architecture": "node skills/wiki-visualize/scripts/generate-architecture.mjs",
-    "visualize:architecture:check": "node skills/wiki-visualize/scripts/generate-architecture.mjs --check"
+    "visualize:architecture:check": "node skills/wiki-visualize/scripts/generate-architecture.mjs --check",
+    "visualize:ontology": "node skills/wiki-visualize/scripts/generate-ontology.mjs",
+    "visualize:ontology:check": "node skills/wiki-visualize/scripts/generate-ontology.mjs --check"
   },
   "keywords": [
     "obsidian",
