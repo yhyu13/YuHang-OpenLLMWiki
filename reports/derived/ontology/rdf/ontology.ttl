@@ -1,0 +1,389 @@
+@prefix r: <https://openllmwiki.yhyu13.org/vocab/> .
+@prefix card: <https://openllmwiki.yhyu13.org/card/> .
+@prefix src: <https://openllmwiki.yhyu13.org/source/> .
+@prefix deb: <https://openllmwiki.yhyu13.org/debate/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+card:conclusion%2F2027-hardware-rt-native-gaussians
+  a r:Claim ;
+  r:cardId "conclusion/2027-hardware-rt-native-gaussians" ;
+  r:claimText "预测 2027 年主流 GPU 或基于 RT Core 推进高斯椭球硬件求交以缓解大场景软件基数排序带宽瓶颈" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "仅限基于 2025–2026 年千万级 3DGS 软件基数排序显存带宽瓶颈及 DX12 Work Graphs / RT Core 遍历器早期求交试验所作的 2027 年硬件演进假说；截至 2026 年底尚无已量产主流 GPU 发布原生神经椭球求交图元或淘汰软件基数排序的实证，且受商业工具链 18–24 个月落地迟滞、UE 5.6+ Nanite Early-Z 管线冲突以及移动端/中小场景压缩光栅化（Scaffold-GS / Octree-GS 压缩 10–20 倍）存续空间约束。" ;
+  r:falsifier "若 2027 年底前发布的 NVIDIA/AMD 主流架构 GPU 与 DXR/Vulkan 标准未引入原生各向异性高斯椭球硬件求交图元，或高带宽显存（HBM/GDDR7）配合 Compute Shader 软件基数排序（如排序延迟低于 0.2ms）及专用光栅化 ASIC/NPU 在千万级半透明高斯场景下的帧耗时与综合能效持续优于 RT Core BVH 遍历，则该预测证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L12_2a0e1b0f7f79 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L49-L52_f6d1b8379e5f ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L19-L19_0333fe1e57cd ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L76-L79_563fa321e007 ;
+  prov:wasGeneratedBy deb:2027-hardware-rt-native-gaussians ;
+  r:doNotAssert true .
+
+card:conclusion%2F2027-microsecond-neural-gi-caching
+  a r:Claim ;
+  r:cardId "conclusion/2027-microsecond-neural-gi-caching" ;
+  r:claimText "预测 2027 年神经高斯渲染将推进球谐颜色向 PBR 材质解耦并探索结合神经辐射缓存（NRC）改善动态间接漫反射" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "仅限基于 2024–2026 年 Relightable 3DGS 材质逆分解探索与 SIGGRAPH 2025 Relightable GS 结合 NRC 学术重点所作的 2027 年路线假说；原始语料不含“球谐占 75% 显存”或“微秒级 NRC 延迟”的实测数据，且明确记载动态多光源下神经间接光更新面临严苛实时显存带宽尖峰、重光照塑料感伪影以及 G-Buffer 写入与商业工具链 18–24 个月落地迟滞约束。" ;
+  r:falsifier "若 2027 年底前主流生产级 3DGS 渲染管线仍普遍保留量化压缩球谐函数（SH）或转向传统光照探针及硬件直接路径追踪（含桌面端 120 FPS 实时多弹射路径追踪或移动端 <5W 低功耗路径追踪硬件普及场景），或在线 NRC 在动态多光源下因实时显存带宽尖峰、时间累积拖影与高频接触阴影模糊而无法满足生产帧率与画质门禁，则该预测证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L16-L16_ded460716c9d ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L53-L54_8002cfa72ff6 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L18-L19_c9920baa80c6 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L71-L73_b7bc38d53dce ;
+  prov:wasGeneratedBy deb:2027-microsecond-neural-gi-caching ;
+  r:doNotAssert true .
+
+card:conclusion%2F2027-topology-dynamic-neural-fluids
+  a r:Claim ;
+  r:cardId "conclusion/2027-topology-dynamic-neural-fluids" ;
+  r:claimText "预测 2027 年商业游戏引擎或探索 MPM 与高斯动态裂变湮灭绑定的实时流体仿真，但剧烈拓扑闪烁与管线冲突仍待攻克" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "仅限基于 PhysGaussian (2024) 与 MPM-GS (2025) 学术原型外推的 2027 年商业游戏引擎路线假说；截至 2026 年底，语料已将高斯流体扩展标记为争议路线（contested），液体喷溅与破碎时的离散裂变湮灭严重闪烁、非刚性流体撕裂破面、UE 5.6+/Unity 半透明混合与 Nanite Early-Z 根本管线冲突以及 18–24 个月商业工具链落地迟滞均未在量产引擎中解决。" ;
+  r:falsifier "若 2027 年底前主流商业游戏引擎（Unreal Engine / Unity）正式版未上线生产级 MPM-GS 动态分裂实时流体方案，或高斯基元在剧烈剪切与液体喷溅下的高频针状闪烁、流形高光破碎及半透明管线冲突使其继续被经典屏幕空间流体（Screen-Space Fluid）、传统粒子或高速网格提取（如单帧 <1ms / 120 FPS 零伪影 Neural SDF 或 Marching Cubes）管线压制，则该预测证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L15-L15_b4edbbb17b12 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L17-L19_68ca6f9237d0 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L66-L67_1aad63e21a7a ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L79-L79_5cef96eca1ce ;
+  prov:wasGeneratedBy deb:2027-topology-dynamic-neural-fluids ;
+  r:doNotAssert true .
+
+card:conclusion%2F2027-world-model-streaming-lod
+  a r:Claim ;
+  r:cardId "conclusion/2027-world-model-streaming-lod" ;
+  r:claimText "针对大场景 3DGS 显存与多分辨率 LOD 瓶颈，假说预测 2027 年开放世界引擎或探索端侧视频世界模型承担超视距动态 LOD" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "仅作为针对大规模高斯基元存储显存开销与多分辨率 LOD 缺失痛点提出的外推性 2027 年路线假说；全量原始语料零处出现“端侧轻量视频世界模型”或“1000 米超视距流式全景生成”的文献与实验记录，语料已验证的大场景显存缓解路径为 Scaffold-GS / Octree-GS 锚点量化压缩（10–20 倍），且该假说面临确定性 G-Buffer 合流铁律与商业工具链落地迟滞双重约束。" ;
+  r:falsifier "若 2027 年底前主流开放世界商业游戏引擎未普遍采用端侧轻量视频世界模型渲染 1000 米外超视距远景，而是继续依赖分层几何流式加载（如 Nanite / HLOD 或 PCI-E 6.0/7.0 直通 SSD 虚拟几何流式读取）或空间锚点压缩多分辨率高斯（Scaffold-GS / Octree-GS），或端侧生成式远景因几何幻觉、多视角时空闪烁及远距射线碰撞穿帮被生产管线否决，则该预测证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-history-2015-2023%2Emd%23L34-L34_581a142253c5 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L10_55c667c677c1 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L51-L52_cf05570aa3f2 ;
+  prov:wasDerivedFrom src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L79-L79_5cef96eca1ce ;
+  prov:wasGeneratedBy deb:2027-world-model-streaming-lod ;
+  r:doNotAssert true .
+
+card:conclusion%2Fattention-decay-in-long-context
+  a r:Claim ;
+  r:cardId "conclusion/attention-decay-in-long-context" ;
+  r:claimText "受管知识库与 Agent 工具链须保留外置结构化检索（RAG）上下文预算门禁，禁止盲目全量直塞长文档以防信噪比稀释与上下文腐烂" ;
+  r:status "guard" ;
+  r:epistemicZone "truth_core" ;
+  r:scopeBoundary "严格限定于受管知识库与 Agent 工具链仓库（repo:yuhang-ai-repo-vault 与 repo:yhstack，由 bin/skill_sync.py 与 verify/verify_yhstack.py 强制守护）的 128k–2M 上下文预算与外置结构化实体检索（RAG）工程防护规范（guard），重点防范几十篇原文档盲目堆叠与多轮长会话未纠正假设累积引发的信噪比稀释、中间段注意力低谷及自强化认知漂移；不包含跨一切底层模型架构的普适定量注意力熵增定律断言（已剥离至 split_auxiliary）。" ;
+  r:falsifier "在受管仓库目标工作负载（几十篇多源文档跨段推理及含噪声多轮长对话）的受控 A/B 基准评测中，若 1M–2M 全量直塞在中段事实召回率、多轮抗认知漂移稳健性及推理成本延迟上均持续持平或优于外置结构化实体检索（RAG），且单轮跨段语义完整性收益显著覆盖背景噪声稀释成本，则该架构防护门禁废止。" ;
+  prov:wasDerivedFrom src:span_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L11-L18_0a58ef447802 ;
+  prov:wasGeneratedBy deb:attention-decay-in-long-context ;
+  r:assertedTruth true ;
+  r:appliesTo "repo:yuhang-ai-repo-vault" ;
+  r:appliesTo "repo:yhstack" .
+
+card:conclusion%2Fattention-decay-in-long-context--agnostic
+  a r:Claim ;
+  r:cardId "conclusion/attention-decay-in-long-context--agnostic" ;
+  r:claimText "跨不同底层架构的百万级长上下文模型在直塞多文档时普适发生软注意力熵增与中段事实召回定量衰减" ;
+  r:status "agnostic" ;
+  r:epistemicZone "auxiliary" ;
+  r:scopeBoundary "涵盖原卡越界宣称的跨多款不同底层旗舰架构（稠密软注意力、高维稀疏注意力、线性注意力或混合状态空间模型）且独立于多轮会话口误污染与 Prompt 格式变量的 128k–2M 单轮多文档直塞注意力熵增及中段召回衰减普适经验假说；当前 raw/ 语料仅含 18 行定性对话记录，无任何跨架构受控定量实验数据支撑。" ;
+  r:falsifier "若受控跨架构基准实验证明至少一类现役百万级长上下文架构在固定 Prompt 格式与单轮洁净多文档输入后，中段事实召回率与跨段推理准确率未随背景文档填充发生统计显著衰减，或注意力权重分布未呈现系统性熵增平缓化，则该跨架构普适经验衰减假说证伪。" ;
+  prov:wasDerivedFrom src:span_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L13-L18_028faf342ce1 ;
+  prov:wasGeneratedBy deb:attention-decay-in-long-context--agnostic ;
+  r:lineageParent card:conclusion%2Fattention-decay-in-long-context ;
+  r:doNotAssert true .
+
+card:entity%2F3d-gaussian-splatting
+  a skos:Concept ;
+  r:cardId "entity/3d-gaussian-splatting" ;
+  skos:prefLabel "3d-gaussian-splatting" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Fcontext-rot
+  a skos:Concept ;
+  r:cardId "entity/context-rot" ;
+  skos:prefLabel "context-rot" ;
+  r:status "solid" ;
+  r:category "concept" ;
+  r:requires card:entity%2Fepistemic-drift .
+
+card:entity%2Fepistemic-drift
+  a skos:Concept ;
+  r:cardId "entity/epistemic-drift" ;
+  skos:prefLabel "epistemic-drift" ;
+  r:status "solid" ;
+  r:category "concept" .
+
+card:entity%2Fhardware-rt-native-primitive
+  a skos:Concept ;
+  r:cardId "entity/hardware-rt-native-primitive" ;
+  skos:prefLabel "hardware-rt-native-primitive" ;
+  r:status "provisional" ;
+  r:category "architecture" .
+
+card:entity%2Fimplicit-neural-field
+  a skos:Concept ;
+  r:cardId "entity/implicit-neural-field" ;
+  skos:prefLabel "implicit-neural-field" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Fneural-radiance-caching
+  a skos:Concept ;
+  r:cardId "entity/neural-radiance-caching" ;
+  skos:prefLabel "neural-radiance-caching" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Fretrieval-augmented-generation
+  a skos:Concept ;
+  r:cardId "entity/retrieval-augmented-generation" ;
+  skos:prefLabel "retrieval-augmented-generation" ;
+  r:status "solid" ;
+  r:category "architecture" .
+
+card:entity%2Ftopology-dynamic-splatting
+  a skos:Concept ;
+  r:cardId "entity/topology-dynamic-splatting" ;
+  skos:prefLabel "topology-dynamic-splatting" ;
+  r:status "provisional" ;
+  r:category "concept" .
+
+card:entity%2Fworld-model-neural-lod
+  a skos:Concept ;
+  r:cardId "entity/world-model-neural-lod" ;
+  skos:prefLabel "world-model-neural-lod" ;
+  r:status "provisional" ;
+  r:category "pattern" .
+
+card:synthesis%2Flong-context-epistemology
+  a r:Synthesis ;
+  r:cardId "synthesis/long-context-epistemology" ;
+  rdfs:label "超长上下文处理中的认识论张力：直塞上下文 vs 外置 RAG 检索" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2Fcontext-rot ;
+  r:includesEntity card:entity%2Fepistemic-drift ;
+  r:includesEntity card:entity%2Fretrieval-augmented-generation .
+
+card:synthesis%2Fneural-physics-and-relighting
+  a r:Synthesis ;
+  r:cardId "synthesis/neural-physics-and-relighting" ;
+  rdfs:label "动态物理连续性与真实全局重光照的工业化闭环" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2F3d-gaussian-splatting ;
+  r:includesEntity card:entity%2Fneural-radiance-caching ;
+  r:includesEntity card:entity%2Ftopology-dynamic-splatting ;
+  r:includesEntity card:entity%2Fworld-model-neural-lod .
+
+card:synthesis%2Fneural-primitive-hardware-evolution
+  a r:Synthesis ;
+  r:cardId "synthesis/neural-primitive-hardware-evolution" ;
+  rdfs:label "基元表征与 GPU 硬件架构的不可逆合流：从隐式射线步进到硬件光追原生图元" ;
+  r:status "solid" ;
+  r:includesEntity card:entity%2F3d-gaussian-splatting ;
+  r:includesEntity card:entity%2Fhardware-rt-native-primitive ;
+  r:includesEntity card:entity%2Fimplicit-neural-field ;
+  r:includesEntity card:entity%2Fneural-radiance-caching .
+
+deb:2027-hardware-rt-native-gaussians a prov:Activity ;
+  r:receiptPath "debates/2027-hardware-rt-native-gaussians.md" .
+
+deb:2027-microsecond-neural-gi-caching a prov:Activity ;
+  r:receiptPath "debates/2027-microsecond-neural-gi-caching.md" .
+
+deb:2027-topology-dynamic-neural-fluids a prov:Activity ;
+  r:receiptPath "debates/2027-topology-dynamic-neural-fluids.md" .
+
+deb:2027-world-model-streaming-lod a prov:Activity ;
+  r:receiptPath "debates/2027-world-model-streaming-lod.md" .
+
+deb:attention-decay-in-long-context a prov:Activity ;
+  r:receiptPath "debates/attention-decay-in-long-context.md" .
+
+deb:attention-decay-in-long-context--agnostic a prov:Activity ;
+  r:receiptPath "debates/attention-decay-in-long-context--agnostic.md" .
+
+src:raw_raw%2Fdocuments%2Fneural-rendering-history-2015-2023%2Emd a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-history-2015-2023.md" .
+
+src:raw_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" .
+
+src:raw_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" .
+
+src:raw_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-report.md" .
+
+src:raw_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd a r:Source ;
+  r:rawPath "raw/sessions/2026-12-11-rag-vs-finetuning.md" .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-history-2015-2023%2Emd%23L34-L34_581a142253c5 a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-history-2015-2023.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-history-2015-2023%2Emd%23L34-L34_581a142253c5 .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L10_55c667c677c1 a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L10_55c667c677c1 .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L12_2a0e1b0f7f79 a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L12_2a0e1b0f7f79 .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L15-L15_b4edbbb17b12 a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L15-L15_b4edbbb17b12 .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L16-L16_ded460716c9d a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L16-L16_ded460716c9d .
+
+src:span_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea a r:Source ;
+  r:rawPath "raw/documents/neural-rendering-state-2024-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L17-L19_68ca6f9237d0 a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L17-L19_68ca6f9237d0 .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L18-L19_c9920baa80c6 a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L18-L19_c9920baa80c6 .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L19-L19_0333fe1e57cd a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L19-L19_0333fe1e57cd .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L66-L67_1aad63e21a7a a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L66-L67_1aad63e21a7a .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L71-L73_b7bc38d53dce a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L71-L73_b7bc38d53dce .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L76-L79_563fa321e007 a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L76-L79_563fa321e007 .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L79-L79_5cef96eca1ce a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-full-2015-2026.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L79-L79_5cef96eca1ce .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L49-L52_f6d1b8379e5f a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-report.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L49-L52_f6d1b8379e5f .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L51-L52_cf05570aa3f2 a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-report.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L51-L52_cf05570aa3f2 .
+
+src:span_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L53-L54_8002cfa72ff6 a r:Source ;
+  r:rawPath "raw/documents/walk-forward-backtest-report.md" ;
+  r:fragment src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L53-L54_8002cfa72ff6 .
+
+src:span_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L11-L18_0a58ef447802 a r:Source ;
+  r:rawPath "raw/sessions/2026-12-11-rag-vs-finetuning.md" ;
+  r:fragment src:frag_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L11-L18_0a58ef447802 .
+
+src:span_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L13-L18_028faf342ce1 a r:Source ;
+  r:rawPath "raw/sessions/2026-12-11-rag-vs-finetuning.md" ;
+  r:fragment src:frag_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L13-L18_028faf342ce1 .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-history-2015-2023%2Emd%23L34-L34_581a142253c5 a r:Fragment ;
+  r:start 34 ;
+  r:end 34 ;
+  r:sha256 "581a142253c519749dc719253bec9dc1b8779a5e2be1ce4a053bca863dd087e3" .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L10_55c667c677c1 a r:Fragment ;
+  r:start 10 ;
+  r:end 10 ;
+  r:sha256 "55c667c677c147d57ececa97e90f2d41dcde1c7120d1f603196d098045a9dd3e" .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L10-L12_2a0e1b0f7f79 a r:Fragment ;
+  r:start 10 ;
+  r:end 12 ;
+  r:sha256 "2a0e1b0f7f79a6278189415850ea20abff27c79d2d67703b2b5724f3dd476ee0" .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L15-L15_b4edbbb17b12 a r:Fragment ;
+  r:start 15 ;
+  r:end 15 ;
+  r:sha256 "b4edbbb17b12f7490c873e3439ac9f42c7028a34b2f20fa42d0f3925f50f2251" .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L16-L16_ded460716c9d a r:Fragment ;
+  r:start 16 ;
+  r:end 16 ;
+  r:sha256 "ded460716c9d4419dc4544e52674a9c39ffa2cfffaaaf3d0e555caa145a30922" .
+
+src:frag_raw%2Fdocuments%2Fneural-rendering-state-2024-2026%2Emd%23L19-L20_209d5568bfea a r:Fragment ;
+  r:start 19 ;
+  r:end 20 ;
+  r:sha256 "209d5568bfea7edda6025c635a8b752fff9b72d30c43fab401e47ba689334624" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L17-L19_68ca6f9237d0 a r:Fragment ;
+  r:start 17 ;
+  r:end 19 ;
+  r:sha256 "68ca6f9237d0371b745e81e23bb164d8a040bf8f69238f9065b6624112b218f7" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L18-L19_c9920baa80c6 a r:Fragment ;
+  r:start 18 ;
+  r:end 19 ;
+  r:sha256 "c9920baa80c6a7dd36cee92052846400eecaa838f5ddc5ed53a4a77689f1b5e8" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L19-L19_0333fe1e57cd a r:Fragment ;
+  r:start 19 ;
+  r:end 19 ;
+  r:sha256 "0333fe1e57cd8627be1ea093e0c2d346293493b950cce122f87325b67e3911bd" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L66-L67_1aad63e21a7a a r:Fragment ;
+  r:start 66 ;
+  r:end 67 ;
+  r:sha256 "1aad63e21a7a84701d308192b151c71845b071f40686a572989fd6ada7a3c952" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L71-L73_b7bc38d53dce a r:Fragment ;
+  r:start 71 ;
+  r:end 73 ;
+  r:sha256 "b7bc38d53dced9ac1398a9b46c7f9c04e24d5aa785922511f2fd0b0f12e2b410" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L76-L79_563fa321e007 a r:Fragment ;
+  r:start 76 ;
+  r:end 79 ;
+  r:sha256 "563fa321e0077b4f8009787b08d3fac19ca6efe086f9c84b2dcc66de6e757f1f" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-full-2015-2026%2Emd%23L79-L79_5cef96eca1ce a r:Fragment ;
+  r:start 79 ;
+  r:end 79 ;
+  r:sha256 "5cef96eca1ce849221bda26aacc034b938a9d554675c262343b5d2bbcb92d8da" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L49-L52_f6d1b8379e5f a r:Fragment ;
+  r:start 49 ;
+  r:end 52 ;
+  r:sha256 "f6d1b8379e5fcef9bebdf6df7a4e4e3ed82beecaf1aea42f0ada569d38041f7b" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L51-L52_cf05570aa3f2 a r:Fragment ;
+  r:start 51 ;
+  r:end 52 ;
+  r:sha256 "cf05570aa3f2f447bd4a792daf1cb435fc6ac311364a8a5a3ead77becf356dbc" .
+
+src:frag_raw%2Fdocuments%2Fwalk-forward-backtest-report%2Emd%23L53-L54_8002cfa72ff6 a r:Fragment ;
+  r:start 53 ;
+  r:end 54 ;
+  r:sha256 "8002cfa72ff6e619640e39f9fffd66ddd3e99630b9f617c26ae13f325c10e410" .
+
+src:frag_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L11-L18_0a58ef447802 a r:Fragment ;
+  r:start 11 ;
+  r:end 18 ;
+  r:sha256 "0a58ef447802c1f61e810039fcd1905b4b80df6a7ad7726531cd88c0dcb51a7e" .
+
+src:frag_raw%2Fsessions%2F2026-12-11-rag-vs-finetuning%2Emd%23L13-L18_028faf342ce1 a r:Fragment ;
+  r:start 13 ;
+  r:end 18 ;
+  r:sha256 "028faf342ce15158344e8f04de39679898e37d4d3d87fce2eb38d10601432c13" .
