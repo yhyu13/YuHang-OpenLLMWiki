@@ -731,3 +731,425 @@ updated: 2026-12-29
     assert.ok(rSupCyc.errors.some((e) => e.code === 'ONTO-04' && e.msg.includes('演化闭环')));
   });
 });
+
+// ============================================================================
+// Task 3 Tests: Dual-Target Ontology Compiler (v2 JSON + HTML + RDF/SHACL) & query-ontology CLI
+// ============================================================================
+
+const GENERATE_ONTO_SCRIPT = path.join(REPO_ROOT, 'skills/wiki-visualize/scripts/generate-ontology.mjs');
+const QUERY_ONTO_SCRIPT = path.join(REPO_ROOT, 'bin/query-ontology.mjs');
+const VENV_PYTHON = 'C:/Git-repo-AI/.scratch/wiki-ontology-debate/.venv/Scripts/python.exe';
+
+function buildRichV2OntologyFixture() {
+  const f = buildHealthyV2Fixture();
+  // Add Chinese + "quotes" + LaTeX $O(\log N)$ + entity-mediated depends_on chain + unreferenced raw file + archived conclusion
+  const rawLatex = '# 中文证据与复杂度\nLine 2 complexity is "strict" $O(\\log N)$ under tree index\n';
+  const hashLatex12 = sha256Text('# 中文证据与复杂度\nLine 2 complexity is "strict" $O(\\log N)$ under tree index');
+  const hashGood12 = sha256Text('# Raw Good Evidence\nLine 2 empirical observation');
+
+  f['raw/中文-latex.md'] = rawLatex;
+  f['raw/unreferenced.md'] = '# Unreferenced Raw Note\nLine 2 unused yet\n';
+
+  // Entity that depends_on conclusion/c-base, and a verified conclusion depending on that entity (tests M4 parity across entity chains!)
+  f['entity/e-bridge-中文.md'] = `---
+type: entity
+category: architecture
+status: solid
+created: 2026-12-29
+updated: 2026-12-29
+depends_on:
+  - "[[conclusion/c-base]]"
+---
+# 中文桥接实体 "Bridge" $O(\\log N)$
+### 定义
+Bridges conclusion to downstream claim via entity depends_on.
+`;
+
+  f['debates/c-latex.md'] = `---
+target_card: "conclusion/c-latex-中文"
+verdict_status: verified
+counsel_run_id: "run-counsel-101"
+prosecutor_run_id: "run-prosecutor-102"
+judge_run_id: "run-judge-103"
+---
+# Debate Receipt for c-latex-中文
+`;
+
+  f['conclusion/c-latex-中文.md'] = `---
+type: conclusion
+claim: "中文结论：\\"引号\\"与 LaTeX $O(\\\\log N)$ 转义在桥接依赖下零语法错误"
+status: verified
+confidence: fact
+scope_boundary: "UTF-8 Turtle parser with \\"quoted\\" literals and $O(\\\\log N)$ math"
+depends_on:
+  - "[[entity/e-bridge-中文]]"
+contradicts:
+  - "[[conclusion/c-forecast]]"
+evidence_sources:
+  - "[[raw/中文-latex.md#L1-L2|中文 LaTeX 证据]]"
+evidence_hashes:
+  - "raw/中文-latex.md#L1-L2:${hashLatex12}"
+related_entities:
+  - "[[entity/e-bridge-中文]]"
+falsification_condition: "若 rdflib 解析 \\"引号\\" 或 $O(\\\\log N)$ 抛出 BadSyntax 则本结论证伪"
+strongest_dissent: "手写字符串拼接极易遗漏反斜杠先转义顺序导致语法崩溃"
+debate_ref: "debates/c-latex.md"
+updated: 2026-12-29
+---
+# Latex & Chinese Claim
+`;
+
+  f['conclusion/c-archived.md'] = `---
+type: conclusion
+claim: "已归档旧结论：不参与 Truth Core 亦不计入活跃辅助撤稿集合"
+status: archived
+confidence: hypothesis
+scope_boundary: "Historical archived schema migration record"
+depends_on:
+  - "[[conclusion/c-base]]"
+evidence_sources:
+  - "[[raw/good.md#L1-L2]]"
+evidence_hashes:
+  - "raw/good.md#L1-L2:${hashGood12}"
+related_entities:
+  - "[[entity/e-core]]"
+falsification_condition: "归档卡片永不发射 assertedTruth true 亦不进入撤稿活跃集"
+strongest_dissent: "保留在仓库中以供历史演化审计溯源"
+updated: 2026-12-29
+---
+# Archived Claim
+`;
+
+  return f;
+}
+
+test('Task 3.1: package.json defines ontology:query and ontology:verify-rdf, and generate-ontology.mjs exports v2 API cleanly', async () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts['ontology:query'], 'node bin/query-ontology.mjs');
+  assert.equal(pkg.scripts['ontology:verify-rdf'], 'node bin/query-ontology.mjs verify-rdf');
+
+  const genMod = await import('../skills/wiki-visualize/scripts/generate-ontology.mjs');
+  assert.equal(typeof genMod.buildOntologyModel, 'function');
+  assert.equal(typeof genMod.emitRdfArtifacts, 'function');
+});
+
+test('Task 3.2: buildOntologyModel compiles v2 dual-zone model (< 1000 ms) and hashes debates/*.md', async () => {
+  const genMod = await import('../skills/wiki-visualize/scripts/generate-ontology.mjs');
+  assert.equal(typeof genMod.buildOntologyModel, 'function');
+  assert.equal(typeof genMod.emitRdfArtifacts, 'function');
+
+  withTempDir('wiki-onto-v2-model-', (dir) => {
+    writeFiles(dir, buildRichV2OntologyFixture());
+
+    const t0 = performance.now();
+    const model = genMod.buildOntologyModel(dir);
+    const lint = wikiLint.runWikiLint(dir, { checkGitRaw: false });
+    const outRdfDir = path.join(dir, 'reports/derived/ontology/rdf');
+    genMod.emitRdfArtifacts(model, lint, outRdfDir);
+    const elapsedMs = performance.now() - t0;
+    assert.ok(elapsedMs < 1000, `Expected ontology v2 compile < 1000ms, got ${elapsedMs.toFixed(1)}ms`);
+
+    assert.equal(model.schema, 'wiki-visualize/ontology/v2');
+    assert.equal(model.generator_version, '2.0.0');
+    assert.equal(model.derived, true);
+    assert.equal(model.do_not_edit, true);
+
+    assert.equal(model.counts.truth_core_conclusions, 3); // c-base, c-downstream, c-latex-中文
+    assert.equal(model.counts.enforced_truth_core_conclusions, 1); // c-downstream
+    assert.equal(model.counts.auxiliary_refuted, 1); // c-base--refuted
+    assert.equal(model.counts.auxiliary_agnostic, 1); // c-forecast
+    assert.equal(model.counts.lint_errors, 0);
+    assert.ok(model.counts.belief_chains >= 3); // supersedes, superseded_by, contradicts
+
+    // Nodes metadata & assertable separation
+    const cBaseNode = model.nodes.find((n) => n.id === 'conclusion/c-base');
+    assert.equal(cBaseNode.epistemic_zone, 'truth_core');
+    assert.equal(cBaseNode.assertable, true);
+    assert.equal(cBaseNode.debate_ref, 'debates/c-base.md');
+
+    const cRefNode = model.nodes.find((n) => n.id === 'conclusion/c-base--refuted');
+    assert.equal(cRefNode.epistemic_zone, 'auxiliary');
+    assert.equal(cRefNode.assertable, false);
+    assert.equal(cRefNode.lineage_parent, 'conclusion/c-base');
+
+    const cArchNode = model.nodes.find((n) => n.id === 'conclusion/c-archived');
+    assert.equal(cArchNode.epistemic_zone, 'archived');
+    assert.equal(cArchNode.assertable, false);
+
+    // truth_core & asserted_edges purity
+    assert.equal(model.truth_core.assertable, true);
+    assert.deepEqual(
+      model.truth_core.conclusions.map((c) => c.id).sort(),
+      ['conclusion/c-base', 'conclusion/c-downstream', 'conclusion/c-latex-中文'].sort(),
+    );
+    const auxAndArchIds = new Set([
+      'conclusion/c-base--refuted',
+      'conclusion/c-forecast',
+      'conclusion/c-archived',
+    ]);
+    for (const e of model.truth_core.asserted_edges) {
+      assert.equal(auxAndArchIds.has(e.from), false, `Auxiliary/archived edge leaked into asserted_edges: ${JSON.stringify(e)}`);
+    }
+    assert.equal(model.truth_core.triadic_bindings.length, 3);
+    const enforcedBinding = model.truth_core.triadic_bindings.find((b) => b.conclusionId === 'conclusion/c-downstream');
+    assert.equal(enforcedBinding.triadComplete, true);
+
+    // auxiliary_ledger
+    assert.equal(model.auxiliary_ledger.do_not_assert, true);
+    assert.equal(model.auxiliary_ledger.refuted.length, 1);
+    assert.equal(model.auxiliary_ledger.refuted[0].id, 'conclusion/c-base--refuted');
+    assert.ok(model.auxiliary_ledger.refuted[0].counterexample.includes('raw/bad.md'));
+    assert.equal(model.auxiliary_ledger.agnostic.length, 1);
+    assert.equal(model.auxiliary_ledger.agnostic[0].id, 'conclusion/c-forecast');
+    assert.equal(model.auxiliary_ledger.agnostic[0].agnostic_reason, 'forecast_hypothesis');
+
+    // belief_chains with zones
+    assert.ok(
+      model.belief_chains.some(
+        (b) =>
+          b.relation === 'supersedes' &&
+          b.from === 'conclusion/c-base' &&
+          b.fromZone === 'truth_core' &&
+          b.to === 'conclusion/c-base--refuted' &&
+          b.toZone === 'auxiliary',
+      ),
+    );
+    assert.ok(
+      model.belief_chains.some(
+        (b) =>
+          b.relation === 'contradicts' &&
+          b.from === 'conclusion/c-latex-中文' &&
+          b.fromZone === 'truth_core' &&
+          b.to === 'conclusion/c-forecast' &&
+          b.toZone === 'auxiliary',
+      ),
+    );
+
+    // source_withdrawal_index covers entity-mediated depends_on chains & unreferenced raw files
+    assert.ok('raw/unreferenced.md' in model.source_withdrawal_index);
+    assert.deepEqual(model.source_withdrawal_index['raw/unreferenced.md'].impactedTruthCore, []);
+    assert.deepEqual(
+      model.source_withdrawal_index['raw/good.md'].impactedTruthCore,
+      ['conclusion/c-base', 'conclusion/c-downstream', 'conclusion/c-latex-中文'].sort(),
+    );
+
+    // Modifying debates/*.md must change source_hash
+    const hashBefore = model.source_hash;
+    fs.appendFileSync(path.join(dir, 'debates/c-base.md'), '\nAdditional judge note.\n', 'utf8');
+    const modelAfter = genMod.buildOntologyModel(dir);
+    assert.notEqual(modelAfter.source_hash, hashBefore);
+  });
+});
+
+test('Task 3.3: generate-ontology.mjs CLI writes offline HTML (4 sections, 0 CDN) + RDF artifacts + --check gate', () => {
+  withTempDir('wiki-onto-v2-cli-', (dir) => {
+    writeFiles(dir, buildRichV2OntologyFixture());
+
+    execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir], { encoding: 'utf8' });
+
+    const outDir = path.join(dir, 'reports/derived/ontology');
+    const htmlPath = path.join(outDir, 'index.html');
+    const jsonPath = path.join(outDir, 'ontology.json');
+    const ttlPath = path.join(outDir, 'rdf/ontology.ttl');
+    const shapesPath = path.join(outDir, 'rdf/shapes.ttl');
+    const dnaQueryPath = path.join(outDir, 'rdf/queries/do-not-assert.rq');
+    const affQueryPath = path.join(outDir, 'rdf/queries/affected.rq');
+
+    for (const p of [htmlPath, jsonPath, ttlPath, shapesPath, dnaQueryPath, affQueryPath]) {
+      assert.equal(fs.existsSync(p), true, `Missing generated artifact: ${p}`);
+    }
+
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    assert.equal(/(?:src|href)\s*=\s*["']https?:\/\//i.test(html), false, 'HTML must have 0 external CDN links');
+    assert.equal(/@import\s+url\(["']?https?:\/\//i.test(html), false, 'HTML CSS must have 0 external imports');
+    assert.ok(html.includes('Primary Truth Core'));
+    assert.ok(html.includes('DO NOT ASSERT AS FACT'));
+    assert.ok(html.includes('Refuted Dead-Ends'));
+    assert.ok(html.includes('Agnostic'));
+    assert.ok(html.includes('Debate Receipt'));
+    assert.ok(html.includes('Blast-Radius'));
+
+    const ttl = fs.readFileSync(ttlPath, 'utf8');
+    assert.ok(ttl.includes('r:assertedTruth true'));
+    assert.ok(ttl.includes('r:doNotAssert true'));
+
+    const shapes = fs.readFileSync(shapesPath, 'utf8');
+    assert.ok(shapes.includes('owl:Class rdfs:subClassOf rdfs:Class'));
+    assert.ok(shapes.includes('owl:DatatypeProperty rdfs:subClassOf rdf:Property'));
+    assert.ok(shapes.includes('sh:sparql'));
+
+    // --check passes when up to date
+    const checkOut = execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir, '--check'], {
+      encoding: 'utf8',
+    });
+    assert.ok(checkOut.includes('PASS'));
+
+    // --check fails if rdf/ontology.ttl is missing
+    fs.unlinkSync(ttlPath);
+    assert.throws(() => {
+      execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir, '--check'], {
+        encoding: 'utf8',
+        stdio: 'pipe',
+      });
+    });
+  });
+});
+
+test('Task 3.4: bin/query-ontology.mjs ask, withdraw, auxiliary, verify-rdf (M4 100% parity) & --self-test', () => {
+  withTempDir('wiki-onto-v2-query-', (dir) => {
+    writeFiles(dir, buildRichV2OntologyFixture());
+
+    // 1. ask works even before derived ontology.json is written on disk
+    const askText = execFileSync(process.execPath, [QUERY_ONTO_SCRIPT, '--root', dir, 'ask', '观测规律'], {
+      encoding: 'utf8',
+    });
+    assert.ok(askText.includes('TRUTH_CORE'));
+    assert.ok(askText.includes('AUXILIARY_DO_NOT_ASSERT'));
+
+    const askJson = JSON.parse(
+      execFileSync(process.execPath, [QUERY_ONTO_SCRIPT, '--root', dir, 'ask', 'c-base', '--json'], {
+        encoding: 'utf8',
+      }),
+    );
+    assert.equal(askJson.truth_core.assertable, true);
+    assert.ok(askJson.truth_core.conclusions.some((c) => c.id === 'conclusion/c-base'));
+    assert.equal(askJson.auxiliary_do_not_assert.do_not_assert, true);
+    assert.ok(askJson.auxiliary_do_not_assert.refuted.some((c) => c.id === 'conclusion/c-base--refuted'));
+
+    // 2. withdraw + --canonical-roots
+    const wBad = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, 'withdraw', 'raw/bad.md', '--canonical-roots', '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.deepEqual(wBad.impactedTruthCore, []);
+    assert.deepEqual(wBad.impactedAuxiliary, ['conclusion/c-base--refuted']);
+    assert.deepEqual(wBad.canonicalRootIds, ['conclusion/c-base']);
+
+    const wGood = JSON.parse(
+      execFileSync(process.execPath, [QUERY_ONTO_SCRIPT, '--root', dir, 'withdraw', 'raw/good.md', '--json'], {
+        encoding: 'utf8',
+      }),
+    );
+    assert.deepEqual(
+      wGood.impactedTruthCore,
+      ['conclusion/c-base', 'conclusion/c-downstream', 'conclusion/c-latex-中文'].sort(),
+    );
+
+    // 3. auxiliary [--status refuted|agnostic]
+    const auxRef = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, 'auxiliary', '--status', 'refuted', '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.equal(auxRef.do_not_assert, true);
+    assert.equal(auxRef.refuted.length, 1);
+    assert.equal(auxRef.refuted[0].id, 'conclusion/c-base--refuted');
+
+    const auxAgn = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, 'auxiliary', '--status', 'agnostic', '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.equal(auxAgn.agnostic.length, 1);
+    assert.equal(auxAgn.agnostic[0].id, 'conclusion/c-forecast');
+
+    // 4. Generate derived artifacts and run verify-rdf (pyshacl + do-not-assert.rq + affected.rq M4 100% parity)
+    execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir], { encoding: 'utf8' });
+    const verifyRes = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, '--python', VENV_PYTHON, 'verify-rdf', '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.equal(verifyRes.ok, true, JSON.stringify(verifyRes));
+    assert.equal(verifyRes.shacl.conforms, true);
+    assert.equal(verifyRes.do_not_assert.ok, true);
+    assert.equal(verifyRes.affected_parity.ok, true);
+    assert.deepEqual(verifyRes.affected_parity.mismatches, []);
+
+    // 5. Mutating ontology.ttl so refuted claim asserts r:assertedTruth true must fail verify-rdf!
+    const ttlPath = path.join(dir, 'reports/derived/ontology/rdf/ontology.ttl');
+    const origTtl = fs.readFileSync(ttlPath, 'utf8');
+    // Inject r:assertedTruth true onto refuted claim
+    const mutatedTtl = origTtl.replace(
+      /(r:cardId "conclusion\/c-base--refuted"[\s\S]*?r:doNotAssert true)/,
+      '$1 ;\n  r:assertedTruth true',
+    );
+    assert.notEqual(mutatedTtl, origTtl, 'Expected regex to inject r:assertedTruth true onto refuted claim');
+    fs.writeFileSync(ttlPath, mutatedTtl, 'utf8');
+
+    assert.throws(() => {
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, '--python', VENV_PYTHON, 'verify-rdf', '--json'],
+        { encoding: 'utf8', stdio: 'pipe' },
+      );
+    });
+  });
+
+  // 6. Built-in verify-rdf --self-test must pass exit 0
+  const selfTestOut = execFileSync(
+    process.execPath,
+    [QUERY_ONTO_SCRIPT, '--python', VENV_PYTHON, 'verify-rdf', '--self-test'],
+    { encoding: 'utf8' },
+  );
+  assert.ok(selfTestOut.includes('PASS'));
+});
+
+test('Task 3.5: shapes.ttl passes frozen-graph pySHACL 0.40.2 check and r:FragmentShape rejects start > end or bad sha256', () => {
+  withTempDir('wiki-onto-v2-shacl-edge-', (dir) => {
+    writeFiles(dir, buildRichV2OntologyFixture());
+    execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir], { encoding: 'utf8' });
+
+    const rdfDir = path.join(dir, 'reports/derived/ontology/rdf');
+    const ttlPath = path.join(rdfDir, 'ontology.ttl');
+    const shapesPath = path.join(rdfDir, 'shapes.ttl');
+
+    // 1. Frozen shapes graph never calls sg.add(...)
+    const pyFrozen = [
+      'import rdflib, pyshacl',
+      `dg = rdflib.Graph().parse(r"${ttlPath}", format="turtle")`,
+      `sg = rdflib.Graph().parse(r"${shapesPath}", format="turtle")`,
+      'def fail_add(*a, **kw): raise RuntimeError("MUTATED FROZEN SHAPES GRAPH")',
+      'sg.add = fail_add',
+      'conforms, _, _ = pyshacl.validate(dg, shacl_graph=sg, advanced=True)',
+      'assert conforms is True',
+      'print("FROZEN_OK")',
+    ].join('\n');
+    const frozenOut = execFileSync(VENV_PYTHON, ['-c', pyFrozen], { encoding: 'utf8' });
+    assert.equal(frozenOut.trim(), 'FROZEN_OK');
+
+    // 2. r:FragmentShape rejects r:start > r:end
+    const origTtl = fs.readFileSync(ttlPath, 'utf8');
+    const reversedSpanTtl = origTtl.replace(/r:start 1 ;\s*r:end 2/, 'r:start 5 ;\n  r:end 2');
+    assert.notEqual(reversedSpanTtl, origTtl);
+    fs.writeFileSync(ttlPath, reversedSpanTtl, 'utf8');
+    assert.throws(() => {
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, '--python', VENV_PYTHON, 'verify-rdf', '--json'],
+        { encoding: 'utf8', stdio: 'pipe' },
+      );
+    });
+
+    // 3. r:FragmentShape rejects malformed r:sha256
+    const badShaTtl = origTtl.replace(/r:sha256 "[0-9a-f]{64}"/, 'r:sha256 "not-a-valid-sha256"');
+    assert.notEqual(badShaTtl, origTtl);
+    fs.writeFileSync(ttlPath, badShaTtl, 'utf8');
+    assert.throws(() => {
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, '--python', VENV_PYTHON, 'verify-rdf', '--json'],
+        { encoding: 'utf8', stdio: 'pipe' },
+      );
+    });
+  });
+});
