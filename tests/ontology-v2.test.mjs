@@ -1153,3 +1153,726 @@ test('Task 3.5: shapes.ttl passes frozen-graph pySHACL 0.40.2 check and r:Fragme
     });
   });
 });
+
+// ============================================================================
+// Task 4 Tests: 3-Seat Pro-Forum Debate Tribunal & 10-Mutation Self-Test (M1)
+// ============================================================================
+
+const TRIBUNAL_DIR = path.join(REPO_ROOT, 'skills/wiki-debate-tribunal');
+const PREPARE_DOCKET_SCRIPT = path.join(TRIBUNAL_DIR, 'scripts/prepare-docket.mjs');
+const VERIFY_DEBATE_SCRIPT = path.join(TRIBUNAL_DIR, 'scripts/verify-debate.mjs');
+const APPLY_VERDICT_SCRIPT = path.join(TRIBUNAL_DIR, 'scripts/apply-verdict.mjs');
+
+function buildTribunalTrialFixture() {
+  return {
+    'ontology-schema.json': JSON.stringify({ schema_version: '2.0.0' }, null, 2),
+    'canonical-terms.json': JSON.stringify(
+      {
+        version: 2,
+        terms: [
+          {
+            canonical: 'cook-pipeline',
+            display: 'UE Cook Pipeline',
+            aliases: ['CookOnTheFly', 'Saved/Cooked', '-iterate'],
+            category: 'tool',
+          },
+          {
+            canonical: 'agent-transfer',
+            display: 'GameAI Agent Transfer',
+            aliases: ['wholesale transfer', 'static FSM', 'Blackboard'],
+            category: 'pattern',
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+    'bin/mock-gate.mjs': '// mock enforcement script\n',
+    'raw/sessions/demo-log.md': [
+      '# Session Demo Log',
+      'Line 2: Pure Behavior Tree patrol demo in static grid.',
+      'Line 3: Zero LLM message history comparison was executed in this demo.',
+      'Line 4: End of session note.',
+    ].join('\n') + '\n',
+    'raw/docs/cook-incident.md': [
+      '# UE4.26 Cook Incident Report',
+      'Line 2: Engineer ran UE4Editor-Cmd -run=Cook without -iterate on shared workspace.',
+      'Line 3: Shared Saved/Cooked directory lost prior incremental chunks in that run.',
+      'Line 4: Operational policy: always isolate sandbox output before running non-iterative Cook.',
+      'Line 5: Note: CookOnTheFlyServer.cpp branch matrix under custom flags was not audited here.',
+    ].join('\n') + '\n',
+    'raw/benchmarks/wholesale-vs-selective.md': [
+      '# Dec 20 Agent Architecture Benchmark',
+      'Line 2: Selective Blackboard state externalization improved multi-step recovery to 92%.',
+      'Line 3: Wholesale static FSM transfer failed on open-ended coding tasks (18% pass rate vs 79% ReAct).',
+      'Line 4: Single-turn stateless Q&A showed zero gain and +14% token overhead from Blackboard.',
+    ].join('\n') + '\n',
+    'raw/docs/forecast-2028.md': [
+      '# Hardware Roadmap Notes',
+      'Line 2: Analysts project 2028 GPUs may add hardware ellipsoid intersection units.',
+      'Line 3: No 2028 silicon or benchmark exists today.',
+    ].join('\n') + '\n',
+    'entity/cook-pipeline.md': `---
+type: entity
+category: tool
+status: solid
+created: 2026-12-29
+updated: 2026-12-29
+---
+# UE Cook Pipeline
+### 定义
+Unreal Engine asset cooking pipeline.
+`,
+    'entity/agent-transfer.md': `---
+type: entity
+category: pattern
+status: solid
+created: 2026-12-29
+updated: 2026-12-29
+---
+# GameAI Agent Transfer
+### 定义
+Transferring Game AI mechanisms into LLM agent harnesses.
+`,
+    'entity/future-gpu.md': `---
+type: entity
+category: architecture
+status: provisional
+created: 2026-12-29
+updated: 2026-12-29
+---
+# Future GPU Architecture
+### 定义
+Projected future rendering hardware.
+`,
+    'synthesis/s-tribunal.md': `---
+type: synthesis
+topic: "Tribunal Domain Synthesis"
+entities:
+  - "[[entity/cook-pipeline]]"
+  - "[[entity/agent-transfer]]"
+  - "[[entity/future-gpu]]"
+status: solid
+updated: 2026-12-29
+---
+# Synthesis
+`,
+    // Legacy v1 card with BOTH a valid foundational span, a cross-wired span, AND an out-of-range span
+    'conclusion/selective-transfer-not-wholesale.md': `---
+type: conclusion
+claim: "选择性迁移黑板状态机制而非全盘照搬静态游戏 FSM 替换 Agent 循环"
+status: solid
+confidence: high-inference
+evidence_sources:
+  - "[[raw/sessions/demo-log.md#L2-L3]]"
+  - "[[raw/benchmarks/wholesale-vs-selective.md#L1-L2]]"
+  - "[[raw/benchmarks/wholesale-vs-selective.md#L50-L80]]"
+related_entities:
+  - "[[entity/agent-transfer]]"
+applies_to:
+  - "repo:yuhang-openllmwiki"
+enforced_by:
+  - "bin/mock-gate.mjs"
+falsification_condition: "当纯静态 FSM 在开放式代码修复基准上全面超越 LLM 循环时本结论失效"
+strongest_dissent: "静态状态机在完全封闭确定性小游戏中具备零幻觉延迟优势"
+updated: 2026-12-29
+---
+# Selective Transfer vs Wholesale FSM
+Legacy body text.
+`,
+    // Legacy v1 forecast card carrying active operational hooks that must be stripped upon auxiliary demotion
+    'conclusion/2028-gpu-forecast.md': `---
+type: conclusion
+claim: "2028 年主流显卡将彻底淘汰软件高斯排序管线"
+status: solid
+confidence: high-inference
+evidence_sources:
+  - "[[raw/docs/forecast-2028.md]]"
+  - "[[raw/docs/missing-file.md#L1-L5]]"
+related_entities:
+  - "[[entity/future-gpu]]"
+applies_to:
+  - "repo:yuhang-openllmwiki"
+enforced_by:
+  - "bin/mock-gate.mjs"
+falsification_condition: "若 2028 年旗舰 GPU 仍保留软件基数排序则预测失效"
+strongest_dissent: "半透明累加混合会破坏硬件 RT Early-Out 吞吐"
+updated: 2026-12-29
+---
+# 2028 GPU Forecast
+Legacy forecast body.
+`,
+  };
+}
+
+test('Task 4.1: skills/wiki-debate-tribunal SKILL.md and 4 role prompt specifications exist with required contracts', () => {
+  const skillPath = path.join(TRIBUNAL_DIR, 'SKILL.md');
+  assert.equal(fs.existsSync(skillPath), true, 'Missing skills/wiki-debate-tribunal/SKILL.md');
+  const skillMd = fs.readFileSync(skillPath, 'utf8');
+  assert.ok(skillMd.includes('name: wiki-debate-tribunal'));
+  assert.ok(skillMd.includes('prepare-docket.mjs'));
+  assert.ok(skillMd.includes('verify-debate.mjs'));
+  assert.ok(skillMd.includes('apply-verdict.mjs'));
+
+  const requiredPrompts = {
+    'prompts/seat1-counsel.md': ['counsel_run_id', 'entailment_map', 'verbatim_quote', 'epistemic_kind'],
+    'prompts/seat2-prosecutor.md': [
+      'prosecutor_run_id',
+      'V1_CITATION_ENTAILMENT',
+      'V2_OMITTED_COUNTEREVIDENCE',
+      'V3_SCOPE_SUBJECT_INFLATION',
+      'V4_FORECAST_AS_FACT',
+      'V5_CIRCULAR_FALSIFIER',
+      'indictments',
+    ],
+    'prompts/seat1b-rebuttal.md': [
+      'counsel_run_id',
+      'refute_with_quote',
+      'narrow_scope',
+      'concede_demotion_or_split',
+      '150',
+    ],
+    'prompts/seat3-judge.md': [
+      'judge_run_id',
+      'verdict_status',
+      'surviving_fatal_indictments',
+      'split_auxiliary',
+      'verified_evidence_spans',
+    ],
+  };
+
+  for (const [rel, tokens] of Object.entries(requiredPrompts)) {
+    const full = path.join(TRIBUNAL_DIR, rel);
+    assert.equal(fs.existsSync(full), true, `Missing prompt file: ${rel}`);
+    const text = fs.readFileSync(full, 'utf8');
+    for (const tok of tokens) {
+      assert.ok(text.includes(tok), `Prompt ${rel} missing required token "${tok}"`);
+    }
+  }
+});
+
+test('Task 4.2: prepare-docket.mjs scrubs status to UNDER_TRIAL, records legacy anchor anomalies without throwing, and surfaces uncited candidates', async () => {
+  const { prepareDocket } = await import('../skills/wiki-debate-tribunal/scripts/prepare-docket.mjs');
+
+  withTempDir('wiki-tribunal-docket-', (dir) => {
+    writeFiles(dir, buildTribunalTrialFixture());
+
+    // 1. Card with valid span + out-of-range span
+    const docket1 = prepareDocket(dir, 'conclusion/selective-transfer-not-wholesale.md');
+    assert.equal(docket1.docket_version, '2.0.0');
+    assert.equal(docket1.card_id, 'conclusion/selective-transfer-not-wholesale');
+    assert.equal(docket1.card_rel_path, 'conclusion/selective-transfer-not-wholesale.md');
+    assert.equal(docket1.scrubbed_frontmatter.status, 'UNDER_TRIAL');
+    assert.equal(JSON.stringify(docket1.scrubbed_frontmatter).includes('"solid"'), false);
+
+    assert.equal(docket1.cited_evidence.length, 3);
+    assert.ok(docket1.cited_evidence[0].numbered_lines.some((l) => l.startsWith('L0002: ')));
+    assert.equal(typeof docket1.cited_evidence[0].fragment_sha256, 'string');
+
+    // Out-of-range span #L50-L80 must NOT throw; records OUT_OF_RANGE_LINE_ANCHOR and includes available numbered lines L0001..L0004
+    assert.ok(docket1.docket_anomalies.some((a) => (a.code || a) === 'OUT_OF_RANGE_LINE_ANCHOR'));
+    const oobEntry = docket1.cited_evidence[2];
+    assert.ok(oobEntry.numbered_lines.some((l) => l.startsWith('L0003: Line 3: Wholesale static FSM transfer failed')));
+
+    // Uncited raw candidate lines (e.g. Line 3-4 of wholesale-vs-selective.md or other raw files) surfaced (<= 15)
+    assert.ok(Array.isArray(docket1.uncited_raw_candidates));
+    assert.ok(docket1.uncited_raw_candidates.length >= 1 && docket1.uncited_raw_candidates.length <= 15);
+    assert.ok(
+      docket1.uncited_raw_candidates.some((c) =>
+        c.numbered_lines.some((l) => l.includes('Wholesale static FSM transfer failed')),
+      ),
+    );
+
+    // 2. Card with MISSING_LINE_ANCHOR and MISSING_RAW_FILE anomalies
+    const docket2 = prepareDocket(dir, 'conclusion/2028-gpu-forecast.md');
+    const codes2 = docket2.docket_anomalies.map((a) => a.code || a);
+    assert.ok(codes2.includes('MISSING_LINE_ANCHOR'));
+    assert.ok(codes2.includes('MISSING_RAW_FILE'));
+    assert.ok(
+      docket2.cited_evidence[0].numbered_lines.some((l) =>
+        l.startsWith('L0002: Line 2: Analysts project 2028 GPUs'),
+      ),
+    );
+
+    // 3. CLI --out writes valid JSON file
+    const outPath = path.join(dir, 'scratch/docket-cli.json');
+    execFileSync(
+      process.execPath,
+      [PREPARE_DOCKET_SCRIPT, '--root', dir, '--card', 'conclusion/2028-gpu-forecast.md', '--out', outPath],
+      { encoding: 'utf8' },
+    );
+    const cliDocket = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    assert.equal(cliDocket.scrubbed_frontmatter.status, 'UNDER_TRIAL');
+  });
+});
+
+test('Task 4.3: verify-debate.mjs enforces quote exact-substring gate, session isolation, One-Counterexample Veto, ONTO-08, and --audit-repo', async () => {
+  const { verifyQuoteOnDisk, verifyDebateBundle } = await import(
+    '../skills/wiki-debate-tribunal/scripts/verify-debate.mjs'
+  );
+  const { prepareDocket } = await import('../skills/wiki-debate-tribunal/scripts/prepare-docket.mjs');
+
+  withTempDir('wiki-tribunal-verify-', (dir) => {
+    writeFiles(dir, buildTribunalTrialFixture());
+
+    // 1. verifyQuoteOnDisk exact substring + CRLF normalization vs paraphrasing
+    const qOk = verifyQuoteOnDisk(
+      dir,
+      'raw/benchmarks/wholesale-vs-selective.md#L2-L3',
+      'Selective Blackboard state externalization improved multi-step recovery to 92%.\r\n  Line 3: Wholesale static FSM transfer failed',
+    );
+    assert.equal(qOk.ok, true);
+
+    const qParaphrase = verifyQuoteOnDisk(
+      dir,
+      'raw/benchmarks/wholesale-vs-selective.md#L2-L3',
+      'Selective Blackboard externalization improved multi-step recovery to 92%.', // missing word "state"
+    );
+    assert.equal(qParaphrase.ok, false);
+    assert.equal(qParaphrase.code, 'MISTRIAL_QUOTE_MISMATCH');
+
+    const qOob = verifyQuoteOnDisk(
+      dir,
+      'raw/benchmarks/wholesale-vs-selective.md#L2-L99',
+      'Selective Blackboard state externalization',
+    );
+    assert.equal(qOob.ok, false);
+    assert.equal(qOob.code, 'MISTRIAL_QUOTE_MISMATCH');
+
+    const docket = prepareDocket(dir, 'conclusion/selective-transfer-not-wholesale.md');
+
+    const baseCounsel = {
+      counsel_run_id: 'subagent-counsel-uuid-1',
+      counsel_model: 'test-model',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      proposed_claim: '多步复杂任务应选择性外置黑板状态而非全盘用静态 FSM 替代 LLM 循环',
+      epistemic_kind: 'conditional_rule',
+      recommended_status: 'conditional',
+      scope_boundary: 'Multi-step agent workflows requiring cross-turn state recovery (excluding single-turn Q&A)',
+      falsification_condition: '当单轮与多步基准上全盘静态 FSM 均优于混合架构时证伪',
+      entailment_map: [
+        {
+          clause: 'Selective Blackboard externalization improves multi-step recovery',
+          source_span: 'raw/benchmarks/wholesale-vs-selective.md#L2-L2',
+          verbatim_quote: 'Selective Blackboard state externalization improved multi-step recovery to 92%.',
+        },
+      ],
+    };
+
+    const baseProsecutor = {
+      prosecutor_run_id: 'subagent-prosecutor-uuid-2',
+      prosecutor_model: 'test-model',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      vector_checks: {
+        V1_CITATION_ENTAILMENT: 'Legacy raw/sessions/demo-log.md#L2-L3 is cross-wired pure BT demo without LLM comparison.',
+        V2_OMITTED_COUNTEREVIDENCE: 'Line 4 shows single-turn stateless Q&A gets zero gain and +14% token overhead.',
+        V3_SCOPE_SUBJECT_INFLATION: 'Must exclude single-turn stateless Q&A from scope_boundary.',
+        V4_FORECAST_AS_FACT: 'Not a future forecast.',
+        V5_CIRCULAR_FALSIFIER: 'Wholesale static FSM anti-pattern has concrete failure benchmark (18% vs 79%) for refuted split.',
+      },
+      indictments: [
+        {
+          id: 'IND-01',
+          vector: 'V1_CITATION_ENTAILMENT',
+          severity: 'fatal',
+          target_clause: 'Legacy demo-log citation',
+          source_span: 'raw/sessions/demo-log.md#L2-L3',
+          verbatim_quote: 'Zero LLM message history comparison was executed in this demo.',
+          defect_proof: 'Demo log does not compare against flat LLM message history.',
+          counterexample_or_missing_test: 'Single-turn stateless Q&A incurred +14% token overhead with 0 gain.',
+        },
+      ],
+    };
+
+    const narrowRebuttal = {
+      counsel_run_id: 'subagent-counsel-uuid-1',
+      responses: [
+        {
+          indictment_id: 'IND-01',
+          action: 'narrow_scope',
+          amended_scope_boundary:
+            'Multi-step stateful agent loops only; single-turn stateless Q&A explicitly excluded and legacy demo-log#L2-L3 dropped',
+        },
+      ],
+    };
+
+    // 2. Session collision check (DEBATE-SESSION-COLLISION)
+    const collisionRes = verifyDebateBundle({
+      rootDir: dir,
+      docket,
+      counselBrief: baseCounsel,
+      prosecutorBrief: { ...baseProsecutor, prosecutor_run_id: baseCounsel.counsel_run_id },
+    });
+    assert.equal(collisionRes.ok, false);
+    assert.ok(collisionRes.errors.some((e) => e.code === 'DEBATE-SESSION-COLLISION'));
+
+    // 3. One-Counterexample Veto (VETO_VIOLATION): fatal indictment + narrow_scope CANNOT rule verified!
+    const vetoBadJudge = {
+      judge_run_id: 'subagent-judge-uuid-3',
+      judge_model: 'test-model',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      verdict_status: 'verified',
+      confidence: 'fact',
+      final_claim: baseCounsel.proposed_claim,
+      scope_boundary: baseCounsel.scope_boundary,
+      falsification_condition: baseCounsel.falsification_condition,
+      strongest_dissent: '静态状态机在封闭确定性小游戏中延迟更低且无幻觉',
+      verified_evidence_spans: ['raw/benchmarks/wholesale-vs-selective.md#L2-L2'],
+      surviving_fatal_indictments: ['IND-01'],
+      ruling_rationale: 'Illegally overriding fatal indictment to verified.',
+    };
+    const vetoRes1 = verifyDebateBundle({
+      rootDir: dir,
+      docket,
+      counselBrief: baseCounsel,
+      prosecutorBrief: baseProsecutor,
+      counselRebuttal: narrowRebuttal,
+      judgeVerdict: vetoBadJudge,
+    });
+    assert.equal(vetoRes1.ok, false);
+    assert.ok(vetoRes1.errors.some((e) => e.code === 'VETO_VIOLATION'));
+
+    // Even if Judge empties surviving_fatal_indictments: [], unrefuted fatal indictment still triggers VETO_VIOLATION if verdict_status === 'verified'
+    const vetoRes2 = verifyDebateBundle({
+      rootDir: dir,
+      docket,
+      counselBrief: baseCounsel,
+      prosecutorBrief: baseProsecutor,
+      counselRebuttal: narrowRebuttal,
+      judgeVerdict: { ...vetoBadJudge, surviving_fatal_indictments: [] },
+    });
+    assert.equal(vetoRes2.ok, false);
+    assert.ok(vetoRes2.errors.some((e) => e.code === 'VETO_VIOLATION'));
+
+    // Narrowing to conditional passes!
+    const validConditionalJudge = {
+      ...vetoBadJudge,
+      verdict_status: 'conditional',
+      confidence: 'high-inference',
+      surviving_fatal_indictments: [],
+    };
+    const okConditional = verifyDebateBundle({
+      rootDir: dir,
+      docket,
+      counselBrief: baseCounsel,
+      prosecutorBrief: baseProsecutor,
+      counselRebuttal: narrowRebuttal,
+      judgeVerdict: validConditionalJudge,
+    });
+    assert.equal(okConditional.ok, true, JSON.stringify(okConditional.errors));
+
+    // 4. --audit-repo --strict-calibration detects RUBBER_STAMP_SUSPECTED when >= 5 conclusions are 100% verified
+    const rubberDir = path.join(dir, 'rubber-stamp-repo');
+    const rawR = '# Raw\nLine 2 fact\n';
+    const hashR = wikiLint.computeFragmentSha256(rawR, 1, 2);
+    const rubberFiles = {
+      'ontology-schema.json': JSON.stringify({ schema_version: '2.0.0' }, null, 2),
+      'raw/r.md': rawR,
+      'entity/e1.md':
+        '---\ntype: entity\ncategory: concept\nstatus: solid\ncreated: 2026-12-29\nupdated: 2026-12-29\n---\n# E1\n### 定义\nDef\n',
+    };
+    for (let i = 1; i <= 5; i++) {
+      rubberFiles[`debates/c${i}.md`] = `---\ntype: debate_receipt\ntarget_card: "conclusion/c${i}"\nverdict_status: verified\ncounsel_run_id: "c-${i}"\nprosecutor_run_id: "p-${i}"\njudge_run_id: "j-${i}"\n---\n# Receipt ${i}\n`;
+      rubberFiles[`conclusion/c${i}.md`] = `---\ntype: conclusion\nclaim: "第 ${i} 条未经任何降级或分拆的全绿盖章结论主张"\nstatus: verified\nconfidence: fact\nscope_boundary: "Controlled test environment for card ${i}"\nevidence_sources:\n  - "[[raw/r.md#L1-L2]]"\nevidence_hashes:\n  - "raw/r.md#L1-L2:${hashR}"\nrelated_entities:\n  - "[[entity/e1]]"\nfalsification_condition: "当出现任何反例样本时该测试结论立即证伪失效"\nstrongest_dissent: "全量判定为无条件事实存在橡皮图章审查退化嫌疑"\ndebate_ref: "debates/c${i}.md"\nupdated: 2026-12-29\n---\n# Card ${i}\n`;
+    }
+    writeFiles(rubberDir, rubberFiles);
+
+    assert.throws(
+      () => {
+        execFileSync(
+          process.execPath,
+          [VERIFY_DEBATE_SCRIPT, '--audit-repo', '--root', rubberDir, '--strict-calibration'],
+          { encoding: 'utf8', stdio: 'pipe' },
+        );
+      },
+      (err) => String(err.stdout || '') + String(err.stderr || '') !== '' &&
+        (String(err.stdout || '').includes('RUBBER_STAMP_SUSPECTED') ||
+          String(err.stderr || '').includes('RUBBER_STAMP_SUSPECTED')),
+    );
+  });
+});
+
+test('Task 4.4: apply-verdict.mjs enforces evidence retention + stricken spans, auxiliary hook stripping, 1-to-1 split receipts, and passes wiki-lint + verify-rdf', async () => {
+  const { prepareDocket } = await import('../skills/wiki-debate-tribunal/scripts/prepare-docket.mjs');
+  const { applyVerdict } = await import('../skills/wiki-debate-tribunal/scripts/apply-verdict.mjs');
+
+  withTempDir('wiki-tribunal-apply-', (dir) => {
+    writeFiles(dir, buildTribunalTrialFixture());
+
+    // Trial 1: Adjudicate selective-transfer-not-wholesale.md -> conditional + split_auxiliary (refuted)
+    // Strikes cross-wired raw/sessions/demo-log.md#L2-L3, retains valid raw/benchmarks/wholesale-vs-selective.md#L1-L2,
+    // drops out-of-range #L50-L80, and adds verified #L2-L4!
+    const docket1 = prepareDocket(dir, 'conclusion/selective-transfer-not-wholesale.md');
+    const counsel1 = {
+      counsel_run_id: 'apply-counsel-01',
+      counsel_model: 'model-a',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      proposed_claim: '多步状态任务应选择性外置黑板状态，单轮无状态问答除外',
+      epistemic_kind: 'conditional_rule',
+      recommended_status: 'conditional',
+      scope_boundary: 'Multi-step agent loops requiring cross-turn state recovery; excludes single-turn stateless Q&A',
+      falsification_condition: '当多步恢复任务中外置黑板状态相比纯上下文历史无显著收益时证伪',
+      entailment_map: [
+        {
+          clause: 'Selective Blackboard state externalization reaches 92% recovery',
+          source_span: 'raw/benchmarks/wholesale-vs-selective.md#L2-L2',
+          verbatim_quote: 'Selective Blackboard state externalization improved multi-step recovery to 92%.',
+        },
+      ],
+    };
+    const prosecutor1 = {
+      prosecutor_run_id: 'apply-prosecutor-02',
+      prosecutor_model: 'model-b',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      vector_checks: {
+        V1_CITATION_ENTAILMENT: 'demo-log.md#L2-L3 is cross-wired without LLM baseline.',
+        V2_OMITTED_COUNTEREVIDENCE: 'Line 4 shows +14% token overhead on single-turn Q&A.',
+        V3_SCOPE_SUBJECT_INFLATION: 'Scope narrowed to multi-step stateful loops.',
+        V4_FORECAST_AS_FACT: 'Clean.',
+        V5_CIRCULAR_FALSIFIER: 'Wholesale static FSM replacement disproven at 18% vs 79%.',
+      },
+      indictments: [
+        {
+          id: 'IND-01',
+          vector: 'V1_CITATION_ENTAILMENT',
+          severity: 'fatal',
+          target_clause: 'demo-log.md#L2-L3 citation',
+          source_span: 'raw/sessions/demo-log.md#L2-L3',
+          verbatim_quote: 'Zero LLM message history comparison was executed in this demo.',
+          defect_proof: 'Cross-wired demo log.',
+          counterexample_or_missing_test: 'Strike demo-log.md#L2-L3 and split wholesale transfer to refuted.',
+        },
+      ],
+    };
+    const rebuttal1 = {
+      counsel_run_id: 'apply-counsel-01',
+      responses: [
+        {
+          indictment_id: 'IND-01',
+          action: 'concede_demotion_or_split',
+          amended_scope_boundary:
+            'Multi-step agent loops requiring cross-turn state recovery; excludes single-turn stateless Q&A',
+        },
+      ],
+    };
+    const verdict1 = {
+      judge_run_id: 'apply-judge-03',
+      judge_model: 'model-c',
+      target_card: 'conclusion/selective-transfer-not-wholesale',
+      verdict_status: 'conditional',
+      confidence: 'fact',
+      final_claim: '多步状态任务应选择性外置黑板状态（单轮无状态问答除外）',
+      scope_boundary: 'Multi-step agent loops requiring cross-turn state recovery; excludes single-turn stateless Q&A',
+      falsification_condition: '当多步恢复任务中外置黑板状态相比纯上下文历史无显著收益时证伪',
+      strongest_dissent: '单轮无状态问答引入黑板会增加 14% Token 开销且零收益',
+      verified_evidence_spans: ['raw/benchmarks/wholesale-vs-selective.md#L2-L4'],
+      stricken_evidence_spans: ['raw/sessions/demo-log.md#L2-L3'],
+      surviving_fatal_indictments: ['IND-01'],
+      ruling_rationale:
+        'Strike cross-wired demo-log#L2-L3, retain benchmark proof in conditional Truth Core, and split wholesale static FSM replacement into Auxiliary refuted.',
+      split_auxiliary: {
+        slug_suffix: 'refuted',
+        status: 'refuted',
+        confidence: 'fact',
+        claim: '全盘用静态游戏 FSM/BT 替代开放式编码 LLM Agent 主循环',
+        scope_boundary: 'Open-ended coding and reasoning tasks requiring dynamic tool synthesis',
+        falsification_condition: '已被 Dec 20 对照基准实测反例证伪（18% vs 79%）',
+        strongest_dissent: '在完全封闭确定性游戏规则内静态 FSM 仍具备确定性优势',
+        evidence_spans: ['raw/benchmarks/wholesale-vs-selective.md#L3-L3'],
+        counterexample:
+          'raw/benchmarks/wholesale-vs-selective.md#L3-L3 实测全盘静态 FSM 在开放编码任务通过率仅 18%（远低于 ReAct 79%）',
+      },
+    };
+
+    applyVerdict({
+      rootDir: dir,
+      cardRelPath: 'conclusion/selective-transfer-not-wholesale.md',
+      docket: docket1,
+      counselBrief: counsel1,
+      prosecutorBrief: prosecutor1,
+      counselRebuttal: rebuttal1,
+      judgeVerdict: verdict1,
+    });
+
+    // Verify stricken span removed, valid foundational #L1-L2 retained alongside #L2-L4, out-of-range #L50-L80 dropped
+    const updatedMain = wikiLint.parseFrontmatter(
+      fs.readFileSync(path.join(dir, 'conclusion/selective-transfer-not-wholesale.md'), 'utf8'),
+    );
+    assert.equal(updatedMain.frontmatter.status, 'conditional');
+    assert.ok(updatedMain.frontmatter.evidence_sources.some((s) => s.includes('wholesale-vs-selective.md#L2-L4')));
+    assert.ok(updatedMain.frontmatter.evidence_sources.some((s) => s.includes('wholesale-vs-selective.md#L1-L2')));
+    assert.equal(
+      updatedMain.frontmatter.evidence_sources.some((s) => s.includes('demo-log.md')),
+      false,
+      'Stricken false-entailment span must be purged',
+    );
+    assert.equal(
+      updatedMain.frontmatter.evidence_sources.some((s) => s.includes('#L50-L80')),
+      false,
+      'Out-of-range legacy span must not be retained',
+    );
+    assert.ok(
+      updatedMain.frontmatter.supersedes.includes('[[conclusion/selective-transfer-not-wholesale--refuted]]'),
+    );
+    // Operational hooks preserved on truth_core card
+    assert.deepEqual(updatedMain.frontmatter.applies_to, ['repo:yuhang-openllmwiki']);
+
+    // Verify split auxiliary card & 1-to-1 debate receipt exist
+    assert.equal(fs.existsSync(path.join(dir, 'conclusion/selective-transfer-not-wholesale--refuted.md')), true);
+    assert.equal(fs.existsSync(path.join(dir, 'debates/selective-transfer-not-wholesale.md')), true);
+    assert.equal(fs.existsSync(path.join(dir, 'debates/selective-transfer-not-wholesale--refuted.md')), true);
+    const splitParsed = wikiLint.parseFrontmatter(
+      fs.readFileSync(path.join(dir, 'conclusion/selective-transfer-not-wholesale--refuted.md'), 'utf8'),
+    );
+    assert.equal(splitParsed.frontmatter.status, 'refuted');
+    assert.equal(splitParsed.frontmatter.lineage_parent, 'conclusion/selective-transfer-not-wholesale');
+    assert.equal(splitParsed.frontmatter.debate_ref, 'debates/selective-transfer-not-wholesale--refuted.md');
+
+    // Trial 2: Adjudicate 2028-gpu-forecast.md via CLI -> agnostic (must strip applies_to/enforced_by to satisfy ONTO-08!)
+    const scratchDir = path.join(dir, 'scratch-2028');
+    fs.mkdirSync(scratchDir, { recursive: true });
+    const docket2Path = path.join(scratchDir, 'docket.json');
+    execFileSync(
+      process.execPath,
+      [PREPARE_DOCKET_SCRIPT, '--root', dir, '--card', 'conclusion/2028-gpu-forecast.md', '--out', docket2Path],
+      { encoding: 'utf8' },
+    );
+    const counsel2Path = path.join(scratchDir, 'counsel.json');
+    const prosecutor2Path = path.join(scratchDir, 'prosecutor.json');
+    const verdict2Path = path.join(scratchDir, 'verdict.json');
+
+    fs.writeFileSync(
+      counsel2Path,
+      JSON.stringify(
+        {
+          counsel_run_id: 'apply-counsel-11',
+          counsel_model: 'model-a',
+          target_card: 'conclusion/2028-gpu-forecast',
+          proposed_claim: '2028 年主流显卡预计引入硬件椭球求交以替代纯软件高斯排序',
+          epistemic_kind: 'forecast',
+          recommended_status: 'agnostic',
+          scope_boundary: '2028 discrete GPU hardware generation roadmap projections',
+          falsification_condition: '若 2028 年旗舰 GPU 仍保留软件基数排序管线则预测失效',
+          entailment_map: [
+            {
+              clause: '2028 projection note',
+              source_span: 'raw/docs/forecast-2028.md#L2-L3',
+              verbatim_quote: 'Analysts project 2028 GPUs may add hardware ellipsoid intersection units.',
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    );
+    fs.writeFileSync(
+      prosecutor2Path,
+      JSON.stringify(
+        {
+          prosecutor_run_id: 'apply-prosecutor-12',
+          prosecutor_model: 'model-b',
+          target_card: 'conclusion/2028-gpu-forecast',
+          vector_checks: {
+            V1_CITATION_ENTAILMENT: 'Missing legacy anchor re-anchored to L2-L3; missing-file.md absent.',
+            V2_OMITTED_COUNTEREVIDENCE: 'Line 3 explicitly notes no 2028 silicon exists today.',
+            V3_SCOPE_SUBJECT_INFLATION: 'Future roadmap only.',
+            V4_FORECAST_AS_FACT: 'Unshipped 2028 hardware prediction cannot enter Truth Core.',
+            V5_CIRCULAR_FALSIFIER: 'Requires concrete 2028 silicon benchmark decisive_test.',
+          },
+          indictments: [
+            {
+              id: 'IND-2028',
+              vector: 'V4_FORECAST_AS_FACT',
+              severity: 'fatal',
+              target_clause: '2028 hardware elimination of software sort',
+              source_span: 'raw/docs/forecast-2028.md#L3-L3',
+              verbatim_quote: 'No 2028 silicon or benchmark exists today.',
+              defect_proof: 'Unverified future hardware forecast.',
+              counterexample_or_missing_test: 'Benchmark shipped 2028 flagship GPUs on 10M Gaussian scenes.',
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    );
+    fs.writeFileSync(
+      verdict2Path,
+      JSON.stringify(
+        {
+          judge_run_id: 'apply-judge-13',
+          judge_model: 'model-c',
+          target_card: 'conclusion/2028-gpu-forecast',
+          verdict_status: 'agnostic',
+          confidence: 'hypothesis',
+          final_claim: '2028 年主流显卡预计引入硬件椭球求交以替代纯软件高斯排序',
+          scope_boundary: '2028 discrete GPU hardware generation roadmap projections',
+          falsification_condition: '若 2028 年旗舰 GPU 仍保留软件基数排序管线则预测失效',
+          strongest_dissent: '半透明累加混合会破坏硬件 RT Early-Out 吞吐',
+          verified_evidence_spans: ['raw/docs/forecast-2028.md#L2-L3'],
+          agnostic_reason: 'forecast_hypothesis',
+          decisive_test: '待 2028 年主流架构显卡发布后实测千万高斯无软件排序帧耗时与带宽',
+          surviving_fatal_indictments: ['IND-2028'],
+          ruling_rationale: 'Law 3 mandates agnostic(forecast_hypothesis) for unshipped 2028 hardware predictions.',
+        },
+        null,
+        2,
+      ),
+    );
+
+    execFileSync(
+      process.execPath,
+      [
+        APPLY_VERDICT_SCRIPT,
+        '--root',
+        dir,
+        '--card',
+        'conclusion/2028-gpu-forecast.md',
+        '--docket',
+        docket2Path,
+        '--counsel',
+        counsel2Path,
+        '--prosecutor',
+        prosecutor2Path,
+        '--verdict',
+        verdict2Path,
+      ],
+      { encoding: 'utf8' },
+    );
+
+    const updatedForecast = wikiLint.parseFrontmatter(
+      fs.readFileSync(path.join(dir, 'conclusion/2028-gpu-forecast.md'), 'utf8'),
+    );
+    assert.equal(updatedForecast.frontmatter.status, 'agnostic');
+    assert.equal(updatedForecast.frontmatter.applies_to, undefined, 'Auxiliary card must strip active applies_to');
+    assert.equal(updatedForecast.frontmatter.enforced_by, undefined, 'Auxiliary card must strip active enforced_by');
+    assert.ok(updatedForecast.body.includes('repo:yuhang-openllmwiki'), 'Body preserves historical hook note');
+
+    // Full repo now passes strictV2 wiki-lint, generate-ontology, AND W3C pySHACL/SPARQL verify-rdf!
+    const lintRes = wikiLint.runWikiLint(dir, { checkGitRaw: false, strictV2: true });
+    assert.equal(lintRes.ok, true, JSON.stringify(lintRes.errors));
+
+    execFileSync(process.execPath, [GENERATE_ONTO_SCRIPT, '--root', dir], { encoding: 'utf8' });
+    const rdfRes = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [QUERY_ONTO_SCRIPT, '--root', dir, '--python', VENV_PYTHON, 'verify-rdf', '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.equal(rdfRes.ok, true, JSON.stringify(rdfRes));
+  });
+});
+
+test('Task 4.5: verify-debate.mjs --self-test kills all 10 M1 negative fault mutations (M1.1..M1.10)', () => {
+  const out = execFileSync(process.execPath, [VERIFY_DEBATE_SCRIPT, '--self-test'], {
+    encoding: 'utf8',
+  });
+  for (let i = 1; i <= 10; i++) {
+    assert.ok(out.includes(`M1.${i}`), `Expected --self-test output to report M1.${i}`);
+  }
+  assert.ok(
+    out.includes('[M1-SELF-TEST] 10/10 MUTATIONS KILLED (PASS)'),
+    `Expected exact M1 summary banner, got:\n${out}`,
+  );
+});
