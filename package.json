@@ -1,10 +1,12 @@
 {
   "name": "yuhang-openllmwiki",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "YuHang's Obsidian-based Open LLM Wiki Template with Walk-Forward Backtesting, Dialectical Curation & Optional Derived Views",
   "type": "module",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "lint": "node bin/wiki-lint.mjs",
+    "lint:compat-v1": "node bin/wiki-lint.mjs --compat-v1",
     "lint:self-test": "node bin/wiki-lint.mjs --self-test",
     "visualize:architecture": "node skills/wiki-visualize/scripts/generate-architecture.mjs",
     "visualize:architecture:check": "node skills/wiki-visualize/scripts/generate-architecture.mjs --check",
@@ -17,7 +19,9 @@
     "neural-rendering",
     "backtesting",
     "agent-curator",
-    "derived-view"
+    "derived-view",
+    "epistemic-ontology",
+    "adversarial-debate"
   ],
   "author": "Yu Hang",
   "license": "MIT"
