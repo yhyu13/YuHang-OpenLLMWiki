@@ -4,20 +4,23 @@ target_card: "conclusion/2027-world-model-streaming-lod"
 verdict_status: agnostic
 epistemic_zone: auxiliary
 counsel_run_id: "d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f"
-counsel_model: "Gemini Carbon (High)"
+counsel_model: "gemini-4-carbon-high (pro)"
+counsel_trace: "debates/traces/session-traces.zip#counsel--d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f.transcript.jsonl"
 prosecutor_run_id: "91413fa6-6446-4131-88f1-2d03b79971d4"
-prosecutor_model: "Gemini Carbon (High)"
+prosecutor_model: "gemini-4-carbon-high (pro)"
+prosecutor_trace: "debates/traces/session-traces.zip#prosecutor--91413fa6-6446-4131-88f1-2d03b79971d4.transcript.jsonl"
 judge_run_id: "aa85f76f-456c-4799-98cd-ca3aef653633"
-judge_model: "Gemini Carbon (High)"
+judge_model: "gemini-4-carbon-high (pro)"
+judge_trace: "debates/traces/session-traces.zip#judge--aa85f76f-456c-4799-98cd-ca3aef653633.transcript.jsonl"
 updated: 2026-12-29
 ---
 
 # Pro-Forum Debate Receipt — `conclusion/2027-world-model-streaming-lod`
 
 - **Verdict Status**: `agnostic` (`epistemic_zone: auxiliary`, `assertable: false`)
-- **Seat 1 (Counsel)**: `d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f` (Gemini Carbon (High))
-- **Seat 2 (Prosecutor)**: `91413fa6-6446-4131-88f1-2d03b79971d4` (Gemini Carbon (High))
-- **Seat 3 (Epistemic Judge)**: `aa85f76f-456c-4799-98cd-ca3aef653633` (Gemini Carbon (High))
+- **Seat 1 (Counsel)**: `d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f` (`gemini-4-carbon-high (pro)`) — Trace: `debates/traces/session-traces.zip#counsel--d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f.transcript.jsonl`
+- **Seat 2 (Prosecutor)**: `91413fa6-6446-4131-88f1-2d03b79971d4` (`gemini-4-carbon-high (pro)`) — Trace: `debates/traces/session-traces.zip#prosecutor--91413fa6-6446-4131-88f1-2d03b79971d4.transcript.jsonl`
+- **Seat 3 (Epistemic Judge)**: `aa85f76f-456c-4799-98cd-ca3aef653633` (`gemini-4-carbon-high (pro)`) — Trace: `debates/traces/session-traces.zip#judge--aa85f76f-456c-4799-98cd-ca3aef653633.transcript.jsonl`
 
 ## 1. Seat 1 — Counsel Brief & Entailment Map
 

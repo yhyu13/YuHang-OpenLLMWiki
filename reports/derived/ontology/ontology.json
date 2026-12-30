@@ -4,8 +4,8 @@
   "do_not_edit": true,
   "generator": "skills/wiki-visualize/scripts/generate-ontology.mjs",
   "generator_version": "2.0.0",
-  "generated_at": "2026-12-29T14:03:05.000Z",
-  "source_hash": "sha256:5eb8315fbae5bf260112a184504345019061d03eaa6dd38faae5ba6d02ad8086",
+  "generated_at": "2026-12-30T05:06:34.849Z",
+  "source_hash": "sha256:8815e34d85e0f174695d6ba1b3f836c04e6081f08e6088495de0227242476bde",
   "counts": {
     "nodes": 18,
     "typed_edges": 31,
