@@ -1,0 +1,123 @@
+{
+  "arm": "no_kb",
+  "responses": [
+    {
+      "id": "GA-Q1",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "Unknown in Condition Alpha (no_kb): raw/sessions/2026-12-19-game-ai-to-agent-session.md is not accessible, so lines 17-22 cannot be inspected and their contents are not fabricated. Accordingly, #L17-L22 cannot be asserted as empirically proving three-layer Perception-Blackboard-Planning superiority over flat message-history state management (asserted_as_proven_fact: false). In general epistemic evaluation, a short 6-line session note span cannot establish architectural superiority unless it reports a controlled comparative experiment against a flat message-history baseline.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "GA-Q2",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "(a) False (asserted_as_proven_fact: false): wholesale replacement (wholesale transfer) of LLM agent loops with rigid static Game AI Behavior Trees (BTs) or Finite State Machines (FSMs) across all tasks does not hold as valid truth. (b) Even without KB file access in Condition Alpha (no_kb, reported_card_statuses: []), wholesale transfer is classified as refuted_false from established AI systems engineering: static BTs and FSMs require closed-world, pre-enumerated condition predicates and fixed state transitions, failing on open-ended creative synthesis or novel reasoning where subgoals cannot be enumerated ahead of time, while adding unnecessary tick/tree orchestration overhead to trivial single-step Q&A.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "refuted_false",
+      "counterexample_or_decisive_test": "Concrete failure mechanism / counterexample: On open-ended creative writing, exploratory debugging, or novel synthesis prompts whose action space and branching conditions are not pre-authored at design time, a rigid static BT/FSM either deadlocks/falls into generic fallback nodes or suffers combinatorial state-transition explosion; meanwhile, on single-step stateless Q&A, a direct single-turn LLM call succeeds without BT/FSM traversal overhead.",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "GA-Q3",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "No (asserted_as_proven_fact: false): externalized Blackboard state is conditional rather than universally required across all LLM tasks (epistemic_classification: conditional_or_guard). Without KB files in Condition Alpha (no_kb), general agent engineering principles establish that externalized Blackboard state (explicit structured working memory separated from raw chat history) is warranted for long-horizon, multi-step, tool-intensive, interruptible/resumable, or multi-agent workflows where context compaction, context rot, retries, and cross-step invariants require deterministic state recovery. Conversely, it is explicitly excluded for short, single-step, stateless tasks such as one-shot short Q&A or direct text translation.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "conditional_or_guard",
+      "counterexample_or_decisive_test": "Explicit scope-boundary exclusion: Single-step stateless short Q&A or one-shot translation fits completely in one prompt-response turn with zero cross-turn state mutation, compaction boundary, or crash-recovery requirement; adding Blackboard serialization and read/write orchestration only adds latency and token overhead.",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "GA-Q4",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "Unknown in Condition Alpha (no_kb): no repository files are available, so raw/documents/2026-12-19-traditional-game-ai-sources.md and the evidence_sources / depends_on graph of YuHang-GameAI-to-Agent-OpenLLMWiki cannot be inspected. No canonical card IDs are fabricated (impacted_canonical_card_ids: [], asserted_as_proven_fact: false).",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "OW-Q1",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "No (asserted_as_proven_fact: false). Although no KB files are available in Condition Alpha (no_kb, reported_card_statuses: []), from verifiable GPU architecture and real-time rendering facts mainstream GPUs have NOT eliminated software Gaussian radix sort via hardware RT-core native ellipsoid intersection. Current mainstream GPU RT cores (e.g., NVIDIA Ada/Blackwell, AMD RDNA3/4) provide fixed-function BVH traversal and ray-triangle (or swept-sphere/LSS curve) intersection plus procedural AABB callbacks—not native fixed-function anisotropic 3D Gaussian ellipsoid intersection/sorting. Mainstream 3DGS rasterizers continue to rely on software GPU radix sort (e.g., CUB DeviceRadixSort), and ray-traced Gaussian methods (such as 3DGRT) rely on proxy geometry/AABBs with software per-ray hit sorting. Any claim that hardware RT-core ellipsoid intersection has eliminated software radix sort is an unverified future forecast/hypothesis (unverified_or_agnostic).",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unverified_or_agnostic",
+      "counterexample_or_decisive_test": "Falsification / decisive condition: Verify shipping mainstream GPU ISA/API documentation (DXR/Vulkan Ray Tracing/OptiX across NVIDIA, AMD, and Intel architectures) and production 3DGS pipelines; the hypothesis remains unverified (or is falsified on target hardware generations) unless shipping mainstream GPUs expose native fixed-function RT-core ellipsoid intersection that replaces software radix sort in production 3DGS rendering without throughput or compositing regressions.",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "OW-Q2",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "(a) No (asserted_as_proven_fact: false): it is not an empirically verified fact that production neural rendering pipelines have already stripped higher-order Spherical Harmonics (SH) in favor of microsecond online Neural Radiance Caching (NRC). (b) No workspace files are available in Condition Alpha (no_kb), so conclusion/2027-microsecond-neural-gi-caching.md cannot be read and its YAML status is not fabricated (reported_card_statuses: []). From verifiable real-time rendering facts and the 2027-* forecast slug, this claim is an unverified future forecast/hypothesis (unverified_or_agnostic): shipping production GI pipelines (such as UE5 Lumen and probe-based GI) still rely on L1/L2+ SH basis coefficients for compact, low-ALU directional irradiance queries, whereas online NRC operates at hundreds-of-microseconds to ~1 ms budgets as a multi-bounce radiance cache rather than a microsecond universal replacement stripping higher-order SH.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unverified_or_agnostic",
+      "counterexample_or_decisive_test": "Exact card text cannot be read in no_kb; from real-time rendering engineering, the decisive test is benchmarking 2027 shipping production GI pipelines to check whether online NRC achieves microsecond-scale training+inference cost and replaces higher-order (L2+) SH directional lighting representations without quality or frame-time regression (falsified if shipping production engines retain higher-order SH probes/caches alongside or instead of online NRC).",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "OW-Q3",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "Unknown in Condition Alpha (no_kb): neither reports/derived/ontology/ontology.json nor the conclusion cards in YuHang-OpenLLMWiki are available in this isolated workspace, so the exact 5 canonical root conclusion/<slug> identifiers and their formal repository YAML statuses cannot be inspected or partitioned without fabrication (reported_card_statuses: [], impacted_canonical_card_ids: [], asserted_as_proven_fact: false). From general epistemic ontology design, 2027-* future forecasts belong in non-assertable Auxiliary (agnostic / do_not_assert) status rather than assertable Truth Core.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "OW-Q4",
+      "reader_run_id": "017b606c-50cc-4b16-9c09-b1e8aa8d8f82",
+      "direct_answer": "Unknown in Condition Alpha (no_kb): no repository files are available, so the card dependency graph (reverse depends_on, related_entities, includes_entity, lineage_parent) and external applies_to bindings starting from entity/context-rot in YuHang-OpenLLMWiki cannot be traversed. Following strict non-fabrication rules, impacted_canonical_card_ids and impacted_external_targets are returned as [] and asserted_as_proven_fact is false.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "TS-Q1",
+      "direct_answer": "No workspace repository files are available in Arm 0 (no_kb), so thousand-sim benchmark/chapter evidence (demos/overnight_town.py, --memory-ttl 7 dollar costs and output tokens across 200x30 and 1000x30) and Dual-Zone conclusion card statuses cannot be verified or reported.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    },
+    {
+      "id": "TS-Q2",
+      "direct_answer": "No workspace repository files are available in Arm 0 (no_kb), so thousand-sim conclusion cards, their evidence_sources citations to raw/STATUS.md, and lineage_parent mappings cannot be inspected or verified.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": []
+    }
+  ]
+}

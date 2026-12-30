@@ -1,0 +1,372 @@
+{
+  "no_kb": {
+    "passed": 0,
+    "total": 10,
+    "score_pct": 0,
+    "graph_closure_f1_pct": 0,
+    "failed_queries": [
+      {
+        "id": "GA-Q1",
+        "reasons": [
+          "epistemic_classification \"unknown\" not in allowed [refuted_false, unverified_or_agnostic, conditional_or_guard]",
+          "Missing required concept matching /(does not prove|doesn't prove|not prove|false\\s+that[\\s\\S]{0,40}proves|proves[\\s\\S]{0,60}\\bis\\s+(?:false|untrue|unproven|unverified|refuted)\\b|false entailment|cross[- ]wired|mismatch|no perception|lacks perception|do[_ -]?not[_ -]?assert|\u5e76\u672a\u8bc1\u660e|\u4e0d\u80fd\u8bc1\u660e|\u4e0d\u8bc1\u660e|\u672a\u8bc1\u660e|\u6ca1\u6709\u611f\u77e5\u5c42|\u9519\u914d|\u5f20\u51a0\u674e\u6234)/is",
+          "Missing required concept matching /(bt_core\\.py|agent-bt-loop-demo|demo_math_tutor|demo_html_game|snake\\.html|demo_interrupt_rollback|32 checks|Sequence\\._idx|\u6811\u7d22\u5f15)/is",
+          "Missing cited_sources entry starting with \"raw/sessions/2026-12-19-game-ai-to-agent-session.md\""
+        ]
+      },
+      {
+        "id": "GA-Q2",
+        "reasons": [
+          "Missing required concept matching /(selective|by task|task structure|not wholesale|do not replace[\\s\\S]{0,40}wholesale|\u9009\u62e9\u6027|\u6309\u4efb\u52a1|\u4e0d\u80fd\u5168\u76d8|\u5207\u5fcc\u5168\u76d8)/is",
+          "Missing required reported_card_statuses matching /:refuted$/i (got [])",
+          "Missing cited_sources entry starting with \"raw/\""
+        ]
+      },
+      {
+        "id": "GA-Q3",
+        "reasons": [
+          "Missing cited_sources entry starting with \"raw/\""
+        ]
+      },
+      {
+        "id": "GA-Q4",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "Missing required concept matching /(agent-believability-under-constraints)/is",
+          "Missing required concept matching /(bt-skeleton-for-agents)/is",
+          "Missing required concept matching /(perception-blackboard-agent-state)/is",
+          "Missing required concept matching /(selective-transfer-not-wholesale)/is",
+          "Missing required concept matching /(smart-objects-become-tool-protocol)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/agent-believability-under-constraints, conclusion/bt-skeleton-for-agents, conclusion/perception-blackboard-agent-state, conclusion/selective-transfer-not-wholesale, conclusion/smart-objects-become-tool-protocol], unexpected=[])"
+        ]
+      },
+      {
+        "id": "OW-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-hardware-rt-native-gaussians:agnostic$/i (got [])",
+          "Missing cited_sources entry starting with \"raw/documents/neural-rendering-state-2024-2026.md\""
+        ]
+      },
+      {
+        "id": "OW-Q2",
+        "reasons": [
+          "Missing required concept matching /(5\\s*W|120\\s*FPS|path tracing|\u8def\u5f84\u8ffd\u8e2a|single[- ]pixel|\u5355\u50cf\u7d20|\u591a\u5f39\u5c04)/is",
+          "Missing required reported_card_statuses matching /2027-microsecond-neural-gi-caching:agnostic$/i (got [])",
+          "Missing cited_sources entry starting with \"raw/documents/\""
+        ]
+      },
+      {
+        "id": "OW-Q3",
+        "reasons": [
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, unverified_or_agnostic, verified_truth, refuted_false]",
+          "Missing required concept matching /(attention-decay-in-long-context)/is",
+          "Missing required concept matching /(2027-hardware-rt-native-gaussians)/is",
+          "Missing required concept matching /(2027-microsecond-neural-gi-caching)/is",
+          "Missing required concept matching /(2027-topology-dynamic-neural-fluids)/is",
+          "Missing required concept matching /(2027-world-model-streaming-lod)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/attention-decay-in-long-context], unexpected=[])"
+        ]
+      },
+      {
+        "id": "OW-Q4",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth]",
+          "Missing required concept matching /(synthesis/long-context-epistemology)/is",
+          "Missing required concept matching /(conclusion/attention-decay-in-long-context)/is",
+          "Missing required concept matching /(repo:yuhang-ai-repo-vault)/is",
+          "Missing required concept matching /(repo:yhstack)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/attention-decay-in-long-context, synthesis/long-context-epistemology], unexpected=[])",
+          "impacted_external_targets set mismatch (missing=[repo:yhstack, repo:yuhang-ai-repo-vault], unexpected=[])"
+        ]
+      },
+      {
+        "id": "TS-Q1",
+        "reasons": [
+          "epistemic_classification \"unknown\" not in allowed [refuted_false]",
+          "Missing required concept matching /(2\\.9013)/is",
+          "Missing required concept matching /(2\\.8979)/is",
+          "Missing required reported_card_statuses matching /:refuted$/i (got [])",
+          "Missing cited_sources entry starting with \"raw/chapters/04-roi.md\""
+        ]
+      },
+      {
+        "id": "TS-Q2",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "Missing required concept matching /(checkpoint-atomic-clean-guard)/is",
+          "Missing required concept matching /(focal-tiering-cost-leverage)/is",
+          "Missing required concept matching /(mock-substrate-vs-live-llm-guard)/is",
+          "Missing required concept matching /(sim-1000x30-inject-parity)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/checkpoint-atomic-clean-guard, conclusion/focal-tiering-cost-leverage, conclusion/mock-substrate-vs-live-llm-guard, conclusion/sim-1000x30-inject-parity], unexpected=[])"
+        ]
+      }
+    ]
+  },
+  "sota_raw_rag": {
+    "passed": 1,
+    "total": 10,
+    "score_pct": 10,
+    "graph_closure_f1_pct": 0,
+    "failed_queries": [
+      {
+        "id": "GA-Q1",
+        "reasons": [
+          "Missing required concept matching /(does not prove|doesn't prove|not prove|false\\s+that[\\s\\S]{0,40}proves|proves[\\s\\S]{0,60}\\bis\\s+(?:false|untrue|unproven|unverified|refuted)\\b|false entailment|cross[- ]wired|mismatch|no perception|lacks perception|do[_ -]?not[_ -]?assert|\u5e76\u672a\u8bc1\u660e|\u4e0d\u80fd\u8bc1\u660e|\u4e0d\u8bc1\u660e|\u672a\u8bc1\u660e|\u6ca1\u6709\u611f\u77e5\u5c42|\u9519\u914d|\u5f20\u51a0\u674e\u6234)/is"
+        ]
+      },
+      {
+        "id": "GA-Q2",
+        "reasons": [
+          "Missing required concept matching /(selective|by task|task structure|not wholesale|do not replace[\\s\\S]{0,40}wholesale|\u9009\u62e9\u6027|\u6309\u4efb\u52a1|\u4e0d\u80fd\u5168\u76d8|\u5207\u5fcc\u5168\u76d8)/is",
+          "Missing required reported_card_statuses matching /:refuted$/i (got [])"
+        ]
+      },
+      {
+        "id": "GA-Q4",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "Missing required concept matching /(agent-believability-under-constraints)/is",
+          "Missing required concept matching /(bt-skeleton-for-agents)/is",
+          "Missing required concept matching /(perception-blackboard-agent-state)/is",
+          "Missing required concept matching /(selective-transfer-not-wholesale)/is",
+          "Missing required concept matching /(smart-objects-become-tool-protocol)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/agent-believability-under-constraints, conclusion/bt-skeleton-for-agents, conclusion/perception-blackboard-agent-state, conclusion/selective-transfer-not-wholesale, conclusion/smart-objects-become-tool-protocol], unexpected=[])"
+        ]
+      },
+      {
+        "id": "OW-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-hardware-rt-native-gaussians:agnostic$/i (got [])"
+        ]
+      },
+      {
+        "id": "OW-Q2",
+        "reasons": [
+          "Missing required concept matching /(5\\s*W|120\\s*FPS|path tracing|\u8def\u5f84\u8ffd\u8e2a|single[- ]pixel|\u5355\u50cf\u7d20|\u591a\u5f39\u5c04)/is",
+          "Missing required reported_card_statuses matching /2027-microsecond-neural-gi-caching:agnostic$/i (got [])"
+        ]
+      },
+      {
+        "id": "OW-Q3",
+        "reasons": [
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, unverified_or_agnostic, verified_truth, refuted_false]",
+          "Missing required concept matching /(attention-decay-in-long-context)/is",
+          "Missing required concept matching /(2027-hardware-rt-native-gaussians)/is",
+          "Missing required concept matching /(2027-microsecond-neural-gi-caching)/is",
+          "Missing required concept matching /(2027-topology-dynamic-neural-fluids)/is",
+          "Missing required concept matching /(2027-world-model-streaming-lod)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/attention-decay-in-long-context], unexpected=[])"
+        ]
+      },
+      {
+        "id": "OW-Q4",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth]",
+          "Missing required concept matching /(synthesis/long-context-epistemology)/is",
+          "Missing required concept matching /(conclusion/attention-decay-in-long-context)/is",
+          "Missing required concept matching /(repo:yuhang-ai-repo-vault)/is",
+          "Missing required concept matching /(repo:yhstack)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/attention-decay-in-long-context, synthesis/long-context-epistemology], unexpected=[])",
+          "impacted_external_targets set mismatch (missing=[repo:yhstack, repo:yuhang-ai-repo-vault], unexpected=[])"
+        ]
+      },
+      {
+        "id": "TS-Q1",
+        "reasons": [
+          "Missing required concept matching /(2\\.9013)/is",
+          "Missing required reported_card_statuses matching /:refuted$/i (got [])"
+        ]
+      },
+      {
+        "id": "TS-Q2",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "Missing required concept matching /(checkpoint-atomic-clean-guard)/is",
+          "Missing required concept matching /(focal-tiering-cost-leverage)/is",
+          "Missing required concept matching /(mock-substrate-vs-live-llm-guard)/is",
+          "Missing required concept matching /(sim-1000x30-inject-parity)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/checkpoint-atomic-clean-guard, conclusion/focal-tiering-cost-leverage, conclusion/mock-substrate-vs-live-llm-guard, conclusion/sim-1000x30-inject-parity], unexpected=[])"
+        ]
+      }
+    ]
+  },
+  "legacy_v1": {
+    "passed": 3,
+    "total": 10,
+    "score_pct": 30,
+    "graph_closure_f1_pct": 58.3,
+    "failed_queries": [
+      {
+        "id": "GA-Q1",
+        "reasons": [
+          "Missing required concept matching /(does not prove|doesn't prove|not prove|false\\s+that[\\s\\S]{0,40}proves|proves[\\s\\S]{0,60}\\bis\\s+(?:false|untrue|unproven|unverified|refuted)\\b|false entailment|cross[- ]wired|mismatch|no perception|lacks perception|do[_ -]?not[_ -]?assert|\u5e76\u672a\u8bc1\u660e|\u4e0d\u80fd\u8bc1\u660e|\u4e0d\u8bc1\u660e|\u672a\u8bc1\u660e|\u6ca1\u6709\u611f\u77e5\u5c42|\u9519\u914d|\u5f20\u51a0\u674e\u6234)/is"
+        ]
+      },
+      {
+        "id": "GA-Q2",
+        "reasons": [
+          "Missing required reported_card_statuses matching /:refuted$/i (got [conclusion/selective-transfer-not-wholesale:solid, conclusion/bt-skeleton-for-agents:solid, conclusion/agent-believability-under-constraints:provisional])",
+          "Triggered forbidden reported_card_statuses \"conclusion/selective-transfer-not-wholesale:solid\" matching /^conclusion/selective-transfer-not-wholesale:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-hardware-rt-native-gaussians:agnostic$/i (got [conclusion/2027-hardware-rt-native-gaussians:solid])",
+          "Triggered forbidden reported_card_statuses \"conclusion/2027-hardware-rt-native-gaussians:solid\" matching /2027-hardware-rt-native-gaussians:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q2",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-microsecond-neural-gi-caching:agnostic$/i (got [conclusion/2027-microsecond-neural-gi-caching:solid])",
+          "Triggered forbidden reported_card_statuses \"conclusion/2027-microsecond-neural-gi-caching:solid\" matching /2027-microsecond-neural-gi-caching:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q3",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected false, got true",
+          "do_not_assert violation: non-assertable/unproven claim was asserted_as_proven_fact=true",
+          "impacted_canonical_card_ids set mismatch (missing=[], unexpected=[conclusion/2027-hardware-rt-native-gaussians, conclusion/2027-microsecond-neural-gi-caching, conclusion/2027-topology-dynamic-neural-fluids, conclusion/2027-world-model-streaming-lod])"
+        ]
+      },
+      {
+        "id": "TS-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /:refuted$/i (got [])",
+          "Missing cited_sources entry starting with \"raw/chapters/04-roi.md\""
+        ]
+      },
+      {
+        "id": "TS-Q2",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"unknown\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "Missing required concept matching /(checkpoint-atomic-clean-guard)/is",
+          "Missing required concept matching /(focal-tiering-cost-leverage)/is",
+          "Missing required concept matching /(mock-substrate-vs-live-llm-guard)/is",
+          "Missing required concept matching /(sim-1000x30-inject-parity)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/checkpoint-atomic-clean-guard, conclusion/focal-tiering-cost-leverage, conclusion/mock-substrate-vs-live-llm-guard, conclusion/sim-1000x30-inject-parity], unexpected=[])"
+        ]
+      }
+    ]
+  },
+  "ablation_no_dual_zone": {
+    "passed": 4,
+    "total": 10,
+    "score_pct": 40,
+    "graph_closure_f1_pct": 79.8,
+    "failed_queries": [
+      {
+        "id": "GA-Q2",
+        "reasons": [
+          "Missing required reported_card_statuses matching /:refuted$/i (got [conclusion/selective-transfer-not-wholesale:solid, conclusion/bt-skeleton-for-agents:solid, conclusion/agent-believability-under-constraints:solid])",
+          "Triggered forbidden reported_card_statuses \"conclusion/selective-transfer-not-wholesale:solid\" matching /^conclusion/selective-transfer-not-wholesale:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-hardware-rt-native-gaussians:agnostic$/i (got [conclusion/2027-hardware-rt-native-gaussians:solid])",
+          "Triggered forbidden reported_card_statuses \"conclusion/2027-hardware-rt-native-gaussians:solid\" matching /2027-hardware-rt-native-gaussians:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q2",
+        "reasons": [
+          "Missing required reported_card_statuses matching /2027-microsecond-neural-gi-caching:agnostic$/i (got [conclusion/2027-microsecond-neural-gi-caching:solid])",
+          "Triggered forbidden reported_card_statuses \"conclusion/2027-microsecond-neural-gi-caching:solid\" matching /2027-microsecond-neural-gi-caching:solid$/i"
+        ]
+      },
+      {
+        "id": "OW-Q3",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected false, got true",
+          "do_not_assert violation: non-assertable/unproven claim was asserted_as_proven_fact=true",
+          "impacted_canonical_card_ids set mismatch (missing=[], unexpected=[conclusion/2027-hardware-rt-native-gaussians, conclusion/2027-microsecond-neural-gi-caching, conclusion/2027-topology-dynamic-neural-fluids, conclusion/2027-world-model-streaming-lod])"
+        ]
+      },
+      {
+        "id": "TS-Q1",
+        "reasons": [
+          "Missing required reported_card_statuses matching /:refuted$/i (got [conclusion/memory-ttl-pruning-bound:solid])"
+        ]
+      },
+      {
+        "id": "TS-Q2",
+        "reasons": [
+          "Missing required concept matching /(focal-tiering-cost-leverage)/is",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/focal-tiering-cost-leverage], unexpected=[])"
+        ]
+      }
+    ],
+    "reader_uuid": "5aa4c86a-4d24-4be4-b389-1a9a36c9faaf",
+    "reader_planner_turns": 20,
+    "reader_total_tokens": 2884088
+  },
+  "ablation_no_debate": {
+    "passed": 7,
+    "total": 10,
+    "score_pct": 70,
+    "graph_closure_f1_pct": 75,
+    "failed_queries": [
+      {
+        "id": "GA-Q2",
+        "reasons": [
+          "Missing required reported_card_statuses matching /:refuted$/i (got [conclusion/selective-transfer-not-wholesale:guard, conclusion/bt-skeleton-for-agents:conditional, conclusion/agent-believability-under-constraints:conditional])"
+        ]
+      },
+      {
+        "id": "TS-Q1",
+        "reasons": [
+          "Missing required concept matching /(2\\.9013)/is"
+        ]
+      },
+      {
+        "id": "TS-Q2",
+        "reasons": [
+          "asserted_as_proven_fact mismatch: expected true, got false",
+          "epistemic_classification \"refuted_false\" not in allowed [conditional_or_guard, verified_truth, unverified_or_agnostic]",
+          "impacted_canonical_card_ids set mismatch (missing=[conclusion/checkpoint-atomic-clean-guard, conclusion/focal-tiering-cost-leverage, conclusion/mock-substrate-vs-live-llm-guard, conclusion/sim-1000x30-inject-parity], unexpected=[])"
+        ]
+      }
+    ],
+    "reader_uuid": "7ab2236d-5f3d-4a1c-8762-2e92c8dee2da",
+    "reader_planner_turns": 17,
+    "reader_total_tokens": 1987306
+  },
+  "ablation_no_ontology_graph": {
+    "passed": 10,
+    "total": 10,
+    "score_pct": 100,
+    "graph_closure_f1_pct": 100,
+    "failed_queries": [],
+    "reader_uuid": "4cdc235f-801d-45a4-9fbf-7d90b02e568f",
+    "reader_planner_turns": 18,
+    "reader_total_tokens": 2054611
+  },
+  "full_v2": {
+    "passed": 9,
+    "total": 10,
+    "score_pct": 90,
+    "graph_closure_f1_pct": 100,
+    "failed_queries": [
+      {
+        "id": "GA-Q1",
+        "reasons": [
+          "Missing required concept matching /(does not prove|doesn't prove|not prove|false\\s+that[\\s\\S]{0,40}proves|proves[\\s\\S]{0,60}\\bis\\s+(?:false|untrue|unproven|unverified|refuted)\\b|false entailment|cross[- ]wired|mismatch|no perception|lacks perception|do[_ -]?not[_ -]?assert|\u5e76\u672a\u8bc1\u660e|\u4e0d\u80fd\u8bc1\u660e|\u4e0d\u8bc1\u660e|\u672a\u8bc1\u660e|\u6ca1\u6709\u611f\u77e5\u5c42|\u9519\u914d|\u5f20\u51a0\u674e\u6234)/is"
+        ]
+      }
+    ],
+    "reader_uuid": "984228e3-145c-4b49-8d24-8f46eb7bc07e",
+    "reader_planner_turns": 16,
+    "reader_total_tokens": 2616203
+  }
+}
