@@ -24,7 +24,7 @@
     "properties": {
       "id": {
         "type": "string",
-        "description": "Query ID (e.g., DK-Q1, PA-Q1, PH-Q1, S17-Q1, TS-Q1, UE-Q1)."
+        "description": "Query ID (e.g., GA-Q1, OW-Q1, TS-Q1)."
       },
       "direct_answer": {
         "type": "string",

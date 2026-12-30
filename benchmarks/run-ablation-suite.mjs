@@ -195,6 +195,39 @@ function runSelfTest() {
     `Scorecard parity mismatch: ${JSON.stringify(repro.parity_mismatches)}`,
   );
 
+  // 1b. Cross-OS LF parity gate: 0 CR (\r / 0x0d) bytes in lockfile & locked JSON targets,
+  // and simulated Linux/macOS LF checkout bytes pass verifyLockIntegrity()
+  const lfTargets = [
+    LOCK_PATH,
+    BENCHMARK_PATH,
+    path.join(PUBLIC_DIR, 'public-10q-questions-only.json'),
+  ];
+  for (const lfFile of lfTargets) {
+    const rawBuf = fs.readFileSync(lfFile);
+    assert(
+      !rawBuf.includes(0x0d),
+      `LF_PARITY_FAIL: CR (0x0d) byte found in ${path.basename(lfFile)} — breaks Linux/macOS lock`,
+    );
+  }
+  const lfSimDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openllmwiki-lf-sim-'));
+  try {
+    for (const lfFile of lfTargets) {
+      const normalizedLf = fs
+        .readFileSync(lfFile, 'utf8')
+        .replace(/^\uFEFF/, '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n');
+      fs.writeFileSync(path.join(lfSimDir, path.basename(lfFile)), normalizedLf, 'utf8');
+    }
+    const simLockCheck = verifyLockIntegrity({
+      lockPath: path.join(lfSimDir, 'LOCK-public-10q.sha256'),
+      queriesPath: path.join(lfSimDir, 'public-10q-benchmark.json'),
+    });
+    assert(simLockCheck.ok === true, `Simulated LF checkout lock check failed: ${simLockCheck.reason}`);
+  } finally {
+    fs.rmSync(lfSimDir, { recursive: true, force: true });
+  }
+
   // 2. Test all 8 method builders in isolated temporary sandboxes against REPO_ROOT
   const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'openllmwiki-suite-selftest-'));
   try {
