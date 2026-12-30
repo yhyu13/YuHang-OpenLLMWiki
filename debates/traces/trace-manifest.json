@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.1.0",
+  "trace_standard": "openllmwiki-pro-forum-trace-v1",
+  "zip_archive": "debates/traces/session-traces.zip",
+  "zip_size_bytes": 79545,
+  "zip_sha256": "5cff3c0300261b6e15557098aefae2e2322c9da24559c052f1200e3e68d46d86",
+  "receipt_count": 6,
+  "unique_session_count": 3,
+  "total_tokens_across_sessions": 2685776,
+  "sessions": [
+    {
+      "conversation_id": "91413fa6-6446-4131-88f1-2d03b79971d4",
+      "seat_roles": [
+        "prosecutor"
+      ],
+      "exact_host_models": [
+        "gemini-4-carbon-high"
+      ],
+      "model_tier": "pro",
+      "model_label": "gemini-4-carbon-high (pro)",
+      "planner_turns": 9,
+      "jsonl_events": 36,
+      "input_tokens": 130719,
+      "cache_read_tokens": 779397,
+      "output_tokens": 56176,
+      "total_tokens": 966292,
+      "first_step_utc": "2026-12-29T13:47:03Z",
+      "last_step_utc": "2026-12-29T13:56:28Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "prosecutor--91413fa6-6446-4131-88f1-2d03b79971d4.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#prosecutor--91413fa6-6446-4131-88f1-2d03b79971d4.transcript.jsonl",
+      "archived_jsonl_bytes": 98110,
+      "archived_jsonl_sha256": "eb397bdebbdc44fdde30862f88dbb16c6d0da9cf6a9c1783434ec0f9081025fd",
+      "adjudicated_cards": [
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/2027-hardware-rt-native-gaussians",
+          "debate_receipt": "debates/2027-hardware-rt-native-gaussians.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/2027-microsecond-neural-gi-caching",
+          "debate_receipt": "debates/2027-microsecond-neural-gi-caching.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/2027-topology-dynamic-neural-fluids",
+          "debate_receipt": "debates/2027-topology-dynamic-neural-fluids.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/2027-world-model-streaming-lod",
+          "debate_receipt": "debates/2027-world-model-streaming-lod.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/attention-decay-in-long-context--agnostic",
+          "debate_receipt": "debates/attention-decay-in-long-context--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "prosecutor",
+          "target_card": "conclusion/attention-decay-in-long-context",
+          "debate_receipt": "debates/attention-decay-in-long-context.md",
+          "verdict_status": "guard"
+        }
+      ]
+    },
+    {
+      "conversation_id": "aa85f76f-456c-4799-98cd-ca3aef653633",
+      "seat_roles": [
+        "judge"
+      ],
+      "exact_host_models": [
+        "gemini-4-carbon-high"
+      ],
+      "model_tier": "pro",
+      "model_label": "gemini-4-carbon-high (pro)",
+      "planner_turns": 10,
+      "jsonl_events": 45,
+      "input_tokens": 155094,
+      "cache_read_tokens": 963153,
+      "output_tokens": 31715,
+      "total_tokens": 1149962,
+      "first_step_utc": "2026-12-29T13:57:13Z",
+      "last_step_utc": "2026-12-29T14:02:50Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "judge--aa85f76f-456c-4799-98cd-ca3aef653633.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#judge--aa85f76f-456c-4799-98cd-ca3aef653633.transcript.jsonl",
+      "archived_jsonl_bytes": 125269,
+      "archived_jsonl_sha256": "ede261f84ccfc430a855f918d103953a2d6bfa457cd2f08f70d652b897442854",
+      "adjudicated_cards": [
+        {
+          "seat": "judge",
+          "target_card": "conclusion/2027-hardware-rt-native-gaussians",
+          "debate_receipt": "debates/2027-hardware-rt-native-gaussians.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/2027-microsecond-neural-gi-caching",
+          "debate_receipt": "debates/2027-microsecond-neural-gi-caching.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/2027-topology-dynamic-neural-fluids",
+          "debate_receipt": "debates/2027-topology-dynamic-neural-fluids.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/2027-world-model-streaming-lod",
+          "debate_receipt": "debates/2027-world-model-streaming-lod.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/attention-decay-in-long-context--agnostic",
+          "debate_receipt": "debates/attention-decay-in-long-context--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "judge",
+          "target_card": "conclusion/attention-decay-in-long-context",
+          "debate_receipt": "debates/attention-decay-in-long-context.md",
+          "verdict_status": "guard"
+        }
+      ]
+    },
+    {
+      "conversation_id": "d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f",
+      "seat_roles": [
+        "counsel"
+      ],
+      "exact_host_models": [
+        "gemini-4-carbon-high"
+      ],
+      "model_tier": "pro",
+      "model_label": "gemini-4-carbon-high (pro)",
+      "planner_turns": 6,
+      "jsonl_events": 26,
+      "input_tokens": 120497,
+      "cache_read_tokens": 425987,
+      "output_tokens": 23038,
+      "total_tokens": 569522,
+      "first_step_utc": "2026-12-29T13:43:03Z",
+      "last_step_utc": "2026-12-29T13:46:40Z",
+      "zip_archive": "debates/traces/session-traces.zip",
+      "zip_entry": "counsel--d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f.transcript.jsonl",
+      "trace_uri": "debates/traces/session-traces.zip#counsel--d9d7978b-e03f-4d21-a4a5-e02f0fd77d5f.transcript.jsonl",
+      "archived_jsonl_bytes": 67407,
+      "archived_jsonl_sha256": "72d5065e56519a58c5aa7a43387a9d055e70907ded2edf30f243877e2f3f55ab",
+      "adjudicated_cards": [
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/2027-hardware-rt-native-gaussians",
+          "debate_receipt": "debates/2027-hardware-rt-native-gaussians.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/2027-microsecond-neural-gi-caching",
+          "debate_receipt": "debates/2027-microsecond-neural-gi-caching.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/2027-topology-dynamic-neural-fluids",
+          "debate_receipt": "debates/2027-topology-dynamic-neural-fluids.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/2027-world-model-streaming-lod",
+          "debate_receipt": "debates/2027-world-model-streaming-lod.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/attention-decay-in-long-context--agnostic",
+          "debate_receipt": "debates/attention-decay-in-long-context--agnostic.md",
+          "verdict_status": "agnostic"
+        },
+        {
+          "seat": "counsel",
+          "target_card": "conclusion/attention-decay-in-long-context",
+          "debate_receipt": "debates/attention-decay-in-long-context.md",
+          "verdict_status": "guard"
+        }
+      ]
+    }
+  ]
+}
