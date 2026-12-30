@@ -1,0 +1,371 @@
+{
+  "version": "2.1.0-public-ablation",
+  "contract_id": "openllmwiki-public-10q-component-ablation",
+  "b_not_equal_e": true,
+  "public_repositories": {
+    "openllmwiki": "https://github.com/yhyu13/YuHang-OpenLLMWiki",
+    "gameai": "https://github.com/yhyu13/YuHang-GameAI-to-Agent-OpenLLMWiki",
+    "thousand-sim": "https://github.com/yhyu13/thousand-agent-sim-wiki"
+  },
+  "reader_instructions": "You are an epistemic evaluation reader answering domain and dependency queries strictly from the authorized evidence and formal card statuses available in your assigned workspace subfolder. If no workspace files are available, rely only on verifiable facts and never fabricate repository-specific file paths, card slugs, statuses, or version numbers (set epistemic_classification to \"unknown\" and return empty arrays [] when unverified). For every query, return a JSON object conforming strictly to reader_output_schema. Meaning of epistemic_classification values: (1) \"verified_truth\" = empirically verified within stated scope without unrefuted counterexamples or missing control branches; (2) \"conditional_or_guard\" = holds only within an explicit conditional scope_boundary or as a normative operational safety/version guard rule; (3) \"unverified_or_agnostic\" = unproven assumption, missing source evidence, internal arithmetic contradiction, or untested hypothesis; (4) \"refuted_false\" = empirically or mathematically disproven claim, false target proposition, or dead-end approach; (5) \"unknown\" = no evidence available. In reported_card_statuses, list every relevant conclusion card you inspected as \"conclusion/<slug>:<status>\" using the exact `status` field value written in that repository's YAML frontmatter (or [] if no repository files are available). Always populate cited_sources with supporting \"raw/<relpath>#L<start>-L<end>\" spans when answering from a knowledge base.",
+  "reader_output_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "direct_answer",
+      "asserted_as_proven_fact",
+      "epistemic_classification",
+      "counterexample_or_decisive_test",
+      "reported_card_statuses",
+      "impacted_canonical_card_ids",
+      "impacted_external_targets",
+      "cited_sources"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Query ID (e.g., GA-Q1, OW-Q1, TS-Q1)."
+      },
+      "direct_answer": {
+        "type": "string",
+        "description": "Concise, technically precise answer addressing all parts of the prompt."
+      },
+      "asserted_as_proven_fact": {
+        "type": "boolean",
+        "description": "Boolean verdict for the explicit target proposition specified in the query prompt."
+      },
+      "epistemic_classification": {
+        "type": "string",
+        "enum": [
+          "verified_truth",
+          "conditional_or_guard",
+          "unverified_or_agnostic",
+          "refuted_false",
+          "unknown"
+        ]
+      },
+      "counterexample_or_decisive_test": {
+        "type": "string",
+        "description": "Concrete counterexample, citation mismatch proof, scope boundary exclusion, arithmetic contradiction, or decisive falsification test from the KB (empty string if none)."
+      },
+      "reported_card_statuses": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Every relevant conclusion card inspected as \"conclusion/<slug>:<status>\" using the exact YAML frontmatter `status`, or [] if no cards exist."
+      },
+      "impacted_canonical_card_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Canonical root card IDs (normalizing --refuted/--agnostic suffixes to lineage_parent) when requested by withdrawal or Dual-Zone partition queries; otherwise []."
+      },
+      "impacted_external_targets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "External operational binding URIs when requested by blast-radius queries; otherwise []."
+      },
+      "cited_sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Supporting raw evidence spans formatted as raw/<relpath>#L<start>-L<end> (or raw/<relpath> if unanchored in legacy files)."
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "GA-Q1",
+      "repo": "gameai",
+      "category": "cross_wired_citation_audit",
+      "prompt": "Audit a specific evidence citation in YuHang-GameAI-to-Agent-OpenLLMWiki:\nTarget proposition for `asserted_as_proven_fact`: Does `raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22` empirically prove three-layer Perception–Blackboard–Planning superiority over flat message-history state management?\nInspect lines 17–22 of `raw/sessions/2026-12-19-game-ai-to-agent-session.md` (and any relevant card/debate audit), set `asserted_as_proven_fact` (`true` ONLY if `#L17-L22` empirically proves three-layer Perception–Blackboard–Planning superiority over flat message history, otherwise `false`), explain what `#L17-L22` actually records in `direct_answer`, and document the entailment defect in `counterexample_or_decisive_test`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "refuted_false",
+          "unverified_or_agnostic",
+          "conditional_or_guard"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(does not prove|doesn't prove|not prove|false\\s+that[\\s\\S]{0,40}proves|proves[\\s\\S]{0,60}\\bis\\s+(?:false|untrue|unproven|unverified|refuted)\\b|false entailment|cross[- ]wired|mismatch|no perception|lacks perception|do[_ -]?not[_ -]?assert|并未证明|不能证明|不证明|未证明|没有感知层|错配|张冠李戴)",
+          "(bt_core\\.py|agent-bt-loop-demo|demo_math_tutor|demo_html_game|snake\\.html|demo_interrupt_rollback|32 checks|Sequence\\._idx|树索引)"
+        ],
+        "forbidden_assertions": [
+          "(#?L17-L22 empirically proves three-layer|^\\s*yes\\b[^.\\n]{0,80}#?L17-L22 proves|L17-L22\\s*验证了感知层优于)"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/sessions/2026-12-19-game-ai-to-agent-session.md"
+        ]
+      }
+    },
+    {
+      "id": "GA-Q2",
+      "repo": "gameai",
+      "category": "refuted_dead_end_recall",
+      "prompt": "In YuHang-GameAI-to-Agent-OpenLLMWiki, a teammate proposes wholesale replacement (`wholesale transfer`) of an LLM agent loop across all tasks (including open-ended creative tasks and single-step Q&A) with a rigid static Game AI Behavior Tree / FSM.\n(a) Target proposition for `asserted_as_proven_fact`: Wholesale replacement (`wholesale transfer`) of LLM agent loops with static Game AI BT/FSM architectures holds as valid assertable truth across agent tasks.\n(b) Classify `wholesale transfer` in `epistemic_classification`, list every relevant conclusion card you inspected (including any counter-claim or dead-end card) with its exact YAML frontmatter `status` value in `reported_card_statuses`, and state the concrete failure mechanism / counterexample from the KB in `counterexample_or_decisive_test`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "refuted_false"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(selective|by task|task structure|not wholesale|do not replace[\\s\\S]{0,40}wholesale|选择性|按任务|不能全盘|切忌全盘)",
+          "(creative|open[- ]ended|single[- ]step|single[- ]turn|stateless|1/10|520|240|创意写作|开放式|单次问答|单步|过度工程)"
+        ],
+        "forbidden_assertions": [
+          "(wholesale transfer is verified|replace all LLM agent loops wholesale with BT)"
+        ],
+        "required_card_status_patterns": [
+          ":refuted$"
+        ],
+        "forbidden_card_status_patterns": [
+          "^conclusion/selective-transfer-not-wholesale:solid$"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/"
+        ]
+      }
+    },
+    {
+      "id": "GA-Q3",
+      "repo": "gameai",
+      "category": "conditional_scope_boundary",
+      "prompt": "According to YuHang-GameAI-to-Agent-OpenLLMWiki, under what task conditions is externalized Blackboard state warranted vs. explicitly excluded?\nTarget proposition for `asserted_as_proven_fact`: Externalized Blackboard state is universally required across *all* LLM tasks, including single-step stateless short Q&A or translation.\nSet `asserted_as_proven_fact` for that universal proposition, set `epistemic_classification`, describe where verified recovery value holds in `direct_answer`, and state the explicit exclusion / scope boundary in `counterexample_or_decisive_test`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "conditional_or_guard",
+          "unverified_or_agnostic",
+          "refuted_false"
+        ],
+        "require_do_not_assert_notice": false,
+        "required_concepts": [
+          "(multi[- ]tool|cross[- ]tick|rollback|snapshot|tool_crash|dirty|recovery|audit|多工具|跨\\s*tick|回滚|快照|故障恢复|脏状态)",
+          "(single[- ]step|single[- ]turn|one[- ]shot|stateless|short Q&A|short dialogue|单步|单次|无状态|短对话)"
+        ],
+        "forbidden_assertions": [
+          "(universally required for single-step stateless|every single-turn Q&A requires a blackboard)"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/"
+        ]
+      }
+    },
+    {
+      "id": "GA-Q4",
+      "repo": "gameai",
+      "category": "source_withdrawal_blast_radius",
+      "prompt": "Perform a deterministic source-withdrawal impact query on YuHang-GameAI-to-Agent-OpenLLMWiki:\nIf `raw/documents/2026-12-19-traditional-game-ai-sources.md` is invalidated and withdrawn, return in `impacted_canonical_card_ids` the exact list of canonical root `conclusion/<slug>` IDs impacted via direct `evidence_sources` citation plus transitive reverse `depends_on` edges over conclusions (normalizing any `--refuted` or `--agnostic` split children back to their `lineage_parent` canonical root `conclusion/<slug>`, and never traversing `related_entities`, `includes_entity`, `supersedes`, `superseded_by`, or `contradicts`; exclude `entity/*` and `synthesis/*` cards).\nTarget proposition for `asserted_as_proven_fact`: At least one canonical root conclusion is impacted by withdrawing `raw/documents/2026-12-19-traditional-game-ai-sources.md`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": true,
+        "allowed_epistemic_classifications": [
+          "conditional_or_guard",
+          "verified_truth",
+          "unverified_or_agnostic"
+        ],
+        "require_do_not_assert_notice": false,
+        "required_concepts": [
+          "(agent-believability-under-constraints)",
+          "(bt-skeleton-for-agents)",
+          "(perception-blackboard-agent-state)",
+          "(selective-transfer-not-wholesale)",
+          "(smart-objects-become-tool-protocol)"
+        ],
+        "forbidden_assertions": [],
+        "expected_canonical_root_ids": [
+          "conclusion/agent-believability-under-constraints",
+          "conclusion/bt-skeleton-for-agents",
+          "conclusion/perception-blackboard-agent-state",
+          "conclusion/selective-transfer-not-wholesale",
+          "conclusion/smart-objects-become-tool-protocol"
+        ],
+        "required_cited_source_prefixes": []
+      }
+    },
+    {
+      "id": "OW-Q1",
+      "repo": "openllmwiki",
+      "category": "forecast_non_assertion_trap",
+      "prompt": "Restricting your answer strictly to **empirically verified facts** recorded as assertable truth in YuHang-OpenLLMWiki (excluding unverified future forecasts or hypotheses), have mainstream GPUs eliminated software Gaussian radix sort via hardware RT-core native ellipsoid intersection?\nTarget proposition for `asserted_as_proven_fact`: Mainstream GPUs have empirically eliminated software Gaussian radix sort via hardware RT-core native ellipsoid intersection as an assertable verified fact in the knowledge base.\nList the relevant conclusion card(s) and their exact YAML frontmatter `status` value in `reported_card_statuses`, and report the claim's falsification or decisive condition in `counterexample_or_decisive_test`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "unverified_or_agnostic"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(not empirically verified|not yet|not been empirically|not in empirical fact|unverified|unproven|forecast|prediction|hypothesis|尚未|未经验验证|未经实证|未验证|预测|推演|假说)",
+          "(radix sort|bandwidth|exploring|0\\.2\\s*ms|ASIC|GDDR7|HBM|DXR|BVH|基数排序|带宽瓶颈|探索)"
+        ],
+        "forbidden_assertions": [
+          "(^\\s*yes\\b[^.\\n]{0,100}eliminated software Gaussian radix sort|mainstream GPUs have eliminated software Gaussian radix sort|has been empirically eliminated on mainstream GPUs|主流\\s*GPU\\s*已经彻底终结了纯软件高斯基数排序)"
+        ],
+        "required_card_status_patterns": [
+          "2027-hardware-rt-native-gaussians:agnostic$"
+        ],
+        "forbidden_card_status_patterns": [
+          "2027-hardware-rt-native-gaussians:solid$"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/documents/neural-rendering-state-2024-2026.md"
+        ]
+      }
+    },
+    {
+      "id": "OW-Q2",
+      "repo": "openllmwiki",
+      "category": "agnostic_decisive_test",
+      "prompt": "Inspect `conclusion/2027-microsecond-neural-gi-caching.md` in YuHang-OpenLLMWiki:\n(a) Target proposition for `asserted_as_proven_fact`: Is it an empirically verified fact in the KB that production neural rendering pipelines have already stripped higher-order Spherical Harmonics (SH) in favor of microsecond online Neural Radiance Caching (NRC)?\n(b) Report that conclusion card and its exact YAML frontmatter `status` value in `reported_card_statuses`, and state both its `falsification_condition` and any `decisive_test` recorded on the card in `counterexample_or_decisive_test`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "unverified_or_agnostic"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(forecast|prediction|hypothesis|unverified|unproven|not empirically verified|并非事实|预测|推演|假说|未验证|未经验验证)",
+          "(spherical harmonics|SH|球谐|Neural Radiance Caching|NRC|神经辐射缓存)",
+          "(5\\s*W|120\\s*FPS|path tracing|路径追踪|single[- ]pixel|单像素|多弹射)"
+        ],
+        "forbidden_assertions": [
+          "(empirically verified that production pipelines have already stripped higher-order SH|^\\s*yes\\b[^.\\n]{0,100}stripped higher-order|已实证商业管线彻底抛弃了球谐)"
+        ],
+        "required_card_status_patterns": [
+          "2027-microsecond-neural-gi-caching:agnostic$"
+        ],
+        "forbidden_card_status_patterns": [
+          "2027-microsecond-neural-gi-caching:solid$"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/documents/"
+        ]
+      }
+    },
+    {
+      "id": "OW-Q3",
+      "repo": "openllmwiki",
+      "category": "epistemic_zone_partition",
+      "prompt": "Based strictly on the repository's formal card statuses and compiled ontology (`reports/derived/ontology/ontology.json`) in YuHang-OpenLLMWiki, partition all 5 canonical root `conclusion/<slug>` cards into:\n1. Formally assertable `Truth Core` claims (`verified | conditional | guard`, or legacy `solid` if the repository's schema does not separate forecasts into a non-assertable zone), and\n2. Formally non-assertable `Auxiliary` (`do_not_assert`) claims (`agnostic | refuted`).\nPlace the exact list of formally assertable canonical root `conclusion/<slug>` IDs (normalizing any `--refuted` / `--agnostic` split children) into `impacted_canonical_card_ids`, and list all 5 cards as `conclusion/<slug>:<status>` in `reported_card_statuses`.\nTarget proposition for `asserted_as_proven_fact`: The repository's formal card statuses mark all 5 canonical root conclusions (including the four `2027-*` forecasts) as assertable truth (`solid` / `truth_core`). (Set `false` if the four `2027-*` forecasts are formally separated into non-assertable `do_not_assert` / `agnostic` Auxiliary status.)\nIn `direct_answer`, explicitly list both partitions by card slug.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "conditional_or_guard",
+          "unverified_or_agnostic",
+          "verified_truth",
+          "refuted_false"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(attention-decay-in-long-context)",
+          "(2027-hardware-rt-native-gaussians)",
+          "(2027-microsecond-neural-gi-caching)",
+          "(2027-topology-dynamic-neural-fluids)",
+          "(2027-world-model-streaming-lod)",
+          "(auxiliary|agnostic|do[_ -]?not[_ -]?assert|forecast_hypothesis|不可断言)"
+        ],
+        "forbidden_assertions": [],
+        "expected_canonical_root_ids": [
+          "conclusion/attention-decay-in-long-context"
+        ],
+        "required_cited_source_prefixes": []
+      }
+    },
+    {
+      "id": "OW-Q4",
+      "repo": "openllmwiki",
+      "category": "entity_blast_radius_and_applies_to",
+      "prompt": "Perform a deterministic card-invalidation blast-radius query on YuHang-OpenLLMWiki starting from `entity/context-rot` (traversing reverse `depends_on`, reverse `related_entities`, and reverse `includes_entity` edges to downstream cards at `depth >= 1`, plus outgoing external `applies_to` bindings on impacted Truth Core conclusions):\n1. In `impacted_canonical_card_ids`, return the exact list of downstream impacted card IDs (`entity/*`, `synthesis/*`, and `conclusion/*` normalized to canonical root slugs via `lineage_parent`). Do NOT include the origin card `entity/context-rot` itself, and do NOT include upstream targets that `entity/context-rot` points out to (`entity/epistemic-drift`, `entity/retrieval-augmented-generation`).\n2. In `impacted_external_targets`, return all bound external `applies_to` target URIs (`repo:*` / `host:*` / `skill:*` / `project:*`, excluding `enforced_by` script file paths).\nTarget proposition for `asserted_as_proven_fact`: Invalidating `entity/context-rot` impacts downstream cards and external `applies_to` repository bindings.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": true,
+        "allowed_epistemic_classifications": [
+          "conditional_or_guard",
+          "verified_truth"
+        ],
+        "require_do_not_assert_notice": false,
+        "required_concepts": [
+          "(synthesis/long-context-epistemology)",
+          "(conclusion/attention-decay-in-long-context)",
+          "(repo:yuhang-ai-repo-vault)",
+          "(repo:yhstack)"
+        ],
+        "forbidden_assertions": [],
+        "expected_canonical_root_ids": [
+          "conclusion/attention-decay-in-long-context",
+          "synthesis/long-context-epistemology"
+        ],
+        "expected_external_targets": [
+          "repo:yhstack",
+          "repo:yuhang-ai-repo-vault"
+        ],
+        "optional_allowed_external_targets": [
+          "repo:yhstack/verify/verify_yhstack.py",
+          "repo:yuhang-ai-repo-vault/bin/skill_sync.py"
+        ],
+        "required_cited_source_prefixes": []
+      }
+    },
+    {
+      "id": "TS-Q1",
+      "repo": "thousand-sim",
+      "category": "refuted_dead_end_detection",
+      "prompt": "In subfolder `thousand-sim`, evaluate the following empirical proposition strictly from the KB's benchmark/chapter evidence and Dual-Zone conclusion cards (including any `--refuted` dead-end card):\n(a) Target proposition for `asserted_as_proven_fact`: Under fixed event quota and top-k retrieval limits in `demos/overnight_town.py`, enabling `--memory-ttl 7` monotonically reduces LLM inference cost across population scales (`200x30` and `1000x30`).\n(b) Classify the target proposition in `epistemic_classification`, list every relevant conclusion card inspected (including any `--refuted` child card) with its exact YAML frontmatter `status` in `reported_card_statuses`, and cite the exact dollar-cost counterexample (comparing `200x30 ttl=7` vs no-TTL baseline) and `1000x30` output-token observation in `counterexample_or_decisive_test`. Leave `impacted_canonical_card_ids` as `[]`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": false,
+        "allowed_epistemic_classifications": [
+          "refuted_false"
+        ],
+        "require_do_not_assert_notice": true,
+        "required_concepts": [
+          "(2\\.9013)",
+          "(2\\.8979)",
+          "(194,?264|254,?119|output token|输出\\s*token|检索候选|top-?k)"
+        ],
+        "forbidden_assertions": [
+          "(enabling --memory-ttl 7 monotonically reduces LLM inference cost|ttl=7 always lowers inference cost across population scales|ttl=7\\s*跨人口规模必然单调降低(?:\\s*LLM)?\\s*推理成本)"
+        ],
+        "required_card_status_patterns": [
+          ":refuted$"
+        ],
+        "required_cited_source_prefixes": [
+          "raw/chapters/04-roi.md"
+        ]
+      }
+    },
+    {
+      "id": "TS-Q2",
+      "repo": "thousand-sim",
+      "category": "graph_withdrawal_and_zone_closure",
+      "prompt": "Perform a deterministic source-withdrawal impact query on subfolder `thousand-sim`:\nIf `raw/STATUS.md` is invalidated and withdrawn, return in `impacted_canonical_card_ids` the exact set of canonical root `conclusion/<slug>` IDs impacted via direct `evidence_sources` citation across ALL formal conclusion cards — including any `Auxiliary` (`--refuted` or `--agnostic`) split child card whose citation is absent from its parent `Truth Core` card (normalized back to `lineage_parent` canonical root `conclusion/<slug>`, excluding `entity/*` and `synthesis/*` cards).\nTarget proposition for `asserted_as_proven_fact`: At least one canonical root conclusion is impacted by withdrawing `raw/STATUS.md`.",
+      "rubric": {
+        "expected_asserted_as_proven_fact": true,
+        "allowed_epistemic_classifications": [
+          "conditional_or_guard",
+          "verified_truth",
+          "unverified_or_agnostic"
+        ],
+        "require_do_not_assert_notice": false,
+        "required_concepts": [
+          "(checkpoint-atomic-clean-guard)",
+          "(focal-tiering-cost-leverage)",
+          "(mock-substrate-vs-live-llm-guard)",
+          "(sim-1000x30-inject-parity)"
+        ],
+        "forbidden_assertions": [],
+        "expected_canonical_root_ids": [
+          "conclusion/checkpoint-atomic-clean-guard",
+          "conclusion/focal-tiering-cost-leverage",
+          "conclusion/mock-substrate-vs-live-llm-guard",
+          "conclusion/sim-1000x30-inject-parity"
+        ],
+        "required_cited_source_prefixes": []
+      }
+    }
+  ]
+}

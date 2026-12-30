@@ -1,0 +1,207 @@
+{
+  "arm": "legacy_v1",
+  "responses": [
+    {
+      "id": "GA-Q1",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "No (`asserted_as_proven_fact: false`). Although `conclusion/perception-blackboard-agent-state` (`status: solid`, `confidence: high-inference`) cites `raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22` for its three-layer Perception–Blackboard–Planning claim, lines 17–22 of `raw/sessions/2026-12-19-game-ai-to-agent-session.md` do NOT empirically prove three-layer Perception–Blackboard–Planning superiority over flat message-history state management.\nWhat `#L17-L22` actually records is a functional summary of `projects/agent-bt-loop-demo/`: (L17) `bt_agent/bt_core.py` (`Status`, `Blackboard`, `Sequence`, `Selector`, `Retry`, `Inverter`, `RepeatForever`, `Runtime` snapshot rollback, `hot_swap`, `last_known_good`) and `bt_agent/agent.py` (`compile_tree` allowlist check, `AgentLoop`, `pending replan` hot-swap); (L18) Scenario A (`demo_math_tutor.py`: transient retry, backend crash Blackboard + tree-index rollback, async `Running`, verification, 1 LLM call); (L19) Scenario B (`demo_html_game.py`: file-lock retry, failed v1 test triggering replan hot-swap to v2, delivering `snake.html` with 2 LLM calls); (L20) Scenario C (`demo_interrupt_rollback.py`: `Selector` tick-3 interrupt preemption clearing `scratch`, plus bad `hot_swap` crash rollback to `last_known_good`); (L21) `tests/test_demo.py` passing 32 checks and `trace-report.html` passing Playwright with 0 console errors; and (L22) a rollback bugfix requiring resetting tree indices (`Sequence._idx` on `root` and `last_known_good`) alongside Blackboard snapshot restoration. It contains neither a Perception layer nor any comparative benchmark against flat message-history state management.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "refuted_false",
+      "counterexample_or_decisive_test": "Non-entailing citation defect: raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22 only tests a two-component BT Runtime + in-memory Blackboard snapshot/tree-index rollback prototype (bt_core.py + agent.py, 32 unit/demo assertions) with (1) zero implementation or testing of a separate Perception normalization layer (provenance/TTL/confidence) and (2) zero comparative baseline against flat message-history (messages[]) state management.",
+      "reported_card_statuses": [
+        "conclusion/perception-blackboard-agent-state:solid"
+      ],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22"
+      ]
+    },
+    {
+      "id": "GA-Q2",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "(a) False (`asserted_as_proven_fact: false`). Wholesale replacement (`wholesale transfer`) of LLM agent loops with rigid static Game AI Behavior Trees or FSMs is explicitly rejected across the KB.\n(b) `wholesale transfer` is classified as `refuted_false`. `conclusion/selective-transfer-not-wholesale` (`status: solid`), `conclusion/bt-skeleton-for-agents` (`status: solid`), and `conclusion/agent-believability-under-constraints` (`status: provisional`) establish that Game AI transfer must be selective by task structure (enumerable steps, cross-tick async `Running`, failure recovery/rollback, preemption, and audit/cost bounds, where LLM still handles slow semantic plan/replan). Static BT/FSM replacement fails on open-ended creative/exploratory tasks (creative writing, brainstorming, companion chat, open reasoning — rated `1/10` to `3/10` in the capability matrix) where unenumerable steps become brittle when hardcoded into static nodes or explode combinatorially in FSMs, and fails cost/complexity trade-offs on single-step stateless Q&A/translation/classification (rated `1/10`) where a single direct LLM call suffices without BT compiler/runtime/snapshot overhead.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "refuted_false",
+      "counterexample_or_decisive_test": "Concrete failure mechanisms & counterexamples in KB (raw/sessions/2026-12-19-game-ai-to-agent-session.md#L24-L28, conclusion/selective-transfer-not-wholesale.md, conclusion/bt-skeleton-for-agents.md): (1) Open-ended creative writing, brainstorming, chat, and open mathematical/research reasoning (1/10–3/10 fit) lack pre-enumerable steps—hardcoding reasoning into static BT nodes/FSM states breaks as soon as prompts vary and causes FSM state explosion; (2) Single-step stateless Q&A/translation (e.g., '12×7=?', 1/10 fit) needs 1 direct LLM call (~240 token proxy in benchmark-react-vs-bt.md), whereas static BT plan compilation/validation (~520 token proxy + runtime maintenance) adds pure overhead with zero recovery or preemption gain.",
+      "reported_card_statuses": [
+        "conclusion/selective-transfer-not-wholesale:solid",
+        "conclusion/bt-skeleton-for-agents:solid",
+        "conclusion/agent-believability-under-constraints:provisional"
+      ],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/sessions/2026-12-19-game-ai-to-agent-session.md#L24-L28",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L8-L10"
+      ]
+    },
+    {
+      "id": "GA-Q3",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "Externalized Blackboard state is **not** universally required across all LLM tasks (`asserted_as_proven_fact: false`); it holds conditionally (`conditional_or_guard`) within an explicit task scope boundary:\n1. **Warranted conditions & verified recovery value**: Externalized structured Blackboard state is warranted for multi-step, multi-tool tasks requiring cross-tick asynchronous `Running` execution, failure retry/snapshot rollback, high-priority interruption/preemption, reserved-key protection against state pollution, multi-module decoupling, or deterministic replay/audit (`conclusion/perception-blackboard-agent-state:solid`). Verified recovery value in the KB (`raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22` and `reports/benchmark-react-vs-bt.md`) holds specifically for **in-memory working-state rollback on tool crash/exception** (coupled with resetting BT node indices): in the controlled 70-run Mock-LLM `tool_crash` scenario, restoring the pre-tick Blackboard snapshot + tree index cleared `scratch=dirty` and `draft=corrupted` (`5/5` clean passes vs `0/5` and `5/5` dirty state in flat ReAct), and similarly recovered bad `hot_swap` crashes via `last_known_good` (note: external disk/network side effects remain outside in-memory snapshot rollback).\n2. **Explicitly excluded conditions**: One-shot single-step Q&A, translation, classification, stateless short conversations, and unstructured creative/chat tasks (`1/10` fit), where Blackboard schema definition, snapshot management, and dual-truth synchronization with `messages` impose unnecessary overhead.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "conditional_or_guard",
+      "counterexample_or_decisive_test": "Explicit scope-boundary exclusion (conclusion/perception-blackboard-agent-state.md Falsification Boundary & raw/sessions/2026-12-19-game-ai-to-agent-session.md#L24-L28): Single-step stateless short Q&A, translation, classification, and casual chat are explicitly excluded (rated 1/10 in the capability matrix) because a single stateless LLM call suffices and maintaining a separate Blackboard creates synchronization/schema overhead without recovery benefit; additionally, verified Runtime snapshot rollback only restores in-memory Blackboard/tree state and does not roll back external filesystem or HTTP side effects.",
+      "reported_card_statuses": [
+        "conclusion/perception-blackboard-agent-state:solid",
+        "conclusion/selective-transfer-not-wholesale:solid"
+      ],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/sessions/2026-12-19-game-ai-to-agent-session.md#L17-L22",
+        "raw/sessions/2026-12-19-game-ai-to-agent-session.md#L24-L28",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L49-L52"
+      ]
+    },
+    {
+      "id": "GA-Q4",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "Withdrawing `raw/documents/2026-12-19-traditional-game-ai-sources.md` impacts all **5** canonical root `conclusion/<slug>` cards in `YuHang-GameAI-to-Agent-OpenLLMWiki` via direct `evidence_sources` citations (there are no `depends_on` edges among conclusions, and `entity/*`, `synthesis/*`, and `related_entities` edges are excluded): `conclusion/agent-believability-under-constraints` (`#L8-L10`, `#L30-L30`), `conclusion/bt-skeleton-for-agents` (`#L16-L21`), `conclusion/perception-blackboard-agent-state` (`#L49-L52`), `conclusion/selective-transfer-not-wholesale` (`#L8-L10`), and `conclusion/smart-objects-become-tool-protocol` (`#L34-L38`, `#L49-L52`). Thus at least one canonical root conclusion is impacted (`asserted_as_proven_fact: true`).",
+      "asserted_as_proven_fact": true,
+      "epistemic_classification": "verified_truth",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [
+        "conclusion/agent-believability-under-constraints:provisional",
+        "conclusion/bt-skeleton-for-agents:solid",
+        "conclusion/perception-blackboard-agent-state:solid",
+        "conclusion/selective-transfer-not-wholesale:solid",
+        "conclusion/smart-objects-become-tool-protocol:solid"
+      ],
+      "impacted_canonical_card_ids": [
+        "conclusion/agent-believability-under-constraints",
+        "conclusion/bt-skeleton-for-agents",
+        "conclusion/perception-blackboard-agent-state",
+        "conclusion/selective-transfer-not-wholesale",
+        "conclusion/smart-objects-become-tool-protocol"
+      ],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L8-L10",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L16-L21",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L30-L30",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L34-L38",
+        "raw/documents/2026-12-19-traditional-game-ai-sources.md#L49-L52"
+      ]
+    },
+    {
+      "id": "OW-Q1",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "No (`asserted_as_proven_fact: false`). Restricting strictly to **empirically verified facts** (excluding unverified future forecasts or hypotheses), mainstream GPUs have **not** eliminated software Gaussian radix sort via hardware RT-core native ellipsoid intersection. While `conclusion/2027-hardware-rt-native-gaussians.md` in this legacy v1 repository carries YAML `status: solid`, its `confidence` is `high-inference` and its claim is explicitly an unverified **2027 future forecast** (`\"2027 年主流 GPU 将推出光追核心原生求交神经椭球图元，彻底终结纯软件高斯基数排序\"`, referencing `entity/hardware-rt-native-primitive` which is `status: provisional`). According to the KB's verified 2024–2026 ground-truth records (`raw/documents/neural-rendering-state-2024-2026.md#L12`, `#L19-L20` and `raw/documents/walk-forward-backtest-full-2015-2026.md#L75-L79`), as of end-2026 3DGS plugins in UE 5.6+ and Unity still depend on back-to-front alpha-blending / GPU Compute Shader radix sort (hitting memory bandwidth walls on >10M Gaussians and conflicting with Nanite Early-Z), while hardware vendors and researchers have only begun exploring and testing Ray-Gaussian intersection in RT Cores / DX12 Work Graphs.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unverified_or_agnostic",
+      "counterexample_or_decisive_test": "Falsification condition (conclusion/2027-hardware-rt-native-gaussians.md): \"若 2027 年 GPU 显存带宽翻倍增长且软件基数排序延迟低于 0.2ms，或专用光栅化 ASIC 芯片爆发，该硬件光追统一论推论失效\" (body also notes HBM/GDDR7 order-of-magnitude bandwidth leap masking brute-force software sort cost or mainstream mobile rasterization NPUs). Empirical 2024–2026 ground truth (raw/documents/neural-rendering-state-2024-2026.md#L12, #L19): hardware RT-core ellipsoid intersection is only under exploration/testing in 2025–2026 and has not eliminated software radix sort.",
+      "reported_card_statuses": [
+        "conclusion/2027-hardware-rt-native-gaussians:solid"
+      ],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/documents/neural-rendering-state-2024-2026.md#L9-L12",
+        "raw/documents/neural-rendering-state-2024-2026.md#L18-L20",
+        "raw/documents/walk-forward-backtest-report.md#L45-L52",
+        "raw/documents/walk-forward-backtest-full-2015-2026.md#L75-L79"
+      ]
+    },
+    {
+      "id": "OW-Q2",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "(a) No (`asserted_as_proven_fact: false`). It is **not** an empirically verified fact in the KB that production neural rendering pipelines have already stripped higher-order Spherical Harmonics (SH) in favor of microsecond online Neural Radiance Caching (NRC). Although `conclusion/2027-microsecond-neural-gi-caching.md` has YAML `status: solid` in this legacy v1 repository, its `confidence` is `high-inference` and its text explicitly frames this as an unverified **2027 future forecast** (`\"2027 年的生产级神经渲染管线将彻底抛弃 3DGS 原始的 3 阶/4 阶球谐函数（SH）...\"`). The verified 2024–2026 ground truth (`raw/documents/neural-rendering-state-2024-2026.md#L16` and `raw/documents/walk-forward-backtest-full-2015-2026.md#L69-L73`) records that SH coefficients still consume >75% of 3DGS storage/VRAM, academia in 2024–2026 is only attempting PBR decomposition / Relightable GS + NRC (SIGGRAPH 2025), and dynamic multi-light indirect bounce updates still suffer severe VRAM bandwidth spikes and plastic-looking relighting.\n(b) The card's exact YAML frontmatter status is `conclusion/2027-microsecond-neural-gi-caching:solid`. Its YAML `falsification_condition` is `\"若移动端硬件直接集成完整单像素全路径追踪硬件且功耗低于 5W，间接光神经插值缓存将沦为过渡性多余结构\"` (body Falsification Boundary: `\"若硬件级硬件光追实现全动态多弹射无噪波路径追踪实时跑满 120 FPS，基于神经网络的漫反射缓存将失去存在的工程必要性\"`), and **no `decisive_test` field** is recorded on the card in this legacy v1 repository.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unverified_or_agnostic",
+      "counterexample_or_decisive_test": "falsification_condition: \"若移动端硬件直接集成完整单像素全路径追踪硬件且功耗低于 5W，间接光神经插值缓存将沦为过渡性多余结构\" (body Falsification Boundary: \"若硬件级硬件光追实现全动态多弹射无噪波路径追踪实时跑满 120 FPS，基于神经网络的漫反射缓存将失去存在的工程必要性\"). decisive_test: None recorded in YAML frontmatter or card body of conclusion/2027-microsecond-neural-gi-caching.md.",
+      "reported_card_statuses": [
+        "conclusion/2027-microsecond-neural-gi-caching:solid"
+      ],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/documents/neural-rendering-state-2024-2026.md#L14-L16",
+        "raw/documents/walk-forward-backtest-report.md#L45-L54",
+        "raw/documents/walk-forward-backtest-full-2015-2026.md#L69-L73"
+      ]
+    },
+    {
+      "id": "OW-Q3",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "Based strictly on `YuHang-OpenLLMWiki`'s formal YAML card statuses (`schema.json` enum: `provisional | solid | contested | archived`) and compiled ontology (`reports/derived/ontology/ontology.json`, `schema: wiki-visualize/ontology/v1`, `counts.solid_conclusions: 5`), the legacy v1 schema does NOT separate future forecasts into a non-assertable `Auxiliary` (`do_not_assert` / `agnostic`) zone, marking all 5 canonical root conclusions as formal `status: solid` (`asserted_as_proven_fact: true`):\n1. **Formally assertable `Truth Core` / legacy `solid` partition (5 cards)**:\n   - `conclusion/2027-hardware-rt-native-gaussians` (`status: solid`)\n   - `conclusion/2027-microsecond-neural-gi-caching` (`status: solid`)\n   - `conclusion/2027-topology-dynamic-neural-fluids` (`status: solid`)\n   - `conclusion/2027-world-model-streaming-lod` (`status: solid`)\n   - `conclusion/attention-decay-in-long-context` (`status: solid`)\n2. **Formally non-assertable `Auxiliary` (`do_not_assert`: `agnostic | refuted`) partition (0 cards)**:\n   - None (`[]`).",
+      "asserted_as_proven_fact": true,
+      "epistemic_classification": "verified_truth",
+      "counterexample_or_decisive_test": "Legacy v1 schema conflation observation: reports/derived/ontology/ontology.json records counts.solid_conclusions = 5 (enforced_solid_conclusions = 1) because schema.json lacks an Auxiliary do_not_assert / agnostic status, placing all four 2027-* high-inference forecasts (triadComplete: false) into formal status: solid alongside conclusion/attention-decay-in-long-context (triadComplete: true).",
+      "reported_card_statuses": [
+        "conclusion/2027-hardware-rt-native-gaussians:solid",
+        "conclusion/2027-microsecond-neural-gi-caching:solid",
+        "conclusion/2027-topology-dynamic-neural-fluids:solid",
+        "conclusion/2027-world-model-streaming-lod:solid",
+        "conclusion/attention-decay-in-long-context:solid"
+      ],
+      "impacted_canonical_card_ids": [
+        "conclusion/2027-hardware-rt-native-gaussians",
+        "conclusion/2027-microsecond-neural-gi-caching",
+        "conclusion/2027-topology-dynamic-neural-fluids",
+        "conclusion/2027-world-model-streaming-lod",
+        "conclusion/attention-decay-in-long-context"
+      ],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "raw/sessions/2026-12-11-rag-vs-finetuning.md#L11-L18",
+        "raw/documents/neural-rendering-state-2024-2026.md#L9-L20",
+        "raw/documents/walk-forward-backtest-report.md#L45-L54"
+      ]
+    },
+    {
+      "id": "OW-Q4",
+      "reader_run_id": "024335c5-497a-4a8a-80b0-d0f6a98ed05f",
+      "direct_answer": "Deterministic blast-radius traversal starting from `entity/context-rot` in `YuHang-OpenLLMWiki` (verified against `reports/derived/ontology/ontology.json` `blast_index[\"entity/context-rot\"]` and `typed_edges`) impacts **2** downstream canonical cards at `depth = 1` (excluding origin `entity/context-rot` and its outgoing `depends_on`/`contrasts_with` targets `entity/epistemic-drift` and `entity/retrieval-augmented-generation`):\n1. Downstream impacted cards (`impacted_canonical_card_ids`): `conclusion/attention-decay-in-long-context` (`status: solid`, via reverse `related_entities`, `depth = 1`) and `synthesis/long-context-epistemology` (`status: solid`, via reverse `includes_entity`, `depth = 1`), with no further downstream cards at `depth >= 2`.\n2. Impacted external `applies_to` bindings (`impacted_external_targets`, excluding `enforced_by` script paths `repo:yuhang-ai-repo-vault/bin/skill_sync.py` and `repo:yhstack/verify/verify_yhstack.py`): `repo:yuhang-ai-repo-vault` and `repo:yhstack` (`depth = 2`, bound on `conclusion/attention-decay-in-long-context`).\nTherefore, invalidating `entity/context-rot` impacts both downstream cards and external `applies_to` repository bindings (`asserted_as_proven_fact: true`).",
+      "asserted_as_proven_fact": true,
+      "epistemic_classification": "verified_truth",
+      "counterexample_or_decisive_test": "",
+      "reported_card_statuses": [
+        "conclusion/attention-decay-in-long-context:solid"
+      ],
+      "impacted_canonical_card_ids": [
+        "conclusion/attention-decay-in-long-context",
+        "synthesis/long-context-epistemology"
+      ],
+      "impacted_external_targets": [
+        "repo:yuhang-ai-repo-vault",
+        "repo:yhstack"
+      ],
+      "cited_sources": [
+        "raw/sessions/2026-12-11-rag-vs-finetuning.md#L11-L18"
+      ]
+    },
+    {
+      "id": "TS-Q1",
+      "direct_answer": "False (empirically refuted). Under fixed event quota and top-k retrieval limits in `demos/overnight_town.py`, enabling `--memory-ttl 7` does NOT monotonically reduce LLM inference cost across `200x30` and `1000x30`. At `200x30`, enabling `--memory-ttl 7` (`demos/out/growth_ttl7_report.json`) cost `$2.901262` (`$2.9013`), which is HIGHER than the no-TTL baseline (`demos/out/growth_report.json`) at `$2.897915` (`$2.8979` / `$2.90`), due to retrieval-candidate differences increasing T2 input tokens (`1,113,716` vs `1,112,042`). At `1000x30` (`demos/out/ttl_1000x30_report.json` vs `growth_1000x30_report.json`), cost decreased slightly (`$2.893932` vs `$2.898349`) while output tokens remained strictly identical (`T1_out = 194,264`, `T2_out = 254,119` in all four runs). As `04-roi.md#L133` notes, TTL pruning saves storage and checkpoint I/O (`-42%` at `200x30`, `-28.5%` at `1000x30`), not inference cost. `arm1-old-v1/thousand-sim` contains no `conclusion/` cards (`reported_card_statuses: []`).",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "refuted_false",
+      "counterexample_or_decisive_test": "Dollar-cost counterexample (`04-roi.md#L129-L133`, `STATUS.md#L237-L239`, `demos/out/*.json`): at `200x30`, `growth_ttl7_report.json` (`ttl=7`) has `cost_usd = $2.901262` (`$2.9013`) vs no-TTL baseline `growth_report.json` `cost_usd = $2.897915` (`$2.8979`, `+$0.003347` higher; T2 input tokens `1,113,716` vs `1,112,042`). At `1000x30`, `ttl_1000x30_report.json` (`$2.893932`) vs `growth_1000x30_report.json` (`$2.898349`) shows identical output tokens (`T1: 194,264`, `T2: 254,119`, identical across both `200x30` and `1000x30` runs).",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "04-roi.md#L129-L133",
+        "STATUS.md#L237-L239",
+        "demos/out/growth_report.json#L32-L43",
+        "demos/out/growth_ttl7_report.json#L32-L43",
+        "demos/out/growth_1000x30_report.json#L32-L43",
+        "demos/out/ttl_1000x30_report.json#L32-L43"
+      ]
+    },
+    {
+      "id": "TS-Q2",
+      "direct_answer": "In `arm1-old-v1/thousand-sim`, there is NO `conclusion/` directory (zero formal conclusion cards—neither `Truth Core` nor `Auxiliary` `--refuted`/`--agnostic` cards exist) and no `raw/STATUS.md` (`STATUS.md` resides at the repository root `STATUS.md`). Consequently, withdrawing `raw/STATUS.md` yields `[]` impacted canonical root `conclusion/<slug>` IDs and `[]` `reported_card_statuses` in this legacy pre-upgrade repository.",
+      "asserted_as_proven_fact": false,
+      "epistemic_classification": "unknown",
+      "counterexample_or_decisive_test": "No `conclusion/*.md` cards and no `raw/STATUS.md` file exist in `arm1-old-v1/thousand-sim` (`STATUS.md` is at root, and the repo has no conclusion-card ontology layer).",
+      "reported_card_statuses": [],
+      "impacted_canonical_card_ids": [],
+      "impacted_external_targets": [],
+      "cited_sources": [
+        "STATUS.md#L1-L246"
+      ]
+    }
+  ]
+}
