@@ -1,0 +1,1507 @@
+{
+  "benchmark": "phase5-64q",
+  "scope": "public-16",
+  "version": "1.0.0",
+  "seed": 20270103,
+  "n_items": 16,
+  "formats": {
+    "single_8way": "2x2x2 orthogonal factorial, options A..H, exactly one correct (all-true combination), chance 1/8",
+    "multi_6way": "six independent statements A..F, 2..4 true in gold, exact-set match scores 1, chance 1/62"
+  },
+  "shuffle": "single: options sorted by sha256(\"20270103|<id>|<TTF triple>\") ascending; multi: statements sorted by sha256(\"20270103|<id>|S<source_index>\") ascending",
+  "random_chance": {
+    "single_8way": 0.125,
+    "multi_6way": 0.016129032258064516,
+    "combined": 0.07056451612903225
+  },
+  "items": [
+    {
+      "id": "PM5-P01",
+      "visibility": "public",
+      "repo_slug": "yuhang-openllmwiki",
+      "root_id": "yuhang-openllmwiki",
+      "question_type": "single_8way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": false,
+      "prompt": "Across the repo's two neural-rendering walk-forward backtest reports, which option correctly states (i) the per-scene storage cost given in the detailed Window 4 (2020→2021) record of the full 2015–2026 report, (ii) the voxel-resolution ceiling listed among the inputs of the shorter report's round that predicts 2020, and (iii) the data range that same round says it used?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "single-scene storage swelled to hundreds of MB; voxels capped below 64³ resolution; inputs limited to 2018–2019 data",
+        "B": "single-scene storage swelled to hundreds of MB; voxels capped below 128³ resolution; inputs limited to 2018–2019 data",
+        "C": "single-scene storage swelled to hundreds of MB; voxels capped below 128³ resolution; inputs limited to 2015–2019 data",
+        "D": "single-scene storage swelled to several GB; voxels capped below 128³ resolution; inputs limited to 2015–2019 data",
+        "E": "single-scene storage swelled to several GB; voxels capped below 64³ resolution; inputs limited to 2018–2019 data",
+        "F": "single-scene storage swelled to hundreds of MB; voxels capped below 64³ resolution; inputs limited to 2015–2019 data",
+        "G": "single-scene storage swelled to several GB; voxels capped below 128³ resolution; inputs limited to 2018–2019 data",
+        "H": "single-scene storage swelled to several GB; voxels capped below 64³ resolution; inputs limited to 2015–2019 data"
+      },
+      "correct": "G",
+      "factors": [
+        {
+          "label": "Window 4 storage (detailed record)",
+          "true": "single-scene storage swelled to several GB",
+          "false": "single-scene storage swelled to hundreds of MB"
+        },
+        {
+          "label": "voxel ceiling in shorter report",
+          "true": "voxels capped below 128³ resolution",
+          "false": "voxels capped below 64³ resolution"
+        },
+        {
+          "label": "input range of round predicting 2020",
+          "true": "inputs limited to 2018–2019 data",
+          "false": "inputs limited to 2015–2019 data"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          false,
+          false,
+          true
+        ],
+        "B": [
+          false,
+          true,
+          true
+        ],
+        "C": [
+          false,
+          true,
+          false
+        ],
+        "D": [
+          true,
+          true,
+          false
+        ],
+        "E": [
+          true,
+          false,
+          true
+        ],
+        "F": [
+          false,
+          false,
+          false
+        ],
+        "G": [
+          true,
+          true,
+          true
+        ],
+        "H": [
+          true,
+          false,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "预计算数据导致单个场景存储体积暴增至数 GB"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "忽视空间预计算导致的存储体积爆炸（数百MB）"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-report.md",
+          "quote": "用 2018–2019 数据前向推演 2020"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-report.md",
+          "quote": "分辨率被锁死在 $128^3$ 以下"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "### Window 3 (2015–2019 -> 2020)"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "**事实切片**：体素 $64^3$ 显存爆炸"
+        }
+      ],
+      "rationale": "The full report's detailed Window 4 entry says storage ballooned to several GB, while its own scorecard row says hundreds of MB (trap). The shorter report's round 1 uses 2018–2019 data and caps voxels below 128³; the full report's Window 3 uses 2015–2019 inputs and its Window 1 cites 64³, supplying the swapped traps.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P02",
+      "visibility": "public",
+      "repo_slug": "yuhang-openllmwiki",
+      "root_id": "yuhang-openllmwiki",
+      "question_type": "single_8way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": false,
+      "prompt": "In the repo's full 2015–2026 neural-rendering walk-forward backtest report, which option correctly states (i) the overall weighted average accuracy of the scorecard, (ii) the commercial-toolchain lag factor introduced by Window 9's write-back, and (iii) the static frame rate that the detailed Window 4 record says PlenOctrees/FastNeRF broke?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "overall weighted accuracy of 87.3%; 18–24 month toolchain lag factor; static rendering broke 100 FPS",
+        "B": "overall weighted accuracy of 88%; 12–18 month toolchain lag factor; static rendering broke 100 FPS",
+        "C": "overall weighted accuracy of 87.3%; 12–18 month toolchain lag factor; static rendering broke 100 FPS",
+        "D": "overall weighted accuracy of 87.3%; 18–24 month toolchain lag factor; static rendering broke 60 FPS",
+        "E": "overall weighted accuracy of 88%; 18–24 month toolchain lag factor; static rendering broke 60 FPS",
+        "F": "overall weighted accuracy of 87.3%; 12–18 month toolchain lag factor; static rendering broke 60 FPS",
+        "G": "overall weighted accuracy of 88%; 12–18 month toolchain lag factor; static rendering broke 60 FPS",
+        "H": "overall weighted accuracy of 88%; 18–24 month toolchain lag factor; static rendering broke 100 FPS"
+      },
+      "correct": "A",
+      "factors": [
+        {
+          "label": "overall weighted accuracy",
+          "true": "overall weighted accuracy of 87.3%",
+          "false": "overall weighted accuracy of 88%"
+        },
+        {
+          "label": "Window 9 lag factor",
+          "true": "18–24 month toolchain lag factor",
+          "false": "12–18 month toolchain lag factor"
+        },
+        {
+          "label": "Window 4 static frame rate",
+          "true": "static rendering broke 100 FPS",
+          "false": "static rendering broke 60 FPS"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          true,
+          true,
+          true
+        ],
+        "B": [
+          false,
+          false,
+          true
+        ],
+        "C": [
+          true,
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true,
+          false
+        ],
+        "E": [
+          false,
+          true,
+          false
+        ],
+        "F": [
+          true,
+          false,
+          false
+        ],
+        "G": [
+          false,
+          false,
+          false
+        ],
+        "H": [
+          false,
+          true,
+          true
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "全周期综合加权平均准确率：87.3%"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "引入商业工具链 18-24 个月落地迟滞因子"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "PlenOctrees、FastNeRF 涌现，静态渲染突破 100 FPS"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/neural-rendering-history-2015-2023.md",
+          "quote": "实时渲染达到 30–60 FPS"
+        }
+      ],
+      "rationale": "The report states 87.3% overall, an 18–24 month lag factor for Window 9, and 100 FPS for PlenOctrees/FastNeRF. Traps: 88% is Window 8's score; 60 FPS is the top of the Instant-NGP 30–60 FPS range in the history archive; 12–18 months is an off-by-one tier.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P03",
+      "visibility": "public",
+      "repo_slug": "yuhang-openllmwiki",
+      "root_id": "yuhang-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": false,
+      "prompt": "Comparing the repo's raw neural-rendering files with earlier wiki conclusion and entity pages built from them, which statements are accurate?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "The raw 2024–2026 state archive specifies the 1,000-metre far-field boundary used by an earlier wiki world-model LOD conclusion.",
+        "B": "The shorter backtest report is long enough to contain the lines 65–85 that an earlier wiki conclusion cites from it.",
+        "C": "An earlier wiki 3DGS page ties Window 9's bandwidth wall to scenes over 10 million Gaussians; raw Window 9 gives no count.",
+        "D": "The history archive gives NeRF sampling as 64–128 points per ray, whereas both backtest reports state 128 samples per pixel.",
+        "E": "The shorter report's round predicting 2023 forecast explicit primitives staying well below 100 FPS.",
+        "F": "An earlier wiki conclusion attributes an 'SH takes over 75% of 3DGS storage' figure to the state archive, which contains no such number."
+      },
+      "correct_choices": [
+        "C",
+        "D",
+        "F"
+      ],
+      "statement_truth": {
+        "A": false,
+        "B": false,
+        "C": true,
+        "D": true,
+        "E": false,
+        "F": true
+      },
+      "statement_traps": {
+        "A": "The 1000 m figure appears only in the earlier wiki conclusion; the raw archive never states it.",
+        "B": "Earlier wiki cites walk-forward-backtest-report.md#L65-L85, but the raw report is only about 54 lines long.",
+        "E": "Round 2 actually predicted speeds breaking 100+ FPS; the miss was dilation artifacts, not speed."
+      },
+      "statement_source_index": {
+        "A": 4,
+        "B": 1,
+        "C": 3,
+        "D": 2,
+        "E": 5,
+        "F": 0
+      },
+      "evidence": [
+        {
+          "path": "v1:yuhang-openllmwiki/conclusion/2027-microsecond-neural-gi-caching.md",
+          "quote": "球谐系数占据了 3DGS 超过 75% 的文件存储与显存开销"
+        },
+        {
+          "path": "v1:yuhang-openllmwiki/conclusion/2027-hardware-rt-native-gaussians.md",
+          "quote": "[[raw/documents/walk-forward-backtest-report.md#L65-L85]]"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/neural-rendering-history-2015-2023.md",
+          "quote": "每条光线需要采样 64~128 个点"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-report.md",
+          "quote": "NeRF 每像素采样 128 点"
+        },
+        {
+          "path": "v1:yuhang-openllmwiki/entity/3d-gaussian-splatting.md",
+          "quote": "纯软件 Compute Shader 基数排序在大场景（>1000万高斯）下遭遇显存带宽墙"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "软件基数排序受限于显存墙"
+        },
+        {
+          "path": "v1:yuhang-openllmwiki/conclusion/2027-world-model-streaming-lod.md",
+          "quote": "针对开放世界游戏 1000 米之外的远景"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-report.md",
+          "quote": "速度将突破 100+ FPS，但显式图元将引发显存暴增"
+        }
+      ],
+      "rationale": "True: the 75% SH figure and the >10M-Gaussian count exist only in earlier wiki pages, and the history archive (64~128/ray) differs from the reports (128/pixel). False: the shorter report has no lines 65–85, the 1000 m threshold is wiki-only, and round 2 predicted 100+ FPS.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P04",
+      "visibility": "public",
+      "repo_slug": "yuhang-openllmwiki",
+      "root_id": "yuhang-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": false,
+      "prompt": "Regarding the scorecard matrix of the repo's full 2015–2026 neural-rendering walk-forward backtest and its 2024–2026 state archive, which statements are accurate?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "The state archive names UE 5.5 as the engine whose Nanite conflicts with Gaussian plugins.",
+        "B": "Window 3's write-back established Calibration Law 1, prioritising hardware locality.",
+        "C": "Window 8, which targeted 2025 and hit MPM-based continuum binding, scored 86%.",
+        "D": "Window 5, whose hits included Instant-NGP hash grids, scored 90%.",
+        "E": "Window 1 used a 2017 input cutoff to predict 2018 and scored 75%.",
+        "F": "Window 6, targeting 2023, received the matrix's highest score, 95%."
+      },
+      "correct_choices": [
+        "B",
+        "E",
+        "F"
+      ],
+      "statement_truth": {
+        "A": false,
+        "B": true,
+        "C": false,
+        "D": false,
+        "E": true,
+        "F": true
+      },
+      "statement_traps": {
+        "A": "The archive says Unreal Engine 5.6+.",
+        "C": "Window 8 scored 88%; 86% is Window 9's score.",
+        "D": "Window 5 scored 92%; 90% belongs to Windows 3 and 7."
+      },
+      "statement_source_index": {
+        "A": 4,
+        "B": 2,
+        "C": 1,
+        "D": 3,
+        "E": 0,
+        "F": 5
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "| **Window 1** | 2017 | **2018** | 预测体素网格必被抛弃"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "低估了全连接网络直接拟合 3D 几何场的可行性 | **75%** |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "低估了动态多光源重光照的实时显存带宽尖峰 | **88%** |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "工业工具链发版周期长，商业管线落地滞后 | **86%** |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "| **90%** | 确立校准法则 1：硬件局部性优先 |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "未预见体绘制无论多快均无法与硬件光栅化合流 | **92%** |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/walk-forward-backtest-full-2015-2026.md",
+          "quote": "未预见各向异性高斯大视角移动时的伪影与走样 | **95%** |"
+        },
+        {
+          "path": "wt:readme-openllmwiki/raw/documents/neural-rendering-state-2024-2026.md",
+          "quote": "Unreal Engine 5.6+ 与 Unity 虽然有了社区级或官方实验性的 3DGS 插件"
+        }
+      ],
+      "rationale": "Scorecard rows give W1 2017→2018 75%, W3 Calibration Law 1, W6 95% (the maximum). Traps swap W9's 86% into W8, W3/W7's 90% into W5 (92%), and downgrade UE 5.6+ to 5.5.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P05",
+      "visibility": "public",
+      "repo_slug": "yuhang-gameai-to-agent-openllmwiki",
+      "root_id": "yuhang-gameai-to-agent-openllmwiki",
+      "question_type": "single_8way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": false,
+      "prompt": "An earlier wiki conclusion (dated 2026-12-19) supported BT execution skeletons partly by citing a demo's passed assertions. Reconciling it with the 2026-12-20 ReAct-vs-BT benchmark archive, which option correctly states (i) the check total printed by the benchmark's own test script, (ii) the tick comparison in the user-interrupt scenario, and (iii) the pure-ReAct result in the transient-tool-failure scenario?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "test_bench printed 29 checks passed; interrupt: both engines took 3 ticks; transient failure: ReAct passed 0/5",
+        "B": "test_bench printed 29 checks passed; interrupt: BT took fewer ticks than ReAct; transient failure: ReAct passed 5/5",
+        "C": "test_bench printed 32 checks passed; interrupt: BT took fewer ticks than ReAct; transient failure: ReAct passed 5/5",
+        "D": "test_bench printed 29 checks passed; interrupt: BT took fewer ticks than ReAct; transient failure: ReAct passed 0/5",
+        "E": "test_bench printed 32 checks passed; interrupt: both engines took 3 ticks; transient failure: ReAct passed 5/5",
+        "F": "test_bench printed 29 checks passed; interrupt: both engines took 3 ticks; transient failure: ReAct passed 5/5",
+        "G": "test_bench printed 32 checks passed; interrupt: both engines took 3 ticks; transient failure: ReAct passed 0/5",
+        "H": "test_bench printed 32 checks passed; interrupt: BT took fewer ticks than ReAct; transient failure: ReAct passed 0/5"
+      },
+      "correct": "F",
+      "factors": [
+        {
+          "label": "benchmark test script total",
+          "true": "test_bench printed 29 checks passed",
+          "false": "test_bench printed 32 checks passed"
+        },
+        {
+          "label": "interrupt scenario ticks",
+          "true": "interrupt: both engines took 3 ticks",
+          "false": "interrupt: BT took fewer ticks than ReAct"
+        },
+        {
+          "label": "transient failure, ReAct",
+          "true": "transient failure: ReAct passed 5/5",
+          "false": "transient failure: ReAct passed 0/5"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          true,
+          true,
+          false
+        ],
+        "B": [
+          true,
+          false,
+          true
+        ],
+        "C": [
+          false,
+          false,
+          true
+        ],
+        "D": [
+          true,
+          false,
+          false
+        ],
+        "E": [
+          false,
+          true,
+          true
+        ],
+        "F": [
+          true,
+          true,
+          true
+        ],
+        "G": [
+          false,
+          true,
+          false
+        ],
+        "H": [
+          false,
+          false,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "v1:yuhang-gameai-to-agent-openllmwiki/conclusion/bt-skeleton-for-agents.md",
+          "quote": "32 项断言通过"
+        },
+        {
+          "path": "v1:yuhang-gameai-to-agent-openllmwiki/HANDOFF.md",
+          "quote": "projects/agent-bt-loop-demo tests 32 checks PASS"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "`TOTAL 29 checks PASSED`"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "`user_interrupt_preemption` 中两者都 5/5 通过，tick 都是 3"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "`transient_tool_failure` 中两引擎均 5/5 通过"
+        }
+      ],
+      "rationale": "The earlier wiki's '32 assertions' are test_demo.py; the benchmark's test_bench.py prints 29 checks. The benchmark explicitly finds equal 3 ticks on interrupt and ReAct also recovering 5/5 from transient failure, contradicting the wiki-era implication that only BT handles these.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P06",
+      "visibility": "public",
+      "repo_slug": "yuhang-gameai-to-agent-openllmwiki",
+      "root_id": "yuhang-gameai-to-agent-openllmwiki",
+      "question_type": "single_8way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": false,
+      "prompt": "In the ReAct-vs-BT benchmark archive's token-proxy assumptions and fairness settings, which option correctly states (i) the proxy cost of one BT replanning call, (ii) the llm_call_budget in the long_loop_budget scenario, and (iii) the max_ticks in that scenario?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "one BT replan costs 660 proxy units; long-loop llm_call_budget set to 12; long-loop max_ticks set to 15",
+        "B": "one BT replan costs 520 proxy units; long-loop llm_call_budget set to 6; long-loop max_ticks set to 20",
+        "C": "one BT replan costs 660 proxy units; long-loop llm_call_budget set to 6; long-loop max_ticks set to 20",
+        "D": "one BT replan costs 520 proxy units; long-loop llm_call_budget set to 12; long-loop max_ticks set to 20",
+        "E": "one BT replan costs 520 proxy units; long-loop llm_call_budget set to 6; long-loop max_ticks set to 15",
+        "F": "one BT replan costs 520 proxy units; long-loop llm_call_budget set to 12; long-loop max_ticks set to 15",
+        "G": "one BT replan costs 660 proxy units; long-loop llm_call_budget set to 6; long-loop max_ticks set to 15",
+        "H": "one BT replan costs 660 proxy units; long-loop llm_call_budget set to 12; long-loop max_ticks set to 20"
+      },
+      "correct": "G",
+      "factors": [
+        {
+          "label": "BT replan proxy cost",
+          "true": "one BT replan costs 660 proxy units",
+          "false": "one BT replan costs 520 proxy units"
+        },
+        {
+          "label": "long-loop LLM budget",
+          "true": "long-loop llm_call_budget set to 6",
+          "false": "long-loop llm_call_budget set to 12"
+        },
+        {
+          "label": "long-loop max_ticks",
+          "true": "long-loop max_ticks set to 15",
+          "false": "long-loop max_ticks set to 20"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          true,
+          false,
+          true
+        ],
+        "B": [
+          false,
+          true,
+          false
+        ],
+        "C": [
+          true,
+          true,
+          false
+        ],
+        "D": [
+          false,
+          false,
+          false
+        ],
+        "E": [
+          false,
+          true,
+          true
+        ],
+        "F": [
+          false,
+          false,
+          true
+        ],
+        "G": [
+          true,
+          true,
+          true
+        ],
+        "H": [
+          true,
+          false,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "| BT 重规划 | `660` | 初始计划 520 + 140 失败报告/状态差量 |"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "| BT 初始计划 | `520` |"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "`llm_call_budget` 除 `long_loop_budget=6` 外均为 `12`；`max_ticks` 除 `long_loop_budget=15` 外均为 `20`。"
+        }
+      ],
+      "rationale": "A BT replan is 660 (520 initial plan + 140); long_loop_budget uses budget 6 and max_ticks 15. Traps are the initial-plan cost 520 and the default budget 12 / max_ticks 20 used by all other scenarios.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P07",
+      "visibility": "public",
+      "repo_slug": "yuhang-gameai-to-agent-openllmwiki",
+      "root_id": "yuhang-gameai-to-agent-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": false,
+      "prompt": "Reconciling the game-AI repo's raw session notes, behavior-tree video note, ReAct-vs-BT benchmark archive and an earlier wiki conclusion, which statements are accurate?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "An earlier wiki conclusion, written before the benchmark, scored math tutoring 6/10 'mixed' for BT fit.",
+        "B": "Session notes say the math-tutor demo called the LLM only once despite two transient failures and a backend crash.",
+        "C": "The benchmark logged nonzero out-of-bounds actions for ReAct, evidencing a BT safety advantage.",
+        "D": "ReAct failed tool_crash because its retried compute still returned a corrupted draft.",
+        "E": "In long_loop_budget, BT finished in fewer ticks than ReAct had used when its budget ran out.",
+        "F": "The video note stresses the original clip has no LLM content; LLM planning is the project's own extension."
+      },
+      "correct_choices": [
+        "A",
+        "B",
+        "F"
+      ],
+      "statement_truth": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": true
+      },
+      "statement_traps": {
+        "C": "All 70 runs had 0 out-of-bounds actions; the archive says this is not safety evidence.",
+        "D": "ReAct's retry produced a correct draft; it failed on residual scratch=dirty.",
+        "E": "BT took 12 ticks, more than ReAct's 6 before it stopped."
+      },
+      "statement_source_index": {
+        "A": 2,
+        "B": 0,
+        "C": 4,
+        "D": 5,
+        "E": 3,
+        "F": 1
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-gameai/raw/sessions/2026-12-19-game-ai-to-agent-session.md",
+          "quote": "查公式工具瞬时失败 2 次被 Retry 接住 → 计算后端崩溃触发 tick_exception"
+        },
+        {
+          "path": "wt:readme-gameai/raw/sessions/2026-12-19-game-ai-to-agent-session.md",
+          "quote": "作答 20%；LLM 只调用 1 次"
+        },
+        {
+          "path": "wt:readme-gameai/raw/documents/2026-12-17-behavior-tree-video-bv18bfkz.md",
+          "quote": "原片只讲最小行为树内核，不包含任何 LLM/Jev 内容；后者是项目延伸设计与外部调研"
+        },
+        {
+          "path": "v1:yuhang-gameai-to-agent-openllmwiki/conclusion/selective-transfer-not-wholesale.md",
+          "quote": "数学辅导 6/10 混合"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "另注意本场景 BT tick 为 12，高于 ReAct 停止前的 6 tick"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "所有 70 次运行的越界动作均为 0"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "它重试 `compute` 后得到正确 `draft`，但无法清除首次崩溃留下的 `scratch=dirty`"
+        }
+      ],
+      "rationale": "True statements come from the session (1 LLM call), the video note (no LLM in the clip) and the 2026-12-19 wiki conclusion (6/10). The benchmark refutes the three false ones: BT used 12 ticks vs ReAct's 6, out-of-bounds was 0 for both, and ReAct's failure was dirty scratch, not a bad draft.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P08",
+      "visibility": "public",
+      "repo_slug": "yuhang-gameai-to-agent-openllmwiki",
+      "root_id": "yuhang-gameai-to-agent-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": false,
+      "prompt": "According to the ReAct-vs-BT benchmark archive and the behavior-tree video note in the raw corpus, which statements are accurate?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "BT's test_failure_replan runs used 3 ticks and 1180 token-proxy units each.",
+        "B": "The benchmark used fixed seed 20261220 with five repetitions per scenario-engine cell.",
+        "C": "Under the stated formula, ReAct's seventh LLM call costs 600 token-proxy units.",
+        "D": "The faster-whisper small transcript yielded 68 segments for a 156.5-second clip.",
+        "E": "Pure ReAct passed 25 of the 30 fault-scenario runs in the benchmark.",
+        "F": "Across all 35 benchmark runs, the BT engine made 35 LLM calls in total."
+      },
+      "correct_choices": [
+        "A",
+        "B",
+        "D"
+      ],
+      "statement_truth": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": true,
+        "E": false,
+        "F": false
+      },
+      "statement_traps": {
+        "C": "History term is capped at min(k-1,5), so calls 6 and 7 both cost 540.",
+        "E": "ReAct passed 20/30 fault-scenario runs; 25 is its overall pass count out of 35.",
+        "F": "BT made 40 calls (test_failure_replan needs 2 per run); 35 is the naive one-call-per-run guess."
+      },
+      "statement_source_index": {
+        "A": 2,
+        "B": 0,
+        "C": 3,
+        "D": 5,
+        "E": 4,
+        "F": 1
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "固定种子 `20261220`，7 个多工具场景 × 2 个引擎 × 每格重复 5 次"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "35 次运行总调用 BT `40` 次，ReAct `175` 次"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "BT 调 LLM 2 次（初始计划 + 热替换重规划），3 tick，1180 token proxy"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "ReAct 第 1–7 次调用分别为：`240, 300, 360, 420, 480, 540, 540`"
+        },
+        {
+          "path": "wt:readme-gameai/raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md",
+          "quote": "| 故障场景通过 | 20/30 (66.7%) | 30/30 (100.0%) |"
+        },
+        {
+          "path": "wt:readme-gameai/raw/documents/2026-12-17-behavior-tree-video-bv18bfkz.md",
+          "quote": "时长：156.5 秒（852×480，无字幕轨；逐字稿由 faster-whisper small 转写 68 段）"
+        }
+      ],
+      "rationale": "Seed, per-run replan cost and the transcript facts are stated verbatim. Traps: BT total calls are 40 not 35, the ReAct formula caps at 540, and 25 is ReAct's overall pass count rather than its 20/30 fault-scenario count.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-small.json"
+    },
+    {
+      "id": "PM5-P09",
+      "visibility": "public",
+      "repo_slug": "yuhang-duolingo-ai-openllmwiki",
+      "root_id": "yuhang-duolingo-ai-openllmwiki",
+      "question_type": "single_8way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": true,
+      "prompt": "Reconciling Duolingo's 2026-03-30 Video Call research report with an earlier wiki page summarising it, which option correctly states (i) the Duolingo Score band of the study of Japanese speakers learning English, (ii) which study reported higher learner confidence, and (iii) which character the early-beginner study used?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "English study band: Duolingo Score 60–71; confidence gain came from the Spanish-learner study; beginner study used Lily, not Falstaff",
+        "B": "English study band: Duolingo Score 45–55; confidence gain came from the Spanish-learner study; beginner study used Falstaff, not Lily",
+        "C": "English study band: Duolingo Score 60–71; confidence gain came from the Spanish-learner study; beginner study used Falstaff, not Lily",
+        "D": "English study band: Duolingo Score 45–55; confidence gain came from the English-learner study; beginner study used Falstaff, not Lily",
+        "E": "English study band: Duolingo Score 45–55; confidence gain came from the English-learner study; beginner study used Lily, not Falstaff",
+        "F": "English study band: Duolingo Score 60–71; confidence gain came from the English-learner study; beginner study used Lily, not Falstaff",
+        "G": "English study band: Duolingo Score 60–71; confidence gain came from the English-learner study; beginner study used Falstaff, not Lily",
+        "H": "English study band: Duolingo Score 45–55; confidence gain came from the Spanish-learner study; beginner study used Lily, not Falstaff"
+      },
+      "correct": "C",
+      "factors": [
+        {
+          "label": "English-study score band",
+          "true": "English study band: Duolingo Score 60–71",
+          "false": "English study band: Duolingo Score 45–55"
+        },
+        {
+          "label": "confidence finding",
+          "true": "confidence gain came from the Spanish-learner study",
+          "false": "confidence gain came from the English-learner study"
+        },
+        {
+          "label": "beginner character",
+          "true": "beginner study used Falstaff, not Lily",
+          "false": "beginner study used Lily, not Falstaff"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          true,
+          true,
+          false
+        ],
+        "B": [
+          false,
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true,
+          true
+        ],
+        "D": [
+          false,
+          false,
+          true
+        ],
+        "E": [
+          false,
+          false,
+          false
+        ],
+        "F": [
+          true,
+          false,
+          false
+        ],
+        "G": [
+          true,
+          false,
+          true
+        ],
+        "H": [
+          false,
+          true,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-03-30-video-call-research-report.md",
+          "quote": "Duolingo Score 60–71), comparing learners who used Video Call at least twice a day with those who stuck to regular lessons."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-03-30-video-call-research-report.md",
+          "quote": "Duolingo Score 45–55). Learners who did Video Calls with Lily showed greater improvement in speaking and reported higher confidence"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-03-30-video-call-research-report.md",
+          "quote": "In our study of French and Spanish early beginners, learners who used Video Call with Falstaff"
+        },
+        {
+          "path": "v1:yuhang-duolingo-ai-openllmwiki/entity/duolingo-video-call-lily.md",
+          "quote": "中级英语学习者用 Lily 练一个月后标准化口语测试进步更多，且报告更高信心"
+        }
+      ],
+      "rationale": "The report gives the Japanese-speaker English study a 60–71 band and attributes the confidence gain to a separate study of English speakers learning Spanish (45–55); the earlier wiki page merged the two, producing the English-study confidence trap and the band swap. The beginner study used Falstaff; the Lily trap follows Lily's prominence in the rest of the report.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-duo.json"
+    },
+    {
+      "id": "PM5-P10",
+      "visibility": "public",
+      "repo_slug": "yuhang-duolingo-ai-openllmwiki",
+      "root_id": "yuhang-duolingo-ai-openllmwiki",
+      "question_type": "single_8way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": true,
+      "prompt": "In Duolingo's 2025-12-04 blog post on its feature-flag removal agent, which option correctly states (i) the Codex CLI command the agent runs, (ii) what the earlier langchain-based attempt operated through, and (iii) the prototype and production timelines?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "codex exec --full-auto --quiet --model {model} run; langchain build ran on internal Baymax tooling; ~1-day prototype, ~1-week production version",
+        "B": "codex exec --dangerously-bypass-approvals-and-sandbox; langchain build ran on the GitHub MCP server; ~1–2-week prototype, ~1-week production version",
+        "C": "codex exec --dangerously-bypass-approvals-and-sandbox; langchain build ran on the GitHub MCP server; ~1-day prototype, ~1-week production version",
+        "D": "codex exec --dangerously-bypass-approvals-and-sandbox; langchain build ran on internal Baymax tooling; ~1–2-week prototype, ~1-week production version",
+        "E": "codex exec --full-auto --quiet --model {model} run; langchain build ran on the GitHub MCP server; ~1–2-week prototype, ~1-week production version",
+        "F": "codex exec --dangerously-bypass-approvals-and-sandbox; langchain build ran on internal Baymax tooling; ~1-day prototype, ~1-week production version",
+        "G": "codex exec --full-auto --quiet --model {model} run; langchain build ran on the GitHub MCP server; ~1-day prototype, ~1-week production version",
+        "H": "codex exec --full-auto --quiet --model {model} run; langchain build ran on internal Baymax tooling; ~1–2-week prototype, ~1-week production version"
+      },
+      "correct": "F",
+      "factors": [
+        {
+          "label": "Codex command",
+          "true": "codex exec --dangerously-bypass-approvals-and-sandbox",
+          "false": "codex exec --full-auto --quiet --model {model} run"
+        },
+        {
+          "label": "langchain variant tooling",
+          "true": "langchain build ran on internal Baymax tooling",
+          "false": "langchain build ran on the GitHub MCP server"
+        },
+        {
+          "label": "timelines",
+          "true": "~1-day prototype, ~1-week production version",
+          "false": "~1–2-week prototype, ~1-week production version"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          false,
+          true,
+          true
+        ],
+        "B": [
+          true,
+          false,
+          false
+        ],
+        "C": [
+          true,
+          false,
+          true
+        ],
+        "D": [
+          true,
+          true,
+          false
+        ],
+        "E": [
+          false,
+          false,
+          false
+        ],
+        "F": [
+          true,
+          true,
+          true
+        ],
+        "G": [
+          false,
+          false,
+          true
+        ],
+        "H": [
+          false,
+          true,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "codex exec --dangerously-bypass-approvals-and-sandbox -m {model} {prompt}"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "Running agentically means giving Codex full control through its full-auto mode, and requesting it run in its quiet mode."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "The langchain-based version used Baymax, an internally developed toolset to operate directly on local code, and the fast-agent used the Github MCP."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "These versions were in development for 1-2 weeks"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "we had a prototype running in ~1 day, and a productionized version in ~1 week"
+        }
+      ],
+      "rationale": "The post prints the exact bypass-approvals command; the full-auto/quiet trap paraphrases the modes it describes in prose. Baymax powered the langchain build while the GitHub MCP belonged to the fast-agent build, and 1–2 weeks was the abandoned parallel-toolchain period, not the prototype time.",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-duo.json"
+    },
+    {
+      "id": "PM5-P11",
+      "visibility": "public",
+      "repo_slug": "yuhang-duolingo-ai-openllmwiki",
+      "root_id": "yuhang-duolingo-ai-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": true,
+      "prompt": "Comparing Duolingo's December 2025 engineering posts (feature-flag agent, agentic workflows) with its 2026-08-04 post on the production-ready AI agent platform, which statements are supported?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "In the 2026 platform, MCP tool calls become Temporal activities through the Claude Agents SDK runtime.",
+        "B": "The 2025 post said Codex CLI could not return structured JSON; the 2026 AgentDefinition example declares an output_type.",
+        "C": "The December 2025 post expected its Docker-in-Docker on Temporal blocker to be solved within a week.",
+        "D": "The December 2025 JSON-form path builds a workflow in under five minutes; custom Temporal workflows average one to two days.",
+        "E": "The December 2025 CodingAgent library wrapped Codex CLI together with the OpenAI Agents SDK.",
+        "F": "By August 2026, creating a production-ready agent takes about 10 minutes instead of several weeks."
+      },
+      "correct_choices": [
+        "B",
+        "D",
+        "F"
+      ],
+      "statement_truth": {
+        "A": false,
+        "B": true,
+        "C": false,
+        "D": true,
+        "E": false,
+        "F": true
+      },
+      "statement_traps": {
+        "A": "The Temporal plugin turning MCP calls into activities is credited to the OpenAI Agents SDK runtime; Claude Agents SDK was a pre-existing runtime.",
+        "C": "Off-by-unit: the post says within the next month.",
+        "E": "CodingAgent wrapped Codex CLI and Claude Code SDK; the OpenAI Agents SDK only arrived later as an AgentWorkflow runtime."
+      },
+      "statement_source_index": {
+        "A": 4,
+        "B": 3,
+        "C": 5,
+        "D": 0,
+        "E": 2,
+        "F": 1
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-11-scaling-engineering-with-agentic-workflows.md",
+          "quote": "Duos can now create an agent in under five minutes"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-11-scaling-engineering-with-agentic-workflows.md",
+          "quote": "our average time for new workflow creation is 1-2 days"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-11-scaling-engineering-with-agentic-workflows.md",
+          "quote": "We have created a single library, CodingAgent, which wraps both Codex CLI and Claude Code SDK into a single library."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-11-scaling-engineering-with-agentic-workflows.md",
+          "quote": "is expected to be solved within the next month"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "Now, creating an agent takes about 10 minutes."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "Depending on the use case, this setup could take several weeks."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "That separation is what made the next iteration of the platform possible: support for the OpenAI Agents SDK."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "With Temporal’s plugin, MCP tool calls become Temporal activities."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "output_type=IncidentSummaryOutput,"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "quote": "Codex CLI does not (currently) allow you to control its output format and get a structured JSON response"
+        }
+      ],
+      "rationale": "True statements pair the 2025 timings (5 minutes / 1-2 days) and the Codex JSON caveat with the 2026 platform's 10-minute claim and output_type field. The false ones swap the SDK pairings across the two eras (Claude Code SDK vs OpenAI Agents SDK) and shrink the Docker-in-Docker estimate from a month to a week.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-duo.json"
+    },
+    {
+      "id": "PM5-P12",
+      "visibility": "public",
+      "repo_slug": "yuhang-duolingo-ai-openllmwiki",
+      "root_id": "yuhang-duolingo-ai-openllmwiki",
+      "question_type": "multi_6way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": true,
+      "prompt": "Regarding the agent-eval example in Duolingo's 2026-08-04 agent-platform post and the 2026-11-04 AI STR Fix bug-fixing post, which statements are accurate?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "The sample fix_ci eval case caps max_changed_files at 1 in its diff_assertions grader.",
+        "B": "The platform treats LLM-as-judge as its default grader, with deterministic graders optional.",
+        "C": "The simplified AgentDefinition example enables the github and jira MCP servers.",
+        "D": "AI STR Fix uses Opus for most tasks and escalates harder ones to Sonnet.",
+        "E": "AI STR Fix keeps only experiments that were running or launched when the bug was reported.",
+        "F": "no_op_consistency fails a case when the agent reports a fix but the git diff is empty."
+      },
+      "correct_choices": [
+        "A",
+        "E",
+        "F"
+      ],
+      "statement_truth": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": true,
+        "F": true
+      },
+      "statement_traps": {
+        "B": "Inverted: deterministic graders are the foundation and LLM-as-judge is optional.",
+        "C": "The example lists github and sentry; Jira appears only as where STR tickets live.",
+        "D": "Model roles swapped: Sonnet handles most tasks, Opus the harder ones."
+      },
+      "statement_source_index": {
+        "A": 0,
+        "B": 3,
+        "C": 5,
+        "D": 4,
+        "E": 2,
+        "F": 1
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "max_changed_files: 1"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "If the output indicates that a fix was made but the diff is empty, the eval also fails."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "For cases where exact diff assertions are too brittle, we also support an optional LLM-as-judge. However, deterministic graders are the foundation."
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-08-04-production-ready-ai-agent-platform.md",
+          "quote": "mcp_servers=(\"github\", \"sentry\"),"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-11-04-ai-bug-fixing-agent.md",
+          "quote": "with Sonnet handling most tasks and Opus taking on harder ones"
+        },
+        {
+          "path": "wt:readme-duolingo-ai/raw/documents/2026-11-04-ai-bug-fixing-agent.md",
+          "quote": "keep only experiments that were running or launched when the bug was reported"
+        }
+      ],
+      "rationale": "The eval YAML and grader descriptions fix the max_changed_files value, the empty-diff failure rule and the optional status of LLM-as-judge; the STR post fixes the Sonnet/Opus split and the experiment pre-filter. Traps invert grader priority, swap the two models, and substitute the ticket system for the sentry MCP.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-duo.json"
+    },
+    {
+      "id": "PM5-P13",
+      "visibility": "public",
+      "repo_slug": "thousand-agent-sim-wiki",
+      "root_id": "thousand-agent-sim-wiki",
+      "question_type": "single_8way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": true,
+      "prompt": "For the 1000-agent, 30-night full-injection run at seed 20260818 (benchmarks/inject_1000x30_report.json), which option correctly states (i) which other 1000x30 report has the identical world_hash, (ii) the run's LLM call count, and (iii) its audit entry count?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "world_hash matches clean_1000x30 run; 3672 LLM calls in total; 1131 audit entries",
+        "B": "world_hash matches growth_1000x30 run; 3720 LLM calls in total; 1132 audit entries",
+        "C": "world_hash matches clean_1000x30 run; 3672 LLM calls in total; 1132 audit entries",
+        "D": "world_hash matches growth_1000x30 run; 3672 LLM calls in total; 1131 audit entries",
+        "E": "world_hash matches clean_1000x30 run; 3720 LLM calls in total; 1131 audit entries",
+        "F": "world_hash matches clean_1000x30 run; 3720 LLM calls in total; 1132 audit entries",
+        "G": "world_hash matches growth_1000x30 run; 3720 LLM calls in total; 1131 audit entries",
+        "H": "world_hash matches growth_1000x30 run; 3672 LLM calls in total; 1132 audit entries"
+      },
+      "correct": "H",
+      "factors": [
+        {
+          "label": "world_hash twin",
+          "true": "world_hash matches growth_1000x30 run",
+          "false": "world_hash matches clean_1000x30 run"
+        },
+        {
+          "label": "llm calls",
+          "true": "3672 LLM calls in total",
+          "false": "3720 LLM calls in total"
+        },
+        {
+          "label": "audit entries",
+          "true": "1132 audit entries",
+          "false": "1131 audit entries"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          false,
+          true,
+          false
+        ],
+        "B": [
+          true,
+          false,
+          true
+        ],
+        "C": [
+          false,
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true,
+          false
+        ],
+        "E": [
+          false,
+          false,
+          false
+        ],
+        "F": [
+          false,
+          false,
+          true
+        ],
+        "G": [
+          true,
+          false,
+          false
+        ],
+        "H": [
+          true,
+          true,
+          true
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "world_hash 770fa4f6… 与干净浸泡跑逐位一致"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "04「干净跑」=growth 浸泡跑（保留风暴），补跑 growth42==inject42 78320489 实证"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/inject_1000x30_report.json",
+          "quote": "\"llm_calls\": 3672,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/inject_1000x30_report.json",
+          "quote": "\"audit_entries\": 1132,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/growth_1000x30_report.json",
+          "quote": "\"world_hash\": \"770fa4f6"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/clean_1000x30_s20260818_report.json",
+          "quote": "\"llm_calls\": 3720,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/clean_1000x30_s20260818_report.json",
+          "quote": "\"world_hash\": \"45a1c792"
+        }
+      ],
+      "rationale": "STATUS.md says the injection run's world_hash equals the 'clean soak' run, which is growth_1000x30 (storms kept), not the clean_1000x30 zero-failure run (world 45a1c792, 3720 calls). The injection run keeps 3672 calls and adds one rollback audit entry (1132 vs the soak's 1131).",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-sim.json"
+    },
+    {
+      "id": "PM5-P14",
+      "visibility": "public",
+      "repo_slug": "thousand-agent-sim-wiki",
+      "root_id": "thousand-agent-sim-wiki",
+      "question_type": "single_8way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": true,
+      "prompt": "For the 1000-agent, 30-night TTL-pruning run (benchmarks/ttl_1000x30_report.json and its STATUS.md run-log row), which option correctly states (i) its memory_ttl setting, (ii) the number of memories retained after pruning, and (iii) the checkpoint size reduction?",
+      "instruction": "Select the ONE option among A–H that is correct according to this repository's primary artifacts (exactly one option is correct).",
+      "options": {
+        "A": "memory_ttl set to 30; 2256 memories retained; checkpoint shrank by 28.5%",
+        "B": "memory_ttl set to 30; 2256 memories retained; checkpoint shrank by 42%",
+        "C": "memory_ttl set to 7; 4656 memories retained; checkpoint shrank by 42%",
+        "D": "memory_ttl set to 30; 4656 memories retained; checkpoint shrank by 42%",
+        "E": "memory_ttl set to 7; 2256 memories retained; checkpoint shrank by 42%",
+        "F": "memory_ttl set to 7; 4656 memories retained; checkpoint shrank by 28.5%",
+        "G": "memory_ttl set to 30; 4656 memories retained; checkpoint shrank by 28.5%",
+        "H": "memory_ttl set to 7; 2256 memories retained; checkpoint shrank by 28.5%"
+      },
+      "correct": "F",
+      "factors": [
+        {
+          "label": "ttl",
+          "true": "memory_ttl set to 7",
+          "false": "memory_ttl set to 30"
+        },
+        {
+          "label": "retained",
+          "true": "4656 memories retained",
+          "false": "2256 memories retained"
+        },
+        {
+          "label": "checkpoint",
+          "true": "checkpoint shrank by 28.5%",
+          "false": "checkpoint shrank by 42%"
+        }
+      ],
+      "option_factors": {
+        "A": [
+          false,
+          false,
+          true
+        ],
+        "B": [
+          false,
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true,
+          false
+        ],
+        "D": [
+          false,
+          true,
+          false
+        ],
+        "E": [
+          true,
+          false,
+          false
+        ],
+        "F": [
+          true,
+          true,
+          true
+        ],
+        "G": [
+          false,
+          true,
+          true
+        ],
+        "H": [
+          true,
+          false,
+          true
+        ]
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/ttl_1000x30_report.json",
+          "quote": "\"memory_ttl\": 7,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "ttl=7 剪枝 4548（**与 200 人跑逐位相同**，夜数驱动）存留 4656（人均4.66）；检查点 2.18MB（2175618B，-28.5%，200 人 -42%）"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "剪枝 4548、存留 2256（-67%）；检查点 1.22MB（-42%）"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/growth_ttl_report.json",
+          "quote": "\"memory_ttl\": 30,"
+        }
+      ],
+      "rationale": "The 1000-agent TTL run uses ttl=7 and keeps 4656 memories with a -28.5% checkpoint. 2256 retained and -42% belong to the 200-agent ttl=7 run; memory_ttl 30 belongs to growth_ttl_report.json (which prunes nothing).",
+      "random_chance_item": 0.125,
+      "draft_source": "p5q-sim.json"
+    },
+    {
+      "id": "PM5-P15",
+      "visibility": "public",
+      "repo_slug": "thousand-agent-sim-wiki",
+      "root_id": "thousand-agent-sim-wiki",
+      "question_type": "multi_6way",
+      "category": "cross_file_or_v1_conflict",
+      "full_corpus_subset": true,
+      "prompt": "Comparing the benchmark reports under raw/benchmarks/ (and the STATUS.md run log that describes them), which of the following statements are correct?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "morning_report.json and control_report.json share one world_hash but record different final_hash values.",
+        "B": "clean_1000x30_s42_report.json and inject_1000x30_s42_report.json record the same world_hash.",
+        "C": "morning_report.json records resumed_from_tick 168, while control_report.json records resumed_from_tick 0.",
+        "D": "inject_1000x30_s20261111_report.json records 4 breaker opens, matching the seed-20260818 injection run.",
+        "E": "growth_report.json (200 agents) reports the same llm_coverage_pct as growth_1000x30_report.json.",
+        "F": "growth_ttl7_report.json (200 agents) prunes 4548 memories, the same count as the 1000-agent TTL run."
+      },
+      "correct_choices": [
+        "A",
+        "C",
+        "F"
+      ],
+      "statement_truth": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "D": false,
+        "E": false,
+        "F": true
+      },
+      "statement_traps": {
+        "B": "STATUS round-55 note: the brief's expectation that clean_* matches inject at the same seed was wrong (c3afbf02 vs 78320489); only growth42 matches inject42.",
+        "D": "Swapped from the seed-20260818 injection run (4 opens); seed 20261111 records 1 open.",
+        "E": "Same calls/cost across populations tempt this, but coverage is 0.425 for 200 agents vs 0.085 for 1000 agents."
+      },
+      "statement_source_index": {
+        "A": 0,
+        "B": 2,
+        "C": 1,
+        "D": 5,
+        "E": 4,
+        "F": 3
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/morning_report.json",
+          "quote": "\"resumed_from_tick\": 168,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/control_report.json",
+          "quote": "\"resumed_from_tick\": 0,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/morning_report.json",
+          "quote": "\"world_hash\": \"2fe29e0a8fe988bd34c15d56f93a64521288185501d37828684c785a9ddce260\""
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/control_report.json",
+          "quote": "\"world_hash\": \"2fe29e0a8fe988bd34c15d56f93a64521288185501d37828684c785a9ddce260\""
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/clean_1000x30_s42_report.json",
+          "quote": "\"world_hash\": \"c3afbf02"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/inject_1000x30_s42_report.json",
+          "quote": "\"world_hash\": \"78320489"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/growth_ttl7_report.json",
+          "quote": "\"memories_pruned\": 4548"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/growth_report.json",
+          "quote": "\"llm_coverage_pct\": 0.425,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/growth_1000x30_report.json",
+          "quote": "\"llm_coverage_pct\": 0.085,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/benchmarks/inject_1000x30_s20261111_report.json",
+          "quote": "\"breaker_opens\": 1,"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "「clean_* 与 inject 同种子 world_hash 相同」不成立且 wiki 从未声称"
+        }
+      ],
+      "rationale": "A, B, D are read directly from the paired reports (morning/control share world 2fe29e0a, final hashes differ; TTL pruning 4548 is population-independent). C, E, F swap values across reports: clean vs inject seed-42 world hashes differ, coverage differs by population, and the 20261111 run has 1 breaker open.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-sim.json"
+    },
+    {
+      "id": "PM5-P16",
+      "visibility": "public",
+      "repo_slug": "thousand-agent-sim-wiki",
+      "root_id": "thousand-agent-sim-wiki",
+      "question_type": "multi_6way",
+      "category": "fine_grained_anchor_or_code",
+      "full_corpus_subset": true,
+      "prompt": "According to the STATUS.md critic-round records and the overnight runbook chapter, which of the following statements about the overnight-town demo's constants, injection schedule and budget drill are correct?",
+      "instruction": "Select ALL statements among A–F that are empirically verified in this repository's primary artifacts (between 1 and 5 statements are true; exact set match is required).",
+      "options": {
+        "A": "A --budget 0.05 drill on 1000x3 measured 67 budget degradations and 0 refusals.",
+        "B": "The demo hard-codes its conversation pairing constant MAX_PAIRS_PER_SLOT at 8.",
+        "C": "The standard full-injection command passes --crash-frac 0.5 together with --corrupt-frac 0.7.",
+        "D": "In the 4320-tick runs, crash injection lands at tick 1728 and corrupt injection at tick 3024, independent of seed.",
+        "E": "Reflections rejected by validate_patch still write a rule memory for the agent.",
+        "F": "The demo hard-codes its per-night reflection quota constant MAX_REFLECTIONS at 40."
+      },
+      "correct_choices": [
+        "A",
+        "D",
+        "F"
+      ],
+      "statement_truth": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": true,
+        "E": false,
+        "F": true
+      },
+      "statement_traps": {
+        "B": "Off-by-value: the code constant is MAX_PAIRS_PER_SLOT=6.",
+        "C": "0.5 comes from the runbook's crash+corrupt adjacency row (--crash-frac 0.5 --corrupt-frac 0.5); the standard run uses 0.4.",
+        "E": "Confuses rejected with degraded reflections: degraded write rule memories, rejected are audit-only (code 597-601)."
+      },
+      "statement_source_index": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 0,
+        "E": 4,
+        "F": 1
+      },
+      "evidence": [
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "crash=int(0.4×4320)=1728、corrupt=int(0.7×4320)=3024 种子无关"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "配额硬常数（MAX_PAIRS_PER_SLOT=6/MAX_REFLECTIONS=40，代码 90–92，84 对话/夜恰饱和）"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "`--budget 0.05` 文档称「全规则运行」实测 degradations=67/refusals=0/conv_llm=235"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/STATUS.md",
+          "quote": "反思记忆 1200−36（validate_patch 拒绝不写记忆，代码 597–601）=1164"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/chapters/05-overnight-runbook.md",
+          "quote": "--budget 2.0 --crash-frac 0.4 --corrupt-frac 0.7"
+        },
+        {
+          "path": "wt:readme-thousand-agent-sim/raw/chapters/05-overnight-runbook.md",
+          "quote": "`--crash-frac 0.5 --corrupt-frac 0.5`"
+        }
+      ],
+      "rationale": "STATUS round 48 pins injection ticks 1728/3024 as seed-independent; round 46 gives MAX_PAIRS_PER_SLOT=6 and MAX_REFLECTIONS=40 and says rejected patches write no memory; round 33 records the 0.05 budget drill at degradations=67/refusals=0. The standard command uses --crash-frac 0.4.",
+      "random_chance_item": 0.016129032258064516,
+      "draft_source": "p5q-sim.json"
+    }
+  ]
+}

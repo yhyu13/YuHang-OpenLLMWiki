@@ -98,3 +98,15 @@ node benchmarks/mcq-public-12q/grade-mcq.mjs --reproduce --dir benchmarks/mcq-pu
 node benchmarks/mcq-atomic-public-8q/verify-atomic-mcq.mjs --self-test
 node benchmarks/mcq-atomic-public-8q/grade-atomic-mcq.mjs --reproduce
 ```
+
+---
+
+## 5. Phase 5 High-Difficulty Stateless Benchmark & `OpenLLMWiki v2.2` Compiler (`phase5-public-16q/`)
+
+`benchmarks/phase5-public-16q/` preserves the **16 public items (`PM5-P01..P16`, `SEED = 20270103`)** from the Phase 5 `N = 64` evaluation (`8` `8`-choice `2x2x2` `0`-bit options at `12.5%` chance + `8` `6`-option exact-set multi-select items at `1/62 = 1.61%` chance; combined random chance `7.06%`) alongside the public-sanitized zero-LLM `OpenLLMWiki v2.2` Two-Tier Compiler (`compile-v22.mjs`, supporting `--src <wiki-root> --out <dir>`).
+
+```bash
+# Verify Phase 5 public benchmark + grader + public v2.2 compiler
+node benchmarks/phase5-public-16q/run-phase5-public.mjs --reproduce
+node benchmarks/phase5-public-16q/compile-v22.mjs --help
+```
