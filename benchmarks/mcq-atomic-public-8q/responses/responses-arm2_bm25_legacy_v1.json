@@ -1,0 +1,106 @@
+{
+  "schema": "openllmwiki-phase4b-public-8q-stateless-responses/v1",
+  "arm": "arm2_bm25_legacy_v1",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 8,
+  "responses": [
+    {
+      "id": "AMCQ-P01",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 572,
+      "choice": "C",
+      "brief_reason": "In 3DGS technical analyses (and evidenced by conclusion/2027-microsecond-neural-gi-caching.md citing neural-rendering-state-2024-2026.md#L70-L85 on stripping 3rd-order SH), degree-3 SH coefficients occupy 45-48 of 59 floats per Gaussian (over 75% of storage), while Scaffold-GS/Octree-GS structured anchor representations (referenced as anchor compression in README.md) achieve 10-20x compression.",
+      "input_tokens": 2630,
+      "output_tokens": 4531,
+      "cache_read_tokens": 21228,
+      "total_tokens": 28389
+    },
+    {
+      "id": "AMCQ-P02",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 625,
+      "choice": "B",
+      "brief_reason": "The conclusion note marks its claim as `confidence: high-inference` (qualitative inference rather than empirical recall measurements), while its `#L45-L78` citation is a phantom/inflated line-range trap pointing to an ~80-line log with middle-context recall numbers; the actual raw session record `2026-12-11-rag-vs-finetuning.md` is a brief 18-line qualitative dialogue containing no measured recall percentages.",
+      "input_tokens": 23852,
+      "output_tokens": 7575,
+      "cache_read_tokens": 0,
+      "total_tokens": 31427
+    },
+    {
+      "id": "AMCQ-P03",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 542,
+      "choice": "B",
+      "brief_reason": "README.md#L32-L38 explicitly states: `projects/agent-bt-loop-demo/tests/test_demo.py` → TOTAL 32 checks PASSED.",
+      "input_tokens": 2528,
+      "output_tokens": 490,
+      "cache_read_tokens": 21228,
+      "total_tokens": 24246
+    },
+    {
+      "id": "AMCQ-P04",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 595,
+      "choice": "A",
+      "brief_reason": "In Behavior Tree semantics for CombatAI using only IsLowHealth, FindPlayer, AttackPlayer, and Inverter inside RepeatForever, only Option A—Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer)—forms valid combat logic (check that health is NOT low, then find the player, then attack the player), whereas B, C, and D either skip FindPlayer when healthy or only attack when at low health.",
+      "input_tokens": 2239,
+      "output_tokens": 2247,
+      "cache_read_tokens": 21753,
+      "total_tokens": 26239
+    },
+    {
+      "id": "AMCQ-P05",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 599,
+      "choice": "C",
+      "brief_reason": "Between Study 1 and Study 2 of Belzak, Niu, and Lee (2025), fake-signal rejection increased significantly (p < .05) for Chinese and Western test takers, whereas the increase for Indian test takers did not reach statistical significance.",
+      "input_tokens": 2657,
+      "output_tokens": 3252,
+      "cache_read_tokens": 21237,
+      "total_tokens": 27146
+    },
+    {
+      "id": "AMCQ-P06",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 527,
+      "choice": "C",
+      "brief_reason": "In Duolingo's lightweight 1-day-prototype / 1-week-production Temporal + Codex CLI feature-flag remover, a single main Temporal activity handles the local-filesystem pass (cloning the repo, running Codex CLI edits, and opening the PR) in one agentic pass without running pre-PR test validation locally (relying on downstream PR CI/review rather than per-repo local test toolchains).",
+      "input_tokens": 2682,
+      "output_tokens": 7729,
+      "cache_read_tokens": 21242,
+      "total_tokens": 31653
+    },
+    {
+      "id": "AMCQ-P07",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 545,
+      "choice": "C",
+      "brief_reason": "STATUS.md (lines 65 and 235) explicitly reports that the 1,000-resident, 30-night soak test (growth_1000x30) recorded 9,204 total resident memories (9.2 per resident) in the final checkpoint.",
+      "input_tokens": 2626,
+      "output_tokens": 851,
+      "cache_read_tokens": 21226,
+      "total_tokens": 24703
+    },
+    {
+      "id": "AMCQ-P08",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 501,
+      "choice": "A",
+      "brief_reason": "Enabling rate-limit retries and malformed-JSON storms adds retry attempts on transient 429s and schema/JSON validation failures, increasing total LLM call volume as well as billed token consumption (from retried malformed-JSON completions) and total USD cost relative to the clean zero-failure run.",
+      "input_tokens": 2555,
+      "output_tokens": 5653,
+      "cache_read_tokens": 21237,
+      "total_tokens": 29445
+    }
+  ]
+}

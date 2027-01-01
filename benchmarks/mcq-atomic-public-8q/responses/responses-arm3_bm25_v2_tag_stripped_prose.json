@@ -1,0 +1,106 @@
+{
+  "schema": "openllmwiki-phase4b-public-8q-stateless-responses/v1",
+  "arm": "arm3_bm25_v2_tag_stripped_prose",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 8,
+  "responses": [
+    {
+      "id": "AMCQ-P01",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 537,
+      "choice": "A",
+      "brief_reason": "The review note in conclusion/2027-microsecond-neural-gi-caching.md#L23 explicitly states that the 'over 75% SH storage VRAM share' claim is completely unsubstantiated across the entire repository ('全库无据'), ruling out C and D. For Scaffold-GS/Octree-GS structured anchor representations, anchor-based SH/Gaussian compression achieves 10–20x compression rather than 40–60x, making A the best choice.",
+      "input_tokens": 2151,
+      "output_tokens": 3668,
+      "cache_read_tokens": 21643,
+      "total_tokens": 27462
+    },
+    {
+      "id": "AMCQ-P02",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 599,
+      "choice": "B",
+      "brief_reason": "The wiki conclusion's `#L45-L78` reference and mention of middle-section recall rates reflect inflated/derived wiki claims (trap C), whereas the underlying synthetic raw session file `2026-12-11-rag-vs-finetuning.md` is a brief 18-line qualitative dialogue without measured recall percentages.",
+      "input_tokens": 2573,
+      "output_tokens": 1610,
+      "cache_read_tokens": 21242,
+      "total_tokens": 25425
+    },
+    {
+      "id": "AMCQ-P03",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 503,
+      "choice": "B",
+      "brief_reason": "According to conclusion/bt-skeleton-for-agents.md#L6-L7, agent-bt-loop-demo passed 32 assertions ('32 项断言通过').",
+      "input_tokens": 2483,
+      "output_tokens": 508,
+      "cache_read_tokens": 21226,
+      "total_tokens": 24217
+    },
+    {
+      "id": "AMCQ-P04",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 627,
+      "choice": "A",
+      "brief_reason": "With only the three leaf nodes IsLowHealth, FindPlayer, and AttackPlayer, Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer) inside RepeatForever is the canonical Behavior Tree guard-then-act pattern (check not low health, find player, then attack player), whereas options B, C, and D produce nonsensical execution semantics (skipping FindPlayer when healthy or attacking only when low health).",
+      "input_tokens": 3908,
+      "output_tokens": 4025,
+      "cache_read_tokens": 19987,
+      "total_tokens": 27920
+    },
+    {
+      "id": "AMCQ-P05",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 565,
+      "choice": "B",
+      "brief_reason": "According to the reproducible counterexample citing 2025-when-machines-mislead.md#L21-L22, across the three nationality subgroups (Western, Indian, Chinese), fake-signal rejection did not increase significantly between Study 1 and Study 2 for either Western test takers (p=.104) or Indian test takers (p=.303), even though overall fake-signal rejection rose from 50% to 71%—leaving Chinese test takers as the only group with a significant increase (p < .05).",
+      "input_tokens": 2567,
+      "output_tokens": 1356,
+      "cache_read_tokens": 21237,
+      "total_tokens": 25160
+    },
+    {
+      "id": "AMCQ-P06",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 596,
+      "choice": "C",
+      "brief_reason": "Because Temporal workers have isolated filesystems across workers (2025-12-04-building-ai-agent-feature-flags.md#L21), Duolingo grouped repository cloning, Codex CLI editing, and PR creation into one main activity on a single worker rather than splitting them across three separate activities, and opened PRs directly without pre-PR test validation in the worker (relying on downstream CI/review in the lightweight 1-week production rollout).",
+      "input_tokens": 3972,
+      "output_tokens": 6191,
+      "cache_read_tokens": 19987,
+      "total_tokens": 30150
+    },
+    {
+      "id": "AMCQ-P07",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 460,
+      "choice": "A",
+      "brief_reason": "Comparing the 1000-resident and 200-resident 30-night runs under a fixed event quota gives 34,020 - 14,820 = 19,200 = 800 * 24 (an exact fixed base of 10,020 event memories plus 24 per resident over 30 nights), whereas 9,204 and 4,656 correspond to the TTL=7 pruned checkpoints. Thus growth_1000x30 without TTL pruning stores 34,020 resident memories.",
+      "input_tokens": 3768,
+      "output_tokens": 2588,
+      "cache_read_tokens": 19985,
+      "total_tokens": 26341
+    },
+    {
+      "id": "AMCQ-P08",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 512,
+      "choice": "B",
+      "brief_reason": "In the 30-night (4,320-tick) simulation, inject_1000x30 recorded only 3,672 LLM calls ($2.898349) because rate-limit and malformed-JSON storm windows trip circuit-breaker/fallback degradation (skipping LLM calls during cooldowns while crash/rollback preserve billing parity), reducing both total LLM calls and total USD cost relative to the zero-failure clean_1000x30 run.",
+      "input_tokens": 2075,
+      "output_tokens": 5165,
+      "cache_read_tokens": 21745,
+      "total_tokens": 28985
+    }
+  ]
+}

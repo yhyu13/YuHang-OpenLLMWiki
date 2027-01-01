@@ -1,0 +1,104 @@
+{
+  "benchmark_id": "phase4b-stateless-atomic-mcq-public-8q",
+  "version": "1.0.0",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "question_count": 8,
+  "questions": [
+    {
+      "id": "AMCQ-P01",
+      "subset": "public",
+      "repo": "yuhang-openllmwiki",
+      "prompt": "In the 2024–2026 neural rendering archive (neural-rendering-state-2024-2026.md, 神经渲染技术现状 3DGS 球谐), what values are stated for Scaffold-GS/Octree-GS compression and spherical-harmonic (SH) storage share?",
+      "options": {
+        "A": "10–20x anchor compression, with no SH storage percentage stated.",
+        "B": "40–60x anchor compression, with no SH storage percentage stated.",
+        "C": "10–20x anchor compression, with over 75% SH storage share.",
+        "D": "40–60x anchor compression, with over 75% SH storage share."
+      }
+    },
+    {
+      "id": "AMCQ-P02",
+      "subset": "public",
+      "repo": "yuhang-openllmwiki",
+      "prompt": "In the 2026-12-11 long-context and RAG session record (2026-12-11-rag-vs-finetuning.md, 长上下文 注意力退化 认知漂移), what file length and recall-rate measurements are present?",
+      "options": {
+        "A": "An 80-line session log containing no measured recall percentages.",
+        "B": "An 18-line dialogue containing no measured recall percentages.",
+        "C": "An 80-line session log reporting measured middle-context recall percentages.",
+        "D": "An 18-line dialogue reporting measured middle-context recall percentages."
+      }
+    },
+    {
+      "id": "AMCQ-P03",
+      "subset": "public",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "prompt": "In the Behavior Tree agent loop suite (agent-bt-loop-demo, tests/test_demo.py, 行为树 确定性执行骨架), how many total test checks passed across the three demo scenarios?",
+      "options": {
+        "A": "48 total test checks passed across the three scenarios.",
+        "B": "32 total test checks passed across the three scenarios.",
+        "C": "18 total test checks passed across the three scenarios.",
+        "D": "24 total test checks passed across the three scenarios."
+      }
+    },
+    {
+      "id": "AMCQ-P04",
+      "subset": "public",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "prompt": "In the BV18BFKzDETh Behavior Tree code tutorial transcript (2026-12-17-behavior-tree-video-bv18bfkz.md, CombatAI 实战树), what composite tree structure is defined inside RepeatForever?",
+      "options": {
+        "A": "Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer) inside RepeatForever.",
+        "B": "Sequence(Selector(Inverter(IsLowHealth), FindPlayer), AttackPlayer) inside RepeatForever.",
+        "C": "Selector(Sequence(IsLowHealth, FindPlayer), AttackPlayer) inside RepeatForever.",
+        "D": "Selector(Inverter(IsLowHealth), Sequence(FindPlayer, AttackPlayer)) inside RepeatForever."
+      }
+    },
+    {
+      "id": "AMCQ-P05",
+      "subset": "public",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "prompt": "In the DET copy-typing proctoring study by Belzak, Niu, and Lee (2025-when-machines-mislead.md, Study 1 vs Study 2 伪造警报拒绝率), for which test-taker nationality groups did fake-signal rejection increase significantly (p < .05) between studies?",
+      "options": {
+        "A": "All three groups: Chinese, Western, and Indian test takers.",
+        "B": "Chinese test takers only, not Western or Indian test takers.",
+        "C": "Chinese and Western test takers, but not Indian test takers.",
+        "D": "Western and Indian test takers, but not Chinese test takers."
+      }
+    },
+    {
+      "id": "AMCQ-P06",
+      "subset": "public",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "prompt": "In Duolingo's Temporal feature-flag removal agent (2025-12-04-building-ai-agent-feature-flags.md, Temporal Codex CLI), how are repo cloning, Codex editing, and PR creation grouped into Temporal activities, and what test validation runs before opening a PR?",
+      "options": {
+        "A": "Three separate activities clone, edit, and open PRs after unit-test validation.",
+        "B": "One main activity clones, edits, and opens PRs after unit-test validation.",
+        "C": "One main activity clones, edits, and opens PRs without pre-PR test validation.",
+        "D": "Three separate activities clone, edit, and open PRs without pre-PR test validation."
+      }
+    },
+    {
+      "id": "AMCQ-P07",
+      "subset": "public",
+      "repo": "thousand-agent-sim-wiki",
+      "prompt": "In the 1,000-resident, 30-night overnight_town.py soak test without TTL pruning (growth_1000x30, 千人 30 夜浸泡实测 记忆条数), how many total resident memories were stored in the final checkpoint?",
+      "options": {
+        "A": "34,020 total resident memories in the final checkpoint.",
+        "B": "14,820 total resident memories in the final checkpoint.",
+        "C": "9,204 total resident memories in the final checkpoint.",
+        "D": "4,656 total resident memories in the final checkpoint."
+      }
+    },
+    {
+      "id": "AMCQ-P08",
+      "subset": "public",
+      "repo": "thousand-agent-sim-wiki",
+      "prompt": "In the 1,000-resident, 30-night overnight_town.py benchmark (inject_1000x30 vs clean_1000x30, 千人 30 夜全注入 vs 零失败), how did enabling rate-limit retries, malformed-JSON storms, crash replay, and plan-corruption rollback change total LLM calls and total USD cost relative to the zero-failure run?",
+      "options": {
+        "A": "Total LLM calls increased, and total USD cost increased.",
+        "B": "Total LLM calls decreased, and total USD cost decreased.",
+        "C": "Total LLM calls increased, while total USD cost decreased.",
+        "D": "Total LLM calls decreased, while total USD cost increased."
+      }
+    }
+  ]
+}
