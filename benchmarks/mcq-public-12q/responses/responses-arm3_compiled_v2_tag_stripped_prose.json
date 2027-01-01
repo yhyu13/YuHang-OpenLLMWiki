@@ -1,0 +1,70 @@
+{
+  "schema": "openllmwiki-mcq-public-12q-responses/v1",
+  "arm": "arm3_compiled_v2_tag_stripped_prose",
+  "regime": "regime1_standalone_no_raw",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 12,
+  "responses": [
+    {
+      "id": "MCQ-P01",
+      "choice": "D",
+      "rationale": "3DGS achieves 100+ FPS via tile-based rasterization while shifting bottlenecks to memory bandwidth and compute-shader radix sorting at >10M scale, with backtest feedback logging oblique dilation in Window 6, fluid-shear tearing requiring dynamic splitting/annihilation in Window 7, and early hardware ray-intersection tests in Window 9."
+    },
+    {
+      "id": "MCQ-P02",
+      "choice": "B",
+      "rationale": "The cards explicitly record 10-20x Scaffold-GS/Octree-GS compression while confirming the primary corpus contains zero empirical measurement that spherical harmonics exceed 75% of 3DGS storage and zero primary evidence for a 1,000-meter video world-model LOD boundary."
+    },
+    {
+      "id": "MCQ-P03",
+      "choice": "D",
+      "rationale": "Discarding the 18-line qualitative session transcript 2026-12-11-rag-vs-finetuning.md leaves only the four 2015-2026 neural rendering and walk-forward graphics backtesting documents, providing zero primary support for long-context attention dilution, middle-context recall troughs, or RAG trade-offs."
+    },
+    {
+      "id": "MCQ-P04",
+      "choice": "B",
+      "rationale": "The 156.5-second BV18BFKzDETh TypeScript tutorial contains zero LLM code and defines Sequence as short-circuit AND, Selector as priority OR, Inverter to swap Success/Failure, and RepeatForever as always Running, while agent-bt-loop-demo passed 32 assertions calling the LLM only during plan or replan."
+    },
+    {
+      "id": "MCQ-P05",
+      "choice": "C",
+      "rationale": "Because composite nodes persist their running child index across ticks, restoring only the blackboard snapshot after a mid-sequence crash left Sequence._idx parked at the crashed child, requiring synchronized reset of execution tree indices alongside blackboard snapshot restoration."
+    },
+    {
+      "id": "MCQ-P06",
+      "choice": "A",
+      "rationale": "The audit notes explicitly state that the traditional game AI literature list was compiled from search snippets without full-text verification and that local empirical records cover three deterministic demos (32 assertions) plus qualitative task-fit groupings rather than live multi-model LLM benchmarks."
+    },
+    {
+      "id": "MCQ-P07",
+      "choice": "A",
+      "rationale": "Duolingo's 2020 KDD/engineering report analyzed roughly 200 million practice reminders over 34 days, demoted recently sent templates using the same forgetting curve used for word learning, and processed tens of millions of weekly records via AWS Kinesis Firehose and Spark."
+    },
+    {
+      "id": "MCQ-P08",
+      "choice": "C",
+      "rationale": "Following the March 28, 2025 guideline revision, model-implied rejections of fake copy-typing alerts rose from 50% to 71% (p = .001) alongside a genuine-alert rejection rise from 9% to 13% (p = .003), with between-study fake-alert gains statistically significant only for Chinese test takers (p = .001) and not Western (p = .104) or Indian (p = .303) subgroups."
+    },
+    {
+      "id": "MCQ-P09",
+      "choice": "B",
+      "rationale": "Without the third-party 2026-12-11-personal-agent-memory.md video on four-layer memory and AutoDream consolidation, official Duolingo sources support only Lily extracting post-call facts into a flat System-prompt List of Facts and AI STR Fix writing intermediate investigation findings to workspace files."
+    },
+    {
+      "id": "MCQ-P10",
+      "choice": "C",
+      "rationale": "The 1,000-resident by 3-night (432,000 agent-tick) overnight_town.py benchmark kept LLM coverage under 0.1% at 335 call attempts (0.0775%) and $0.205012 total spend (10.25% of the $2.00 cap) while producing 252 conversations and 120 reflections across the 372 scheduled focus events."
+    },
+    {
+      "id": "MCQ-P11",
+      "choice": "D",
+      "rationale": "Under fixed nightly event quotas, scaling 5x from 200 to 1,000 residents held event-derived memories constant at 6,204 (total memories 6,804 to 9,204; checkpoint 2.09 MB to 3.04 MB) and kept 30-night cost virtually flat ($2.8979 vs $2.8983), while fault-storm runs (3,672 calls, $2.898349) cost less than clean runs (3,720 calls, $3.009859) due to T0 circuit-breaker fallback."
+    },
+    {
+      "id": "MCQ-P12",
+      "choice": "A",
+      "rationale": "The UIST 2023 paper specifies recency decay 0.995, equal weights [1,1,1], and reflection trigger 150, whereas scratch.py defaults to 0.99 and 150 before loading scratch.json, retrieve.py hardcodes gw=[0.5,3,2], n25 sets 0.995 and trigger 250 across all 25 personas, and n3 keeps trigger 150 while mixing 0.995 (Isabella) with 0.99 (Klaus, Maria)."
+    }
+  ]
+}

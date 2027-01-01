@@ -1,0 +1,146 @@
+[
+  {
+    "id": "MCQ-P01",
+    "subset": "public",
+    "repo": "yuhang-openllmwiki",
+    "prompt": "In the neural rendering evolution and walk-forward backtest records, how does 3D Gaussian Splatting shift GPU execution bottlenecks compared with implicit volume raymarching, and which failure modes were logged across Windows 6, 7, and 9?",
+    "options": {
+      "A": "It reaches 30-60 FPS via multiresolution hash grids, shifts bottlenecks to L2 texture-cache capacity above two million primitives, and logged conical aliasing in Window 6, rigid-mesh popping under camera rotation in Window 7, and offline octree baking delays in Window 9.",
+      "B": "It reaches 100+ FPS via deferred G-Buffer shading, shifts bottlenecks to fragment-shader ALU saturation under multi-bounce lighting, and logged shadow-map acne in Window 6, spherical-harmonic ringing on glossy metals in Window 7, and mobile NPU quantization drift in Window 9.",
+      "C": "It reaches 120+ FPS via hardware mesh-shader instancing, shifts bottlenecks to PCIe host-streaming stalls during rapid camera cuts, and logged single-layer hair transparency loss in Window 6, dense voxel memory blowup in Window 7, and deferred Early-Z z-fighting in Window 9.",
+      "D": "It reaches 100+ FPS via tile rasterization, shifts bottlenecks to compute-shader radix-sort bandwidth at scale, and logged oblique dilation in Window 6, fluid-shear tearing needing splitting in Window 7, and hardware ray-intersection tests in Window 9."
+    }
+  },
+  {
+    "id": "MCQ-P02",
+    "subset": "public",
+    "repo": "yuhang-openllmwiki",
+    "prompt": "When auditing quantitative 2024-2026 neural rendering claims strictly against the project's primary technical archives and backtest records, which distinction between directly verified measurements and unverified quantitative assertions holds?",
+    "options": {
+      "A": "The primary records verify that spherical harmonics consume 78.4% of 3DGS memory and establish a 1,000-meter video world-model far-field LOD handoff, whereas the 10-20x Scaffold-GS compression ratio and 87.3% weighted backtest accuracy score remain unverified extrapolations without primary data.",
+      "B": "The primary records verify 87.3% weighted backtest accuracy and 10-20x Scaffold-GS or Octree-GS compression, but contain zero primary measurement that spherical harmonics exceed 75% of 3DGS storage and zero primary evidence for a 1,000-meter video world-model LOD boundary.",
+      "C": "The primary records verify sub-0.2 ms compute-shader radix sorting above 10 million Gaussians and native Unreal Engine 5.6 Nanite Early-Z depth writes, whereas hardware DX12 Work Graphs ray-Gaussian intersection trials remain unverified proposals with zero primary record.",
+      "D": "The primary records verify 95.0% weighted backtest accuracy across nine windows and native G-Buffer hard shadow maps for 3DGS in Unity, whereas MPM-GS continuum-mechanics fluid flickering and 18-24 month commercial toolchain lag remain unverified hypotheses."
+    }
+  },
+  {
+    "id": "MCQ-P03",
+    "subset": "public",
+    "repo": "yuhang-openllmwiki",
+    "prompt": "If session transcript 2026-12-11-rag-vs-finetuning.md in this project were discarded due to instrumentation error, which of the following statements best describes what remains directly supported by the other primary documents?",
+    "options": {
+      "A": "Controlled token-length benchmarks comparing 128k-2M context windows against vector retrieval remain directly supported in the walk-forward backtest report, whereas only the conversational coined terms epistemic drift and context rot lose their sole primary source.",
+      "B": "Both 3DGS bandwidth analyses and 128k+ long-context retrieval latency tables remain directly supported in the remaining files, whereas only the nine-window walk-forward scorecard loses its sole primary source.",
+      "C": "Empirical needle-in-a-haystack false-positive rates and multi-turn attention-matrix SNR measurements remain directly supported in the 2024-2026 technical state archive, whereas only the fine-tuning cost comparison against external retrieval loses its sole primary source.",
+      "D": "The remaining four primary files cover only 2015-2026 3D neural rendering and walk-forward graphics backtesting, leaving zero primary support for 100k+ token attention dilution, middle-context recall troughs, or external retrieval trade-offs."
+    }
+  },
+  {
+    "id": "MCQ-P04",
+    "subset": "public",
+    "repo": "yuhang-gameai-to-agent-openllmwiki",
+    "prompt": "Across the 156.5-second BV18BFKzDETh Behavior Tree tutorial record and the agent-bt-loop-demo verification log, which statement accurately describes the core node semantics and how the runtime loop validated LLM integration?",
+    "options": {
+      "A": "The 156.5-second tutorial runs Unreal EQS spatial scoring in TypeScript, defines Sequence to run all children despite Failure, Selector to block on Running without preemption, and Inverter to negate scores, while agent-bt-loop-demo passed 45 checks.",
+      "B": "The 156.5-second tutorial has zero LLM code, defines Sequence as short-circuit AND, Selector as priority OR, Inverter to swap Success and Failure, and RepeatForever as always Running, while agent-bt-loop-demo passed 32 checks calling the LLM only at plan or replan.",
+      "C": "The 156.5-second tutorial embeds an LLM prompt inside every Action leaf, defines Sequence as priority OR, Selector as parallel AND, Inverter to abort Running tasks, and RepeatForever to halt on Failure, while agent-bt-loop-demo passed 64 checks calling the LLM on every tick.",
+      "D": "The 156.5-second tutorial compiles natural-language goals into finite-state transitions, defines Sequence to retry failed children indefinitely, Selector to average utility scores, and RepeatForever to clear blackboards, while agent-bt-loop-demo passed 18 checks without any replans."
+    }
+  },
+  {
+    "id": "MCQ-P05",
+    "subset": "public",
+    "repo": "yuhang-gameai-to-agent-openllmwiki",
+    "prompt": "During development of the agent-bt-loop-demo execution runtime, what subtle failure occurred when an exception handler rolled back state after a mid-sequence tool crash, and what exact runtime fix was required?",
+    "options": {
+      "A": "Retrying transient tool errors inside a Decorator mutated shared blackboard scratch keys before tick_exception fired, corrupting last_known_good; fixing it required deep-cloning the blackboard before every leaf Action node execution.",
+      "B": "Hot-swapping a replanned tree while Selector held a high-priority interrupt lock inverted child priority order and starved recovery branches; fixing it required draining all pending Running actions before swapping trees in AgentLoop.",
+      "C": "Restoring only the blackboard snapshot left Sequence._idx parked at the crashed child, so the next tick skipped rolled-back steps; fixing it required resetting execution indices on both active root and last_known_good.",
+      "D": "Resetting Sequence._idx without freezing asynchronous Running coroutines caused duplicate side-effect writes on committed files; fixing it required replacing in-place blackboard snapshots with an append-only event log and replay tokens."
+    }
+  },
+  {
+    "id": "MCQ-P06",
+    "subset": "public",
+    "repo": "yuhang-gameai-to-agent-openllmwiki",
+    "prompt": "When evaluating claims about Behavior Tree agent architectures against the primary literature survey and session verification records in this repository, which boundary accurately separates verified results from unverified claims?",
+    "options": {
+      "A": "The literature list explicitly states entries were recorded from web search snippets without fetching full texts, and the session log verifies three functional demos with 32 checks plus qualitative task-fit groupings rather than multi-model live-LLM latency or quality benchmarks.",
+      "B": "The session log proves Behavior Tree skeletons outperform unconstrained loops on creative writing, open brainstorming, and single-turn translation benchmarks, whereas browser automation and code-generation loops showed net latency regressions.",
+      "C": "The literature survey verifies full-text PDF replication of Halo 2, F.E.A.R. GOAP, and AAMAS 2026 procedural-workflow benchmarks, whereas the 14-slide deck, 244.37-second narrated video, and 23 Playwright checks in Project A remain unverified.",
+      "D": "The session log verifies controlled live-LLM trials across three frontier models proving Behavior Trees cut token cost by 68% over ReAct loops, whereas the three deterministic Python demos for math tutoring, snake, and rollback remain unrun sketches."
+    }
+  },
+  {
+    "id": "MCQ-P07",
+    "subset": "public",
+    "repo": "yuhang-duolingo-ai-openllmwiki",
+    "prompt": "According to Duolingo's 2020 engineering report on practice-reminder selection, how was the multi-armed bandit calibrated to avoid repetitive template fatigue and what data infrastructure processed its weekly event volume?",
+    "options": {
+      "A": "It was calibrated on roughly 200 million practice reminders sent over 34 days, spaced repetitions by demoting recently seen templates with the exact same forgetting curve used to measure word learning, and processed tens of millions of weekly records via AWS Kinesis Firehose and Spark.",
+      "B": "It was calibrated on roughly 200 million practice reminders sent over 90 days, spaced template repetitions using an exponential moving-average click-decay penalty separate from word-learning models, and processed weekly records via AWS DynamoDB Streams and Flink.",
+      "C": "It was calibrated on roughly 34 million practice reminders sent over 200 days, prevented fatigue by clustering learners into streak tiers with epsilon-greedy exploration, and processed tens of millions of weekly records via Amazon Redshift and Airflow.",
+      "D": "It was calibrated on roughly 50 million practice reminders sent over 14 days, prevented fatigue by enforcing a hard seven-day cooldown per template with Thompson sampling priors, and processed hundreds of millions of weekly records via Apache Kafka and Google BigQuery."
+    }
+  },
+  {
+    "id": "MCQ-P08",
+    "subset": "public",
+    "repo": "yuhang-duolingo-ai-openllmwiki",
+    "prompt": "In the October 2025 AIME-Con study embedding fabricated copy-typing alerts into authentic Duolingo English Test sessions (N = 170 per study), what empirical trade-off and subgroup pattern emerged after the March 28, 2025 proctor guideline revision?",
+    "options": {
+      "A": "Rejections of fake alerts rose from 29% to 50% (p = .001) with a non-significant shift in genuine rejections (9% to 10%, p = .412), while Indian test takers converged to Western rates in Study 2 (p = .187) and Chinese test takers stayed lower (p = .029).",
+      "B": "Rejections of fake alerts rose from 50% to 71% (p = .001) on the exact same cohort of 170 re-scored sessions, isolating a pure causal guideline effect with zero session-sampling confound, while between-study gains were statistically significant only for Indian test takers (p = .003).",
+      "C": "Rejections of fake alerts rose from 50% to 71% (p = .001), but genuine-alert rejections also rose from 9% to 13% (p = .003), and between-study fake-alert rejections rose significantly only for Chinese test takers (p = .001), not Western (p = .104) or Indian (p = .303) test takers.",
+      "D": "Rejections of fake alerts rose from 50% to 71% (p = .001) while genuine-alert rejections fell from 13% to 9% (p = .003), and between-study fake-alert rejections rose significantly across Chinese, Western, and Indian test takers alike (all p < .01), eliminating group gaps."
+    }
+  },
+  {
+    "id": "MCQ-P09",
+    "subset": "public",
+    "repo": "yuhang-duolingo-ai-openllmwiki",
+    "prompt": "If third-party video transcript 2026-12-11-personal-agent-memory.md in this project were discarded due to scope audit, which of the following statements best describes what remains directly supported by Duolingo's official primary documents?",
+    "options": {
+      "A": "Both Lily's post-call flat List of Facts and offline dream-cycle memory conflict resolution against raw transcripts remain directly supported in Duolingo's 2025 Video Call post, whereas only AI STR Fix workspace-file context offloading loses its sole source.",
+      "B": "Official Duolingo files support only Lily adding post-call extracted details to a flat List of Facts in the next System prompt and AI STR Fix writing step findings to workspace files, while AutoDream consolidation loses its sole source.",
+      "C": "Duolingo's AI STR Fix engineering post still directly documents vector-database user-profile retrieval and background memory pruning across sessions, whereas Lily's post-call transcript extraction into a System-prompt List of Facts loses its sole primary source.",
+      "D": "Duolingo's Video Call engineering post still directly documents four-layer episodic-to-semantic memory consolidation and raw-transcript contradiction repair for Lily, whereas only the leaked AutoDream background sleep daemon name loses its sole primary source."
+    }
+  },
+  {
+    "id": "MCQ-P10",
+    "subset": "public",
+    "repo": "thousand-agent-sim-wiki",
+    "prompt": "In the 1,000-resident by 3-night (432,000 agent-tick) overnight_town.py benchmark recorded in morning_report.json and Chapter 04, what exact LLM call volume, agent-tick coverage rate, total dollar cost, and effective social-cognitive event counts were measured?",
+    "options": {
+      "A": "The benchmark recorded 372 LLM call attempts covering 0.0861% of agent-ticks at a total cost of $0.289835 (14.49% of the $2.00 hard budget cap), producing 235 conversations and 137 reflections.",
+      "B": "The benchmark recorded 335 LLM call attempts covering 0.775% of agent-ticks at a total cost of $0.501204 (25.06% of the $2.00 cap), producing 360 conversations and 79 reflections.",
+      "C": "The benchmark recorded 335 LLM call attempts covering 0.0775% of agent-ticks at a total cost of $0.205012 (10.25% of the $2.00 budget cap), producing 252 conversations and 120 reflections.",
+      "D": "The benchmark recorded 432 LLM call attempts covering 0.10% of agent-ticks at a cost of $0.205012 (10.25% of the $2.00 cap), producing 252 conversations and 180 reflections."
+    }
+  },
+  {
+    "id": "MCQ-P11",
+    "subset": "public",
+    "repo": "thousand-agent-sim-wiki",
+    "prompt": "In the 30-night soak experiments of overnight_town.py under fixed nightly focus quotas, what counterintuitive scaling and cost effects occurred when scaling population 5x from 200 to 1,000 residents and when comparing fault-storm runs against zero-failure clean runs?",
+    "options": {
+      "A": "Scaling 5x multiplied event-derived memories 5x to 31,020 (total memories 34,020; checkpoint 2.09 MB to 10.15 MB) while keeping LLM cost flat via prefix caching, and fault-storm runs cost 14.2% more than clean runs due to billed rate-limit and malformed-JSON retries.",
+      "B": "Scaling 5x raised 30-night LLM spend linearly from $0.58 to $2.90 while keeping per-resident memory fixed at 34 entries, and enabling 7-day memory TTL pruning cut LLM inference cost by 42% ($2.90 to $1.68) by shrinking retrieved prompt contexts across nights.",
+      "C": "Scaling 5x kept checkpoint size sublinear (2.09 MB to 3.04 MB) only when 7-day memory TTL pruning deleted 4,548 entries, whereas unpruned 30-night runs grew linearly to 10.04 MB, and crash-replay runs doubled LLM billing across replayed ticks versus clean soak runs.",
+      "D": "Scaling 5x kept event-derived memories identical at 6,204 (total memories 6,804 to 9,204; checkpoint 2.09 MB to 3.04 MB) and LLM cost virtually flat ($2.8979 vs $2.8983), while fault-storm runs (3,672 calls, $2.898349) cost less than zero-failure clean runs (3,720 calls, $3.009859)."
+    }
+  },
+  {
+    "id": "MCQ-P12",
+    "subset": "public",
+    "repo": "thousand-agent-sim-wiki",
+    "prompt": "Exhaustive source inspection of the official Generative Agents repository against its UIST 2023 paper uncovered a four-way parameter divergence across the paper, code defaults, the 25-agent town bootstrap (n25), and the 3-agent bootstrap (n3). Which exact mapping was verified?",
+    "options": {
+      "A": "The paper reports decay 0.995, equal weights [1,1,1], and trigger 150; scratch.py defaults to 0.99 and 150 while retrieve.py applies gw=[0.5,3,2]; n25 sets 0.995 and trigger 250 on all 25 agents; n3 keeps trigger 150 but mixes 0.995 (Isabella) with 0.99 (Klaus, Maria).",
+      "B": "The paper specifies recency decay 0.99, weights [0.5,3,2], and reflection trigger 250; scratch.py defaults to 0.995 and 150 while retrieve.py uses gw=[1,1,1]; both n25 and n3 uniformly override recency decay to 0.995 and reflection trigger to 150 across all 28 bootstrap persona files.",
+      "C": "The paper specifies recency decay 0.995, equal weights [1,1,1], and reflection trigger 150; scratch.py defaults to 0.99 and trigger 250 while retrieve.py uses gw=[1,3,2]; n25 overrides all 25 agents to 0.99 and trigger 150; n3 sets 0.995 and trigger 250 uniformly across all three agents.",
+      "D": "The paper reports decay 0.995, weights [1,1,1], and trigger 150; scratch.py defaults to 0.99 and 150 without reading scratch.json, leaving 0.99 active only in unbootstrapped runs while n25 and n3 run 0.995 and trigger 150 on all agents."
+    }
+  }
+]

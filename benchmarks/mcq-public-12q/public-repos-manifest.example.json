@@ -1,0 +1,46 @@
+{
+  "schema": "openllmwiki-mcq-repos-manifest/v1",
+  "description": "Public 4-repository manifest template for rebuilding all 8 Forced-Choice MCQ sandboxes locally. Point v1_dir to detached @ base_sha checkouts and v2_dir to OpenLLMWiki v2.1 checkouts.",
+  "repos": [
+    {
+      "repo": "yuhang-openllmwiki",
+      "github_url": "https://github.com/yhyu13/YuHang-OpenLLMWiki.git",
+      "subset": "public",
+      "v1_dir": "./checkouts/v1/yuhang-openllmwiki",
+      "v2_dir": "./checkouts/v2/yuhang-openllmwiki",
+      "base_sha": "5fd6f15e9e85fdfab204290b9205223b8cadd499",
+      "wiki_roots": ["."],
+      "v1_summary_fallback_files": []
+    },
+    {
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "github_url": "https://github.com/yhyu13/YuHang-GameAI-to-Agent-OpenLLMWiki.git",
+      "subset": "public",
+      "v1_dir": "./checkouts/v1/yuhang-gameai-to-agent-openllmwiki",
+      "v2_dir": "./checkouts/v2/yuhang-gameai-to-agent-openllmwiki",
+      "base_sha": "91781dfb95b2244d22b14f670555d45c3768f8b4",
+      "wiki_roots": ["."],
+      "v1_summary_fallback_files": []
+    },
+    {
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "github_url": "https://github.com/yhyu13/YuHang-Duolingo-AI-OpenLLMWiki.git",
+      "subset": "public",
+      "v1_dir": "./checkouts/v1/yuhang-duolingo-ai-openllmwiki",
+      "v2_dir": "./checkouts/v2/yuhang-duolingo-ai-openllmwiki",
+      "base_sha": "f07a8016a14da31a57b798ce32c5533ed14b21dc",
+      "wiki_roots": ["."],
+      "v1_summary_fallback_files": []
+    },
+    {
+      "repo": "thousand-agent-sim-wiki",
+      "github_url": "https://github.com/yhyu13/thousand-agent-sim-wiki.git",
+      "subset": "public",
+      "v1_dir": "./checkouts/v1/thousand-agent-sim-wiki",
+      "v2_dir": "./checkouts/v2/thousand-agent-sim-wiki",
+      "base_sha": "a2db692cb5448be7af73ad52713fb457ade9e8fb",
+      "wiki_roots": ["."],
+      "v1_summary_fallback_files": ["README.md", "STATUS.md"]
+    }
+  ]
+}

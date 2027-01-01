@@ -1,0 +1,70 @@
+{
+  "schema": "openllmwiki-mcq-public-12q-responses/v1",
+  "arm": "arm5_agentic_raw_only",
+  "regime": "regime2_agentic_with_raw",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 12,
+  "responses": [
+    {
+      "id": "MCQ-P01",
+      "choice": "D",
+      "rationale": "The primary neural-rendering archives and walk-forward backtests state that 3DGS reaches 100+ FPS via tile-based rasterization, hits a compute-shader radix-sort memory-bandwidth wall at scale, and logged oblique dilation in Window 6, fluid-shear tearing needing splitting in Window 7, and hardware ray-Gaussian intersection trials in Window 9."
+    },
+    {
+      "id": "MCQ-P02",
+      "choice": "B",
+      "rationale": "The raw archives directly record 87.3% weighted backtest accuracy across nine windows and 10-20x Scaffold-GS/Octree-GS compression, while containing zero primary measurement that spherical harmonics exceed 75% of 3DGS storage and zero evidence of a 1,000-meter video world-model LOD boundary."
+    },
+    {
+      "id": "MCQ-P03",
+      "choice": "D",
+      "rationale": "Without 2026-12-11-rag-vs-finetuning.md, the remaining four raw files in yuhang-openllmwiki exclusively cover 2015-2026 3D neural rendering and walk-forward graphics backtesting, leaving zero primary support for 100k+ token attention dilution, middle-context recall troughs, or external retrieval trade-offs."
+    },
+    {
+      "id": "MCQ-P04",
+      "choice": "B",
+      "rationale": "The 156.5-second BV18BFKzDETh note explicitly states the tutorial contains zero LLM code and defines Sequence as short-circuit AND, Selector as priority OR, Inverter to swap Success/Failure, and RepeatForever as always Running, while agent-bt-loop-demo passed 32 checks calling the LLM only at initial plan or replan."
+    },
+    {
+      "id": "MCQ-P05",
+      "choice": "C",
+      "rationale": "The session log records that restoring only the blackboard snapshot on exception rollback left Sequence._idx parked at the crashed child so the next tick skipped rolled-back steps, which required resetting execution indices on both active root and last_known_good."
+    },
+    {
+      "id": "MCQ-P06",
+      "choice": "A",
+      "rationale": "The traditional game AI source list explicitly notes entries were recorded from web search snippets without fetching full texts, and the session/benchmark records verify three functional demos with 32 checks plus deterministic mock-LLM/qualitative task-fit groupings rather than multi-model live-LLM benchmarks."
+    },
+    {
+      "id": "MCQ-P07",
+      "choice": "A",
+      "rationale": "Duolingo's September 3, 2020 blog post reports calibrating the notification bandit on ~200 million practice reminders over 34 days, spacing repetitions via the same forgetting curve used for word learning, and processing tens of millions of weekly records with AWS Kinesis Firehose and Spark."
+    },
+    {
+      "id": "MCQ-P08",
+      "choice": "C",
+      "rationale": "The October 2025 AIME-Con paper reports fake-alert rejections rose from 50% to 71% (p = .001), genuine-alert rejections rose from 9% to 13% (p = .003), and between-study fake-alert rejections increased significantly only for Chinese test takers (p = .001), not Western (p = .104) or Indian (p = .303) test takers."
+    },
+    {
+      "id": "MCQ-P09",
+      "choice": "B",
+      "rationale": "Without the third-party 2026-12-11-personal-agent-memory.md video transcript, Duolingo's official posts only document Lily appending post-call facts to a System-prompt List of Facts and AI STR Fix writing step findings to working-directory files, leaving AutoDream consolidation with no primary source."
+    },
+    {
+      "id": "MCQ-P10",
+      "choice": "C",
+      "rationale": "Both morning_report.json and Chapter 04 record 335 LLM call attempts covering 0.0775% of the 432,000 agent-ticks at a total cost of $0.205012 (10.25% of the $2.00 cap), yielding 252 conversations and 120 reflections."
+    },
+    {
+      "id": "MCQ-P11",
+      "choice": "D",
+      "rationale": "Chapter 04 documents that scaling 5x under fixed nightly focus quotas kept event-derived memories identical at 6,204 (total memories 6,804 to 9,204; checkpoint 2.09 MB to 3.04 MB) and LLM cost virtually flat ($2.8979 vs $2.8983), while fault-storm runs (3,672 calls, $2.898349) cost less than zero-failure clean runs (3,720 calls, $3.009859)."
+    },
+    {
+      "id": "MCQ-P12",
+      "choice": "A",
+      "rationale": "Chapter 02 and sources.md (S19) verify that the UIST 2023 paper states decay 0.995, weights [1,1,1], and trigger 150, scratch.py defaults to 0.99 and 150 while retrieve.py uses gw=[0.5,3,2], n25 overrides all 25 personas to 0.995 and trigger 250, and n3 keeps trigger 150 while mixing 0.995 (Isabella) with 0.99 (Klaus, Maria)."
+    }
+  ]
+}

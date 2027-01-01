@@ -1,0 +1,70 @@
+{
+  "schema": "openllmwiki-mcq-public-12q-responses/v1",
+  "arm": "arm0_forced_no_kb",
+  "regime": "regime1_standalone_no_raw",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 12,
+  "responses": [
+    {
+      "id": "MCQ-P01",
+      "choice": "D",
+      "rationale": "3D Gaussian Splatting achieves 100+ FPS via tile-based splat rasterization while shifting large-scale GPU bottlenecks to compute-shader radix-sort bandwidth, matching grazing oblique dilation, fluid-shear tearing needing splitting, and hardware ray-intersection tests across Windows 6, 7, and 9."
+    },
+    {
+      "id": "MCQ-P02",
+      "choice": "B",
+      "rationale": "The primary technical and walk-forward backtest records directly substantiate the 87.3% weighted backtest score and 10-20x Scaffold-GS/Octree-GS compression ratios, whereas >75% spherical-harmonic storage share and a 1,000-meter video world-model LOD handoff lack primary evidence."
+    },
+    {
+      "id": "MCQ-P03",
+      "choice": "D",
+      "rationale": "Without the standalone RAG-vs-finetuning session transcript, the remaining four primary documents cover exclusively 2015-2026 3D neural rendering and walk-forward graphics backtesting, leaving zero primary support for long-context attention dilution or retrieval trade-offs."
+    },
+    {
+      "id": "MCQ-P04",
+      "choice": "B",
+      "rationale": "Standard Behavior Tree semantics define Sequence as short-circuit AND, Selector as priority OR, Inverter as swapping Success and Failure, and RepeatForever as always Running, with zero LLM code in the 156.5-second tutorial and 32 checks in agent-bt-loop-demo invoking the LLM only on plan or replan."
+    },
+    {
+      "id": "MCQ-P05",
+      "choice": "C",
+      "rationale": "Restoring only the blackboard snapshot after a mid-sequence tool exception left Sequence._idx parked at the crashed child so the next tick skipped rolled-back steps, requiring execution indices to be reset on both the active root and last_known_good."
+    },
+    {
+      "id": "MCQ-P06",
+      "choice": "A",
+      "rationale": "The literature survey explicitly notes entries were compiled from web search snippets without fetching full texts, and verification logs confirm three deterministic demos passing 32 checks plus qualitative task-fit groupings rather than live multi-model LLM latency or quality benchmarks."
+    },
+    {
+      "id": "MCQ-P07",
+      "choice": "A",
+      "rationale": "Duolingo's 2020 practice-reminder bandit was calibrated on roughly 200 million reminders over 34 days, penalized recently seen templates using the same forgetting curve used to model word learning, and processed tens of millions of weekly records via AWS Kinesis Firehose and Spark."
+    },
+    {
+      "id": "MCQ-P08",
+      "choice": "C",
+      "rationale": "Following the March 28, 2025 guideline revision, fake-alert rejections rose from 50% to 71% (p = .001) at the signal-detection trade-off of genuine-alert rejections rising from 9% to 13% (p = .003), with between-study fake-alert rejection gains statistically significant only for Chinese test takers (p = .001)."
+    },
+    {
+      "id": "MCQ-P09",
+      "choice": "B",
+      "rationale": "Duolingo's official engineering documents support only Lily appending post-call extracted facts to a flat List of Facts in the next System prompt and AI STR Fix writing step findings to workspace files, whereas AutoDream memory consolidation derives solely from the third-party video transcript."
+    },
+    {
+      "id": "MCQ-P10",
+      "choice": "C",
+      "rationale": "Across 432,000 agent-ticks over 3 nights, 335 LLM call attempts cover 0.0775% of ticks at a cost of $0.205012 (10.25% of the $2.00 cap) while executing the full 3-night quota of 252 conversations (84/night) and 120 reflections (40/night)."
+    },
+    {
+      "id": "MCQ-P11",
+      "choice": "D",
+      "rationale": "Under fixed nightly focus quotas, scaling 5x from 200 to 1,000 residents kept event-derived memories identical at 6,204 (total memories 6,804 vs 9,204 from 3 seed memories per resident) and LLM spend flat, while fault-storm runs (3,672 calls, $2.898349) cost less than zero-failure clean runs (3,720 calls, $3.009859)."
+    },
+    {
+      "id": "MCQ-P12",
+      "choice": "A",
+      "rationale": "The UIST 2023 paper specifies decay 0.995, equal weights [1,1,1], and trigger 150, whereas scratch.py defaults to 0.99 and 150, retrieve.py applies gw=[0.5,3,2], n25 sets 0.995 and trigger 250 across all 25 agents, and n3 keeps trigger 150 while mixing 0.995 (Isabella) with 0.99 (Klaus, Maria)."
+    }
+  ]
+}
