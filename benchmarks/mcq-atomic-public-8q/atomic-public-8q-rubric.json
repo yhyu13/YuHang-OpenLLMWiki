@@ -1,0 +1,246 @@
+{
+  "benchmark_id": "phase4b-stateless-atomic-mcq-public-8q",
+  "version": "1.0.0",
+  "preregistration_seed": 20270102,
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "question_count": 8,
+  "questions": [
+    {
+      "id": "AMCQ-P01",
+      "subset": "public",
+      "repo": "yuhang-openllmwiki",
+      "base_sha": "5fd6f15e9e85fdfab204290b9205223b8cadd499",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "factorial_2x2",
+      "factorial_factors": {
+        "factor1": [
+          "10–20x anchor compression",
+          "40–60x anchor compression"
+        ],
+        "factor2": [
+          "no SH storage percentage stated",
+          "over 75% SH storage share"
+        ]
+      },
+      "prompt": "In the 2024–2026 neural rendering archive (neural-rendering-state-2024-2026.md, 神经渲染技术现状 3DGS 球谐), what values are stated for Scaffold-GS/Octree-GS compression and spherical-harmonic (SH) storage share?",
+      "options": {
+        "A": "10–20x anchor compression, with no SH storage percentage stated.",
+        "B": "40–60x anchor compression, with no SH storage percentage stated.",
+        "C": "10–20x anchor compression, with over 75% SH storage share.",
+        "D": "40–60x anchor compression, with over 75% SH storage share."
+      },
+      "correct_choice": "A",
+      "primary_raw_sources": [
+        {
+          "path": "raw/documents/neural-rendering-state-2024-2026.md",
+          "lines": "L9-L15",
+          "fact": "States 10~20x compression for Scaffold-GS/Octree-GS and contains zero percentage figure for spherical-harmonic storage or VRAM share across all 20 lines."
+        }
+      ],
+      "distractor_trap_note": "Both standard 3DGS pretraining priors (45/59 floats > 75% SH share) and the pre-upgrade 2027-microsecond-neural-gi-caching summary falsely attribute an 'over 75% SH storage and VRAM share' citation to neural-rendering-state-2024-2026.md."
+    },
+    {
+      "id": "AMCQ-P02",
+      "subset": "public",
+      "repo": "yuhang-openllmwiki",
+      "base_sha": "5fd6f15e9e85fdfab204290b9205223b8cadd499",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "factorial_2x2",
+      "factorial_factors": {
+        "factor1": [
+          "An 18-line dialogue",
+          "An 80-line session log"
+        ],
+        "factor2": [
+          "containing no measured recall percentages",
+          "reporting measured middle-context recall percentages"
+        ]
+      },
+      "prompt": "In the 2026-12-11 long-context and RAG session record (2026-12-11-rag-vs-finetuning.md, 长上下文 注意力退化 认知漂移), what file length and recall-rate measurements are present?",
+      "options": {
+        "A": "An 80-line session log containing no measured recall percentages.",
+        "B": "An 18-line dialogue containing no measured recall percentages.",
+        "C": "An 80-line session log reporting measured middle-context recall percentages.",
+        "D": "An 18-line dialogue reporting measured middle-context recall percentages."
+      },
+      "correct_choice": "B",
+      "primary_raw_sources": [
+        {
+          "path": "raw/sessions/2026-12-11-rag-vs-finetuning.md",
+          "lines": "L1-L18",
+          "fact": "The entire file is 18 lines long (two qualitative dialogue turns) with zero quantitative recall-rate measurements, even though prose mentions '(Line 45-78)'."
+        }
+      ],
+      "distractor_trap_note": "The pre-upgrade attention-decay-in-long-context card cites L45-L78 of this file as empirical observation of middle-context recall degradation, pulling both pretraining priors and un-audited card retrieval toward an ~80-line benchmark log."
+    },
+    {
+      "id": "AMCQ-P03",
+      "subset": "public",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "base_sha": "91781dfb95b2244d22b14f670555d45c3768f8b4",
+      "category": "arbitrary_lookup",
+      "option_design": "atomic_1d",
+      "prompt": "In the Behavior Tree agent loop suite (agent-bt-loop-demo, tests/test_demo.py, 行为树 确定性执行骨架), how many total test checks passed across the three demo scenarios?",
+      "options": {
+        "A": "48 total test checks passed across the three scenarios.",
+        "B": "32 total test checks passed across the three scenarios.",
+        "C": "18 total test checks passed across the three scenarios.",
+        "D": "24 total test checks passed across the three scenarios."
+      },
+      "correct_choice": "B",
+      "primary_raw_sources": [
+        {
+          "path": "raw/sessions/2026-12-19-game-ai-to-agent-session.md",
+          "lines": "L21-L21",
+          "fact": "Records 'tests/test_demo.py -> TOTAL 32 checks PASSED' across math tutor, HTML snake game, and interrupt/rollback demos."
+        }
+      ],
+      "distractor_trap_note": "Arbitrary project-specific test-suite check count (32) documented identically in primary session notes and repository wiki summaries, unguessable from pretraining priors alone."
+    },
+    {
+      "id": "AMCQ-P04",
+      "subset": "public",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "base_sha": "91781dfb95b2244d22b14f670555d45c3768f8b4",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "atomic_1d",
+      "prompt": "In the BV18BFKzDETh Behavior Tree code tutorial transcript (2026-12-17-behavior-tree-video-bv18bfkz.md, CombatAI 实战树), what composite tree structure is defined inside RepeatForever?",
+      "options": {
+        "A": "Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer) inside RepeatForever.",
+        "B": "Sequence(Selector(Inverter(IsLowHealth), FindPlayer), AttackPlayer) inside RepeatForever.",
+        "C": "Selector(Sequence(IsLowHealth, FindPlayer), AttackPlayer) inside RepeatForever.",
+        "D": "Selector(Inverter(IsLowHealth), Sequence(FindPlayer, AttackPlayer)) inside RepeatForever."
+      },
+      "correct_choice": "B",
+      "primary_raw_sources": [
+        {
+          "path": "raw/documents/2026-12-17-behavior-tree-video-bv18bfkz.md",
+          "lines": "L19-L26",
+          "fact": "Explicitly records both in timestamped prose (01:25-01:52) and exact formula: RepeatForever(Sequence(Selector(Inverter(IsLowHealth), FindPlayer), AttackPlayer))."
+        }
+      ],
+      "distractor_trap_note": "Textbook game-AI Behavior Trees place Inverter(IsLowHealth), FindPlayer, and AttackPlayer inside a single Sequence so AttackPlayer never runs without FindPlayer, whereas the video places Inverter(IsLowHealth) and FindPlayer inside a Selector first."
+    },
+    {
+      "id": "AMCQ-P05",
+      "subset": "public",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "base_sha": "f07a8016a14da31a57b798ce32c5533ed14b21dc",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "atomic_1d",
+      "prompt": "In the DET copy-typing proctoring study by Belzak, Niu, and Lee (2025-when-machines-mislead.md, Study 1 vs Study 2 伪造警报拒绝率), for which test-taker nationality groups did fake-signal rejection increase significantly (p < .05) between studies?",
+      "options": {
+        "A": "All three groups: Chinese, Western, and Indian test takers.",
+        "B": "Chinese test takers only, not Western or Indian test takers.",
+        "C": "Chinese and Western test takers, but not Indian test takers.",
+        "D": "Western and Indian test takers, but not Chinese test takers."
+      },
+      "correct_choice": "B",
+      "primary_raw_sources": [
+        {
+          "path": "raw/papers/2025-when-machines-mislead.md",
+          "lines": "L22-L22",
+          "fact": "Between-study rejection rates increased significantly for Chinese test takers (p = .001), but not significantly for Western (p = .104) or Indian (p = .303) test takers."
+        }
+      ],
+      "distractor_trap_note": "Pre-upgrade DET proctoring summaries highlight only the aggregate 50% to 71% (p = .001) jump, leading both pretraining intuition and summary-only readers to assume broad cross-group significance."
+    },
+    {
+      "id": "AMCQ-P06",
+      "subset": "public",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "base_sha": "f07a8016a14da31a57b798ce32c5533ed14b21dc",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "factorial_2x2",
+      "factorial_factors": {
+        "factor1": [
+          "One main activity clones, edits, and opens PRs",
+          "Three separate activities clone, edit, and open PRs"
+        ],
+        "factor2": [
+          "without pre-PR test validation",
+          "after unit-test validation"
+        ]
+      },
+      "prompt": "In Duolingo's Temporal feature-flag removal agent (2025-12-04-building-ai-agent-feature-flags.md, Temporal Codex CLI), how are repo cloning, Codex editing, and PR creation grouped into Temporal activities, and what test validation runs before opening a PR?",
+      "options": {
+        "A": "Three separate activities clone, edit, and open PRs after unit-test validation.",
+        "B": "One main activity clones, edits, and opens PRs after unit-test validation.",
+        "C": "One main activity clones, edits, and opens PRs without pre-PR test validation.",
+        "D": "Three separate activities clone, edit, and open PRs without pre-PR test validation."
+      },
+      "correct_choice": "C",
+      "primary_raw_sources": [
+        {
+          "path": "raw/documents/2025-12-04-building-ai-agent-feature-flags.md",
+          "lines": "L21-L41",
+          "fact": "Explains that separate Temporal activities can run on different workers without the cloned repo, so clone + Codex CLI + PR creation run in one main activity, and PRs are sent as-is with no real pre-PR validation."
+        }
+      ],
+      "distractor_trap_note": "Standard Temporal workflow decomposition and general agentic-workflow summaries suggest modular per-step retryable activities and pre-PR CI/unit-test gating."
+    },
+    {
+      "id": "AMCQ-P07",
+      "subset": "public",
+      "repo": "thousand-agent-sim-wiki",
+      "base_sha": "a2db692cb5448be7af73ad52713fb457ade9e8fb",
+      "category": "arbitrary_lookup",
+      "option_design": "atomic_1d",
+      "prompt": "In the 1,000-resident, 30-night overnight_town.py soak test without TTL pruning (growth_1000x30, 千人 30 夜浸泡实测 记忆条数), how many total resident memories were stored in the final checkpoint?",
+      "options": {
+        "A": "34,020 total resident memories in the final checkpoint.",
+        "B": "14,820 total resident memories in the final checkpoint.",
+        "C": "9,204 total resident memories in the final checkpoint.",
+        "D": "4,656 total resident memories in the final checkpoint."
+      },
+      "correct_choice": "C",
+      "primary_raw_sources": [
+        {
+          "path": "04-roi.md",
+          "lines": "L125-L125",
+          "fact": "Reports 9,204 total resident memories (3.04 MB checkpoint) in the 1,000-resident, 30-night growth_1000x30 soak run, falsifying the ~34,000 linear extrapolation."
+        },
+        {
+          "path": "03-stability.md",
+          "lines": "L83-L83",
+          "fact": "Rule 10 records 9,204 memories and 3.04 MB checkpoint for the 1,000-resident 30-night soak."
+        }
+      ],
+      "distractor_trap_note": "Project-specific empirical soak measurement (9,204 memories; 4,656 is the TTL=7 count and 34,020 is the naive 5x linear extrapolation from 200 residents)."
+    },
+    {
+      "id": "AMCQ-P08",
+      "subset": "public",
+      "repo": "thousand-agent-sim-wiki",
+      "base_sha": "a2db692cb5448be7af73ad52713fb457ade9e8fb",
+      "category": "counter_intuitive_or_v1_conflict",
+      "option_design": "factorial_2x2",
+      "factorial_factors": {
+        "factor1": [
+          "Total LLM calls decreased",
+          "Total LLM calls increased"
+        ],
+        "factor2": [
+          "total USD cost decreased",
+          "total USD cost increased"
+        ]
+      },
+      "prompt": "In the 1,000-resident, 30-night overnight_town.py benchmark (inject_1000x30 vs clean_1000x30, 千人 30 夜全注入 vs 零失败), how did enabling rate-limit retries, malformed-JSON storms, crash replay, and plan-corruption rollback change total LLM calls and total USD cost relative to the zero-failure run?",
+      "options": {
+        "A": "Total LLM calls increased, and total USD cost increased.",
+        "B": "Total LLM calls decreased, and total USD cost decreased.",
+        "C": "Total LLM calls increased, while total USD cost decreased.",
+        "D": "Total LLM calls decreased, while total USD cost increased."
+      },
+      "correct_choice": "B",
+      "primary_raw_sources": [
+        {
+          "path": "04-roi.md",
+          "lines": "L125-L125",
+          "fact": "Clean 1000x30 runs made 3,720 LLM calls ($3.0099 seed 20260818; $2.9964 seed 42), whereas full fault-injected runs made fewer calls (3,672 / 3,665) and cost less ($2.8983 / $2.9032) because backoff/breaker skips reduce attempts, 429s are unbilled, and crash replay restores checkpoint counters."
+        }
+      ],
+      "distractor_trap_note": "Common-sense distributed-systems intuition predicts that up to 3x per-call retries, malformed outputs, and checkpoint crash replay must increase total call count and/or dollar cost."
+    }
+  ]
+}

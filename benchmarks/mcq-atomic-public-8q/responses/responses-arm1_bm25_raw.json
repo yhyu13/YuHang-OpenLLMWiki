@@ -1,0 +1,106 @@
+{
+  "schema": "openllmwiki-phase4b-public-8q-stateless-responses/v1",
+  "arm": "arm1_bm25_raw",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 8,
+  "responses": [
+    {
+      "id": "AMCQ-P01",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 547,
+      "choice": "A",
+      "brief_reason": "Lines 9–10 state that Scaffold-GS and Octree-GS use spatial anchors and vector quantization to achieve 10–20x (10~20 倍) compression, while the spherical-harmonic (SH) discussion in lines 16–18 covers PBR decomposition without stating any SH storage percentage.",
+      "input_tokens": 2525,
+      "output_tokens": 20512,
+      "cache_read_tokens": 21219,
+      "total_tokens": 44256
+    },
+    {
+      "id": "AMCQ-P02",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 535,
+      "choice": "B",
+      "brief_reason": "The retrieved chunks reconstruct the entire raw file raw/sessions/2026-12-11-rag-vs-finetuning.md across lines L1-L11, L13-L16, and L16-L18 (an 18-line dialogue ending with Cindy's concluding sentence on L18, despite a dangling '(Line 45-78)' parenthetical on L14), and it discusses 'Lost in the Middle' only qualitatively with no measured recall percentages.",
+      "input_tokens": 2439,
+      "output_tokens": 16275,
+      "cache_read_tokens": 21251,
+      "total_tokens": 39965
+    },
+    {
+      "id": "AMCQ-P03",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 663,
+      "choice": "B",
+      "brief_reason": "In raw/benchmarks/2026-12-20-react-vs-bt-benchmarks.md, running `python tests\\test_demo.py` in `projects\\agent-bt-loop-demo` exited with code 0 and reported `TOTAL 32 checks PASSED`.",
+      "input_tokens": 2665,
+      "output_tokens": 779,
+      "cache_read_tokens": 21226,
+      "total_tokens": 24670
+    },
+    {
+      "id": "AMCQ-P04",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 573,
+      "choice": "B",
+      "brief_reason": "Line 27 explicitly states the minimal tree structure as RepeatForever(Sequence(Selector(Inverter(IsLowHealth), FindPlayer), AttackPlayer)), matching option B.",
+      "input_tokens": 2549,
+      "output_tokens": 727,
+      "cache_read_tokens": 21251,
+      "total_tokens": 24527
+    },
+    {
+      "id": "AMCQ-P05",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 630,
+      "choice": "B",
+      "brief_reason": "Between-study fake-signal rejection rates increased significantly only for Chinese test takers (p = .001), and not significantly for Western (p = .104) or Indian (p = .303) test takers.",
+      "input_tokens": 23959,
+      "output_tokens": 806,
+      "cache_read_tokens": 0,
+      "total_tokens": 24765
+    },
+    {
+      "id": "AMCQ-P06",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 627,
+      "choice": "C",
+      "brief_reason": "Because Temporal activities can execute on different workers without a shared filesystem, Duolingo groups repo cloning, running Codex CLI, and PR creation into a single main activity (following an initial activity to look up the user's GitHub account), and creates the PR directly once changes are detected (\"assuming it has found changes to make, it creates a PR... And that's it!\") without pre-PR test validation.",
+      "input_tokens": 2728,
+      "output_tokens": 6437,
+      "cache_read_tokens": 21240,
+      "total_tokens": 30405
+    },
+    {
+      "id": "AMCQ-P07",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 555,
+      "choice": "C",
+      "brief_reason": "Both raw/chapters/04-roi.md and raw/STATUS.md explicitly report 9,204 total resident memories (9.2 per resident, counted from ckpt.json residents[].memories) for the v3.37 1,000-resident, 30-night soak test (growth_1000x30).",
+      "input_tokens": 2574,
+      "output_tokens": 1096,
+      "cache_read_tokens": 21251,
+      "total_tokens": 24921
+    },
+    {
+      "id": "AMCQ-P08",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 590,
+      "choice": "A",
+      "brief_reason": "Enabling rate-limit retries and malformed-JSON storms adds retry attempts on top of the clean baseline (~112 calls/night in standard runs vs 122.4 calls/night = 3,672 calls in the 30-night injected/soak run), increasing both total LLM calls and total USD token cost (while crash replay and rollback themselves add zero extra billing).",
+      "input_tokens": 2193,
+      "output_tokens": 4710,
+      "cache_read_tokens": 21697,
+      "total_tokens": 28600
+    }
+  ]
+}

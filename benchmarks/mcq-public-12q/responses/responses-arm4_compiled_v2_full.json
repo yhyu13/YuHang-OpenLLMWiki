@@ -1,0 +1,70 @@
+{
+  "schema": "openllmwiki-mcq-public-12q-responses/v1",
+  "arm": "arm4_compiled_v2_full",
+  "regime": "regime1_standalone_no_raw",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 12,
+  "responses": [
+    {
+      "id": "MCQ-P01",
+      "choice": "D",
+      "rationale": "Compiled entity and synthesis cards record that 3DGS achieves 100+ FPS via tile rasterization while shifting bottlenecks to compute-shader radix-sort memory bandwidth at >10M Gaussians, with backtest feedback logging oblique dilation in Window 6, fluid-shear tearing requiring dynamic splitting in Window 7, and hardware ray-intersection trials in Window 9."
+    },
+    {
+      "id": "MCQ-P02",
+      "choice": "B",
+      "rationale": "The compiled README and tribunal verdicts confirm 87.3% weighted backtest accuracy and 10-20x Scaffold-GS/Octree-GS compression in primary records, while explicitly ruling that primary corpus files contain zero measurement of spherical harmonics exceeding 75% of 3DGS storage and zero evidence of a 1,000-meter video world-model LOD boundary."
+    },
+    {
+      "id": "MCQ-P03",
+      "choice": "D",
+      "rationale": "The ontology source_withdrawal_index shows that raw/sessions/2026-12-11-rag-vs-finetuning.md is the sole primary source for long-context attention decay and RAG conclusions, leaving only four neural-rendering and graphics walk-forward backtest files."
+    },
+    {
+      "id": "MCQ-P04",
+      "choice": "B",
+      "rationale": "The behavior-tree entity card and README confirm the 156.5-second BV18BFKzDETh tutorial contains zero LLM code and defines Sequence as short-circuit AND, Selector as priority OR, Inverter as Success/Failure swap, and RepeatForever as always Running, while agent-bt-loop-demo passed 32 checks invoking the LLM only on plan or replan."
+    },
+    {
+      "id": "MCQ-P05",
+      "choice": "C",
+      "rationale": "Because composite Sequence nodes persist their active child index across ticks, restoring only the in-memory blackboard snapshot on crash left Sequence._idx parked at the failed child, requiring synchronous execution-index resets alongside blackboard restoration across active and last_known_good trees."
+    },
+    {
+      "id": "MCQ-P06",
+      "choice": "A",
+      "rationale": "The repository README and tribunal scope boundaries explicitly state that external literature entries were compiled from web search snippets without full-text retrieval and that local verification covers three deterministic demos (32 checks) plus qualitative task-fit matrices and mock runs rather than live multi-model LLM benchmarks."
+    },
+    {
+      "id": "MCQ-P07",
+      "choice": "A",
+      "rationale": "The duo-notification-bandit entity card documents calibration over roughly 200 million practice reminders across 34 days, template repetition spacing via the same forgetting curve used for word learning, and weekly processing of tens of millions of records on AWS Kinesis Firehose and Spark."
+    },
+    {
+      "id": "MCQ-P08",
+      "choice": "C",
+      "rationale": "The DET proctoring synthesis and require-independent-evidence tribunal scope boundary verify that fake-alert rejections rose from 50% to 71% (p = .001) alongside a genuine-alert rejection increase from 9% to 13% (p = .003), with between-study fake-alert gains significant only for Chinese test takers (p = .001) and not Western (p = .104) or Indian (p = .303) subgroups."
+    },
+    {
+      "id": "MCQ-P09",
+      "choice": "B",
+      "rationale": "Compiled entity and conclusion cards distinguish Duolingo's official posts—which document only Lily appending post-call facts to a System-prompt List of Facts and AI STR Fix writing intermediate findings to workspace files—from the third-party 2026-12-11-personal-agent-memory.md video transcript that solely underpins AutoDream consolidation."
+    },
+    {
+      "id": "MCQ-P10",
+      "choice": "C",
+      "rationale": "Compiled cost-guard, focal-activation (<0.1% tick coverage), and nightly 124-event quota records match $0.205012 total cost (10.25% of the $2.00 cap), 335 LLM call attempts (0.0775% of 432,000 agent-ticks under fault-storm fallback), and 372 total social-cognitive events (252 conversations and 120 reflections across 3 nights)."
+    },
+    {
+      "id": "MCQ-P11",
+      "choice": "D",
+      "rationale": "Compiled 30-night soak and TTL-pruning verdicts confirm that fixed nightly quotas kept 200-vs-1,000 resident LLM spend virtually flat ($2.8979 vs $2.8983) with sublinear checkpoints (3.04 MB at 9,204 total memories), while fault-storm runs (3,672 calls, $2.898349) cost less than zero-failure clean runs (3,720 calls, $3.009859) due to T0 circuit-breaker fallback."
+    },
+    {
+      "id": "MCQ-P12",
+      "choice": "A",
+      "rationale": "Against the UIST 2023 paper's 0.995 decay, [1,1,1] weights, and 150 reflection trigger, the official Generative Agents codebase sets 0.99 and 150 in scratch.py, applies gw=[0.5,3,2] in retrieve.py, overrides n25 personas to 0.995 and 250, and mixes 0.995 (Isabella) with 0.99 (Klaus, Maria) at trigger 150 in n3."
+    }
+  ]
+}

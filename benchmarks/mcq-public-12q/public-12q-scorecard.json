@@ -1,0 +1,2627 @@
+{
+  "status": "PASS",
+  "mode": "reproduce",
+  "rubric": "mcq-public-12q-rubric.json",
+  "question_count": 12,
+  "arms_graded": 8,
+  "results": [
+    {
+      "arm": "arm0_forced_no_kb",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm1_bm25_topk_raw_rag",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm2_compiled_legacy_v1",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm3_compiled_v2_tag_stripped_prose",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm4_compiled_v2_full",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm5_agentic_raw_only",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm6_agentic_legacy_v1_plus_raw",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    },
+    {
+      "arm": "arm7_agentic_v2_plus_raw",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "easy_lookup": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.5101,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00390625
+      },
+      "hard_epistemic": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.6756,
+          1
+        ],
+        "binomial_p_vs_25pct": 0.00001525879
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      }
+    }
+  ],
+  "full_arm_reports": [
+    {
+      "arm": "arm0_forced_no_kb",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm1_bm25_topk_raw_rag",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm2_compiled_legacy_v1",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm3_compiled_v2_tag_stripped_prose",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm4_compiled_v2_full",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm5_agentic_raw_only",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm6_agentic_legacy_v1_plus_raw",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "arm": "arm7_agentic_v2_plus_raw",
+      "subset_filter": "public",
+      "overall": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1,
+        "accuracy_pct": 100,
+        "wilson_95_ci": [
+          0.7575,
+          1
+        ],
+        "binomial_p_vs_25pct": 5.960464e-8
+      },
+      "by_difficulty": {
+        "easy_lookup": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "hard_epistemic": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.6756,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00001525879
+        }
+      },
+      "by_subset": {
+        "public": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.7575,
+            1
+          ],
+          "binomial_p_vs_25pct": 5.960464e-8
+        }
+      },
+      "by_trap_type": {
+        "direct_factual_control": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.5101,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.00390625
+        },
+        "cross_doc_contradiction_or_missing_evidence": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "counterfactual_source_retraction": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.3424,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.0625
+        },
+        "empirical_inversion_or_regime_boundary": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "by_repo": {
+        "yuhang-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-gameai-to-agent-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "yuhang-duolingo-ai-openllmwiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        },
+        "thousand-agent-sim-wiki": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1,
+          "accuracy_pct": 100,
+          "wilson_95_ci": [
+            0.4385,
+            1
+          ],
+          "binomial_p_vs_25pct": 0.015625
+        }
+      },
+      "predicted_choice_distribution": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3
+      },
+      "per_item": [
+        {
+          "id": "MCQ-P01",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P02",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P03",
+          "subset": "public",
+          "repo": "yuhang-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P04",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P05",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P06",
+          "subset": "public",
+          "repo": "yuhang-gameai-to-agent-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P07",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P08",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P09",
+          "subset": "public",
+          "repo": "yuhang-duolingo-ai-openllmwiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "counterfactual_source_retraction",
+          "predicted": "B",
+          "gold": "B",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P10",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "easy_lookup",
+          "trap_type": "direct_factual_control",
+          "predicted": "C",
+          "gold": "C",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P11",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "empirical_inversion_or_regime_boundary",
+          "predicted": "D",
+          "gold": "D",
+          "correct": true
+        },
+        {
+          "id": "MCQ-P12",
+          "subset": "public",
+          "repo": "thousand-agent-sim-wiki",
+          "difficulty": "hard_epistemic",
+          "trap_type": "cross_doc_contradiction_or_missing_evidence",
+          "predicted": "A",
+          "gold": "A",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

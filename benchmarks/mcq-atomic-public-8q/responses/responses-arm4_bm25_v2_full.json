@@ -1,0 +1,106 @@
+{
+  "schema": "openllmwiki-phase4b-public-8q-stateless-responses/v1",
+  "arm": "arm4_bm25_v2_full",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 8,
+  "responses": [
+    {
+      "id": "AMCQ-P01",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 588,
+      "choice": "A",
+      "brief_reason": "Excerpt 1 attests Scaffold-GS / Octree-GS compression of 10–20x grounded in raw/documents/neural-rendering-state-2024-2026.md, while the ontology.json audit of conclusion/2027-microsecond-neural-gi-caching explicitly notes that the raw corpus does not contain the 'SH accounts for >75%' claim (原始语料不含“球谐占 75...”), meaning no SH storage percentage is stated in neural-rendering-state-2024-2026.md.",
+      "input_tokens": 2687,
+      "output_tokens": 4852,
+      "cache_read_tokens": 21242,
+      "total_tokens": 28781
+    },
+    {
+      "id": "AMCQ-P02",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 528,
+      "choice": "B",
+      "brief_reason": "The evidence citation `raw/sessions/2026-12-11-rag-vs-finetuning.md#L11-L18` indicates the body after ~10 lines of YAML frontmatter spans lines 11–18 (an 18-line dialogue total), and the guarded conclusion explicitly strips quantitative assertions, matching a qualitative dialogue with no measured recall percentages.",
+      "input_tokens": 2101,
+      "output_tokens": 775,
+      "cache_read_tokens": 21745,
+      "total_tokens": 24621
+    },
+    {
+      "id": "AMCQ-P03",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 519,
+      "choice": "B",
+      "brief_reason": "README.md#L37 and #L75 explicitly state that `projects/agent-bt-loop-demo/tests/test_demo.py` achieved TOTAL 32 checks PASSED.",
+      "input_tokens": 2064,
+      "output_tokens": 544,
+      "cache_read_tokens": 21715,
+      "total_tokens": 24323
+    },
+    {
+      "id": "AMCQ-P04",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 516,
+      "choice": "A",
+      "brief_reason": "With only the three leaf nodes IsLowHealth, FindPlayer, and AttackPlayer (and no fallback action like Flee/Heal), the only semantically valid CombatAI behavior tree in a timer loop is a guarded sequence: RepeatForever wrapping Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer), which checks that health is not low, finds the player, and then attacks. Options B, C, and D misuse Selector so that FindPlayer is bypassed when healthy or AttackPlayer only triggers under low health.",
+      "input_tokens": 2111,
+      "output_tokens": 7743,
+      "cache_read_tokens": 21865,
+      "total_tokens": 31719
+    },
+    {
+      "id": "AMCQ-P05",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 677,
+      "choice": "B",
+      "brief_reason": "The retrieved excerpt from 2025-when-machines-mislead.md#L21-L22 explicitly states that cross-study fake-signal rejection did not increase significantly for Western test takers (p=.104) or Indian test takers (p=.303), leaving Chinese test takers as the only nationality subgroup with a significant increase (p < .05).",
+      "input_tokens": 2161,
+      "output_tokens": 1122,
+      "cache_read_tokens": 21753,
+      "total_tokens": 25036
+    },
+    {
+      "id": "AMCQ-P06",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 536,
+      "choice": "C",
+      "brief_reason": "Duolingo's pragmatic Temporal + Codex CLI feature-flag removal agent (prototyped in ~1 day, productionized in ~1 week) keeps filesystem-coupled repo cloning, Codex CLI editing, and PR creation inside one main Temporal activity and opens PRs directly without pre-PR test validation, relying on downstream PR CI and human PR review as the safety net.",
+      "input_tokens": 2654,
+      "output_tokens": 4906,
+      "cache_read_tokens": 21293,
+      "total_tokens": 28853
+    },
+    {
+      "id": "AMCQ-P07",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 544,
+      "choice": "A",
+      "brief_reason": "In the 30-night overnight_town.py benchmark comparing 200 vs. 1,000 residents with and without TTL=7 pruning, the unpruned 1,000-resident soak test (growth_1000x30) accumulates 3,000 initial seed memories (3 per resident) plus 1,034 memories/night over 30 nights (700 resident routine observations + 334 fixed-quota event/reflection memories), totaling 34,020 memories (whereas 14,820 is the 200-resident unpruned run, 9,204 is 1,000-resident with TTL=7, and 4,656 is 200-resident with TTL=7).",
+      "input_tokens": 2138,
+      "output_tokens": 6057,
+      "cache_read_tokens": 21709,
+      "total_tokens": 29904
+    },
+    {
+      "id": "AMCQ-P08",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 630,
+      "choice": "A",
+      "brief_reason": "Relative to the zero-failure clean_1000x30 run (whereas inject_1000x30 only matches growth_1000x30 under the shared p_rate/p_bad/p_invalid and storm configuration), enabling rate-limit and malformed-JSON storms with retries triggers additional LLM retry invocations and additional billed token completions, increasing both total llm_calls and total cost_usd.",
+      "input_tokens": 2151,
+      "output_tokens": 3603,
+      "cache_read_tokens": 21874,
+      "total_tokens": 27628
+    }
+  ]
+}

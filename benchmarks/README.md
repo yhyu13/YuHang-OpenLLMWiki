@@ -78,3 +78,23 @@ Re-grading `benchmarks/public-10q/responses/*.json` against `benchmarks/public-1
    - Without `ontology.json` / `ontology.ttl` / `query-ontology.mjs`, a frontier LLM reader scanning raw Dual-Zone Markdown cards still solved all `10/10` queries—**but only by spending `2,054,611` LLM tokens across `18` agent planner turns** to manually reconstruct dependency closure over small test graphs.
    - With the compiled ontology graph (`Full OpenLLMWiki v2.1`), source-withdrawal (`query-ontology.mjs withdraw`) and blast-radius queries execute deterministically in **`<120 ms` at `0` LLM tokens** (`100%` JSON-vs-SPARQL parity), enforce W3C SHACL (`shapes.ttl`) validation, and kill **`10/10` seeded static mutations** (`verify-debate.mjs --self-test`), compared to **`0/10` static fault detection** when the compiled ontology graph is stripped.
 4. **Frozen-Lexical Artifact Note (`full_v2` `GA-Q1`):** On `GA-Q1`, `full_v2` achieved `100%` epistemic calibration (`asserted_as_proven_fact: false`, `epistemic_classification: "refuted_false"`, exact line span `#L17-L22`), but wrote `"does NOT empirically prove"` (with `"empirically"` between `"does not"` and `"prove"`), missing the pre-locked literal regex `/(does not prove|doesn't prove|...)/is`. Because `LOCK-public-10q.sha256` is frozen pre-evaluation, both `9/10` frozen lexical and `10/10 (100.0%)` calibrated accuracy are reported transparently.
+
+---
+
+## 4. Zero-Jargon Forced-Choice Hard MCQ Suites (`mcq-public-12q/` vs. `mcq-atomic-public-8q/`)
+
+Both Phase 4A and Phase 4B Forced-Choice (`A`/`B`/`C`/`D`, `0%` abstention) suites are permanently preserved in this repository as an auditable methodological record of how frontier reasoning models interact with multiple-choice KB benchmarks:
+
+| Suite Directory | Design & Protocol | What Happened & Why Both Are Preserved |
+| --- | --- | --- |
+| [`mcq-public-12q/`](mcq-public-12q/README.md) **(Phase 4A: Batched Balanced Multi-Clause MCQ)** | `12` public items (`24` full suite), `0` jargon, `max/min` length `<= 1.297`, `3A/3B/3C/3D` balanced key, evaluated in a single 24-item batch (`112`-file manual browsing on `v2.1` vs. `BM25 k=4` on `raw/`). | **Preserved Bypass Discovery:** Eliminated open-ended `No-KB` abstention deflation (`0% -> 100%`), *and* exposed how a `54,751`-thinking-token frontier reasoner (`gemini-4-carbon-high`) cracked `24/24` closed-book via **4-clause Mastermind intersection, intra-repo cross-question leakage, `6A/6B/6C/6D` batch quota counting, stem polarity cues, and checkable arithmetic**—while also showing `Full v2.1` cut standalone lookup tool calls by `-37.4%` (`179 -> 112`) and output tokens by `-47.3%` (`90.3k -> 47.5k`) vs. tag-stripped prose. |
+| [`mcq-atomic-public-8q/`](mcq-atomic-public-8q/README.md) **(Phase 4B: Stateless 1Q Equal-Budget `<= 750`-Tok Atomic MCQ)** | `8` public items (`16` full suite), `<= 15` words/option, `2x2` `0`-bit crossed-factorial / 1D options, IID SHA-256 letters (`seed=20270102`), `0` stem polarity cues, **1 question per fresh call** + **prompt-only `0`-LLM `BM25` (`<= 750` `cl100k_base` tok)** across all arms. | **Uncracked Stateless Separation:** Dropped closed-book `No-KB` to `5/8 (62.5%)` Public / `11/16 (68.8%)` Full (`662.9k` output thinking tokens!), separated standalone `Tag-Stripped Plain-Prose v2.1` (`6/8 = 75.0%` Public, `10/12 = 83.3%` Full Hard, `419.7k` total tok) from `Legacy-v1` (`4/8 = 50.0%` Public, `6/12 = 50.0%` Full Hard), and isolated the narrow-window YAML/hash token-crowding effect (`v2.1 Prose` `81.2%` vs. `v2.1 Full YAML+Ontology` `68.8%` vs. direct `raw/` `BM25` `93.8%`). |
+
+```bash
+# Run both Phase 4A and Phase 4B Forced-Choice MCQ reproduction suites
+node benchmarks/mcq-public-12q/verify-mcq-design.mjs --self-test
+node benchmarks/mcq-public-12q/grade-mcq.mjs --reproduce --dir benchmarks/mcq-public-12q
+
+node benchmarks/mcq-atomic-public-8q/verify-atomic-mcq.mjs --self-test
+node benchmarks/mcq-atomic-public-8q/grade-atomic-mcq.mjs --reproduce
+```

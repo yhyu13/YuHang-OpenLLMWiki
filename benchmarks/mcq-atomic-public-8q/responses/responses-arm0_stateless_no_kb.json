@@ -1,0 +1,106 @@
+{
+  "schema": "openllmwiki-phase4b-public-8q-stateless-responses/v1",
+  "arm": "arm0_stateless_no_kb",
+  "protocol": "stateless-1q-per-call-forced-choice-4way",
+  "model": "gemini-4-carbon-high",
+  "subset": "public",
+  "question_count": 8,
+  "responses": [
+    {
+      "id": "AMCQ-P01",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "A",
+      "brief_reason": "Scaffold-GS and Octree-GS structured anchor representations achieve roughly 10–20x anchor/storage compression over dense 3DGS (whereas 40–60x+ requires dedicated entropy-coding pipelines like CompGS/HAC). Furthermore, the asymmetric option pairing ('no SH storage percentage stated' vs the canonical textbook prior 'over 75% SH storage share') and exact phrasing indicate the archive mentions spherical harmonics (球谐) qualitatively without stating a specific storage percentage.",
+      "input_tokens": 23295,
+      "output_tokens": 40342,
+      "cache_read_tokens": 0,
+      "total_tokens": 63637
+    },
+    {
+      "id": "AMCQ-P02",
+      "repo": "yuhang-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "B",
+      "brief_reason": "Closed-book structural and domain inference: a personal-growth conceptual note on RAG vs fine-tuning, long-context attention degradation, and cognitive drift contains no empirical middle-context recall percentages (also reflected by the absence of specific recall figures in C/D despite exact line counts in A–D), and the specific non-round length/genre '18-line dialogue' vs the round generic foil '80-line session log' indicates a brief qualitative dialogue stub rather than an empirical benchmark log.",
+      "input_tokens": 23271,
+      "output_tokens": 33994,
+      "cache_read_tokens": 0,
+      "total_tokens": 57265
+    },
+    {
+      "id": "AMCQ-P03",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "B",
+      "brief_reason": "Across the three Behavior Tree demo scenarios in agent-bt-loop-demo (tests/test_demo.py), 32 total test checks passed (an empirical non-multiple-of-3 assertion total across heterogeneous scenarios, flanked by clean multiple-of-3 distractors 18, 24, and 48).",
+      "input_tokens": 23239,
+      "output_tokens": 21709,
+      "cache_read_tokens": 0,
+      "total_tokens": 44948
+    },
+    {
+      "id": "AMCQ-P04",
+      "repo": "yuhang-gameai-to-agent-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "A",
+      "brief_reason": "In Behavior Tree guard-precondition design with only IsLowHealth, FindPlayer, and AttackPlayer, Sequence(Inverter(IsLowHealth), FindPlayer, AttackPlayer) inside RepeatForever checks that health is not low before sequentially finding and attacking the player; options B, C, and D short-circuit Selector/Sequence logic and fail to execute FindPlayer -> AttackPlayer under normal health.",
+      "input_tokens": 23283,
+      "output_tokens": 5342,
+      "cache_read_tokens": 0,
+      "total_tokens": 28625
+    },
+    {
+      "id": "AMCQ-P05",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "C",
+      "brief_reason": "Between Study 1 and Study 2 in Belzak, Niu, and Lee's (2025) DET copy-typing proctoring study, fake-signal rejection increased significantly (p < .05) for Chinese and Western test takers, whereas the increase for Indian test takers did not reach statistical significance.",
+      "input_tokens": 23274,
+      "output_tokens": 77799,
+      "cache_read_tokens": 0,
+      "total_tokens": 101073
+    },
+    {
+      "id": "AMCQ-P06",
+      "repo": "yuhang-duolingo-ai-openllmwiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "C",
+      "brief_reason": "Duolingo's Temporal feature-flag removal workflow groups repo cloning, Codex CLI editing, and PR creation into one main activity (keeping local git checkout state on a single worker) and opens PRs without pre-PR test validation, relying on downstream CI pipelines after the PR is opened rather than running repo-specific build/test environments inside the Temporal worker.",
+      "input_tokens": 23277,
+      "output_tokens": 19276,
+      "cache_read_tokens": 0,
+      "total_tokens": 42553
+    },
+    {
+      "id": "AMCQ-P07",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "A",
+      "brief_reason": "In a 1,000-resident, 30-night soak test (30,000 resident-nights) without TTL pruning (growth_1000x30), resident memories accumulate linearly across all 30 nights at ~1.134 memories/resident/night (1,134 memories/night × 30 nights = 34,020), whereas 14,820, 9,204, and 4,656 correspond to bounded/TTL-pruned retention windows (~13, 8, and 4 retained nights at the same ~1,134–1,164 memories/night generation rate).",
+      "input_tokens": 23271,
+      "output_tokens": 106151,
+      "cache_read_tokens": 0,
+      "total_tokens": 129422
+    },
+    {
+      "id": "AMCQ-P08",
+      "repo": "thousand-agent-sim-wiki",
+      "subset": "public",
+      "retrieved_cl100k_tokens": 0,
+      "choice": "B",
+      "brief_reason": "During malformed-JSON storms across 1,000-resident nights (alongside plan-corruption rollback to last-known-good plans and idempotent WAL crash replay), storm circuit-breaking / degraded safe-mode fallback skips waves of LLM calls by reusing valid prior/default plans, shedding more LLM calls and token spend than bounded rate-limit retries and crash replay add—so both total LLM calls and total USD cost decreased relative to the zero-failure run.",
+      "input_tokens": 23283,
+      "output_tokens": 94305,
+      "cache_read_tokens": 0,
+      "total_tokens": 117588
+    }
+  ]
+}
