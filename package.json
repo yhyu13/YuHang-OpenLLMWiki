@@ -13,7 +13,9 @@
     "visualize:ontology": "node skills/wiki-visualize/scripts/generate-ontology.mjs",
     "visualize:ontology:check": "node skills/wiki-visualize/scripts/generate-ontology.mjs --check",
     "ontology:query": "node bin/query-ontology.mjs",
-    "ontology:verify-rdf": "node bin/query-ontology.mjs verify-rdf"
+    "ontology:verify-rdf": "node bin/query-ontology.mjs verify-rdf",
+    "okf:export": "node bin/export-okf.mjs --validate",
+    "okf:self-test": "node bin/export-okf.mjs --self-test-fail"
   },
   "keywords": [
     "obsidian",
