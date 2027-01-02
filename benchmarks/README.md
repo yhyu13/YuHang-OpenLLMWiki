@@ -101,9 +101,18 @@ node benchmarks/mcq-atomic-public-8q/grade-atomic-mcq.mjs --reproduce
 
 ---
 
-## 5. Phase 5 High-Difficulty Stateless Benchmark, `OpenLLMWiki v2.2` & `6.15%` Thin Epistemic Delta Overlay (`phase5-public-16q/`)
+## 5. Phase 5 High-Difficulty Stateless Benchmark, `OpenLLMWiki v2.2`, `6.15%` Thin Overlay & Strictly Equal-Budget (`<= 900t`) Division of Labor (`phase5-public-16q/`)
 
-`benchmarks/phase5-public-16q/` preserves the **16 public items (`PM5-P01..P16`, `SEED = 20270103`)** from the Phase 5 `N = 64` evaluation (`8` `8`-choice `2x2x2` `0`-bit options at `12.5%` chance + `8` `6`-option exact-set multi-select items at `1/62 = 1.61%` chance; combined random chance `7.06%`) alongside the public-sanitized zero-LLM `OpenLLMWiki v2.2` Two-Tier Compiler (`compile-v22.mjs`) and the `6.15%`-footprint `Thin Epistemic Delta Overlay` Compiler (`compile-thin-overlay.mjs`, which powered `arm6_raw_plus_thin_overlay` to `29/64 = 45.31%` `#1` overall and `24/32 = 75.0%` on `8`-choice).
+[`benchmarks/phase5-public-16q/`](phase5-public-16q/README.md) preserves the **16 public items (`PM5-P01..P16`, `SEED = 20270103`)** from the Phase 5 `N = 64` evaluation (`8` `8`-choice `2x2x2` `0`-bit options at `12.5%` chance + `8` `6`-option exact-set multi-select items at `1/62 = 1.61%` chance; combined random chance `7.06%`) alongside the public-sanitized zero-LLM `OpenLLMWiki v2.2` Two-Tier Compiler (`compile-v22.mjs`) and the `6.15%`-footprint (`51,668`-token) `Thin Epistemic Delta Overlay` Compiler (`compile-thin-overlay.mjs`).
+
+### Architectural Division of Labor (`ADR-012`: `76` Strictly Equal-Budget `<= 900t` Controlled Calls, `572` Total Audited Runs)
+
+| Workload & Benchmark Suite | Untouched `BM25 Raw` (`<= 900t`) | `6.15%` Debate Ontology (`<= 900t`) | Single-Variable Finding (`<= 900` `cl100k_base` tok) |
+| --- | :---: | :---: | --- |
+| **Experiment 1A: Engineering Preflight Dead-End Blocking** (`N = 12`, `gemini-4-carbon-high`) | `3/8 (37.50%)` dead-end / `6/12 (50.00%)` overall (`mean 819.5t`) | **`7/8 (87.50%)` dead-end / `11/12 (91.67%)` overall** (`mean 860.0t`) | **`+50.00 pp` dead-end / `+41.67 pp` overall** (`0` losses; `12/12` vs. `0/12` on PRNG `Random-12`). Raw lexical chunks miss cross-file counterexamples. |
+| **Experiment 1B: Fine-Grained Stateless Factual Lookup** (`N = 64`, `8` Arms, `flash`) | **`26/64 (40.63%)` (`#1` at strictly `<= 900t`, `mean 894.4t`)** | `24/64 (37.50%)` (`arm7` shared `<= 900t`: `786.8t raw + 108.2t ov`, `mean 895.2t`) | Deducting `108t` from `raw/` loses `2` net detail items (`1:3`, McNemar `p = 0.6250`). `arm6` reaches `29/64 (45.31%)` only with `+145.9t` additive sidecar (`mean 1,040.3t`). |
+
+**Practice Rule:** Keep **100% untouched `raw/`** for factual detail search (never replace `raw/` with rewritten wikis: `v2.1-Full` `26.56%`, `v2.2` `31.25%`, `Legacy-v1` `34.38%` all lose to `BM25 Raw` `40.63%` via the Data Processing Inequality), and compile **only** the **`6.15%` Write-Time 3-Seat Counterexample-Veto Dual-Zone Ontology** for Gate-0 engineering preflight dead-end blocking (`87.50%` vs. `37.50%`) and `< 120 ms` `0`-LLM transitive source withdrawal (`175/175` SPARQL parity).
 
 ```bash
 # Verify Phase 5 public benchmark + grader + public v2.2 & thin-overlay compilers
