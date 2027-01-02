@@ -101,12 +101,13 @@ node benchmarks/mcq-atomic-public-8q/grade-atomic-mcq.mjs --reproduce
 
 ---
 
-## 5. Phase 5 High-Difficulty Stateless Benchmark & `OpenLLMWiki v2.2` Compiler (`phase5-public-16q/`)
+## 5. Phase 5 High-Difficulty Stateless Benchmark, `OpenLLMWiki v2.2` & `6.15%` Thin Epistemic Delta Overlay (`phase5-public-16q/`)
 
-`benchmarks/phase5-public-16q/` preserves the **16 public items (`PM5-P01..P16`, `SEED = 20270103`)** from the Phase 5 `N = 64` evaluation (`8` `8`-choice `2x2x2` `0`-bit options at `12.5%` chance + `8` `6`-option exact-set multi-select items at `1/62 = 1.61%` chance; combined random chance `7.06%`) alongside the public-sanitized zero-LLM `OpenLLMWiki v2.2` Two-Tier Compiler (`compile-v22.mjs`, supporting `--src <wiki-root> --out <dir>`).
+`benchmarks/phase5-public-16q/` preserves the **16 public items (`PM5-P01..P16`, `SEED = 20270103`)** from the Phase 5 `N = 64` evaluation (`8` `8`-choice `2x2x2` `0`-bit options at `12.5%` chance + `8` `6`-option exact-set multi-select items at `1/62 = 1.61%` chance; combined random chance `7.06%`) alongside the public-sanitized zero-LLM `OpenLLMWiki v2.2` Two-Tier Compiler (`compile-v22.mjs`) and the `6.15%`-footprint `Thin Epistemic Delta Overlay` Compiler (`compile-thin-overlay.mjs`, which powered `arm6_raw_plus_thin_overlay` to `29/64 = 45.31%` `#1` overall and `24/32 = 75.0%` on `8`-choice).
 
 ```bash
-# Verify Phase 5 public benchmark + grader + public v2.2 compiler
+# Verify Phase 5 public benchmark + grader + public v2.2 & thin-overlay compilers
 node benchmarks/phase5-public-16q/run-phase5-public.mjs --reproduce
 node benchmarks/phase5-public-16q/compile-v22.mjs --help
+node benchmarks/phase5-public-16q/compile-thin-overlay.mjs --help
 ```
